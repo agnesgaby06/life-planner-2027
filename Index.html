@@ -1,0 +1,3931 @@
+```html
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Planner 2027 — Quiet Heritage Editorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-sidebar: #FAF9F7;
+      --bg-subtle: #F6F4F0;
+      --border: #E5E0D8;
+      --border-strong: #D1C9BC;
+      --h1: #641E26;
+      --h2: #1E3D30;
+      --text: #23201E;
+      --text-muted: #686058;
+      --brass: #8C7042;
+      --danger: #8A2C36;
+      --sidebar-w: 244px;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius: 8px;
+      --tr: 220ms ease;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #121110;
+      --bg-card: #1A1816;
+      --bg-sidebar: #151412;
+      --bg-subtle: #211E1B;
+      --border: #2E2924;
+      --border-strong: #423A30;
+      --h1: #D48A92;
+      --h2: #89B39E;
+      --text: #F0EAE0;
+      --text-muted: #9E9488;
+      --brass: #C6A874;
+      --danger: #E08F98;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background var(--tr), color var(--tr);
+      overflow-x: hidden;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .serif { font-family: var(--font-serif); }
+    .muted { color: var(--text-muted); }
+    .h1-color { color: var(--h1); }
+    .h2-color { color: var(--h2); }
+    .brass-color { color: var(--brass); }
+    .small { font-size: 12px; }
+    .micro {
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text);
+      background: transparent;
+    }
+    button { cursor: pointer; border: none; }
+    a { color: var(--h2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Layout Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 40;
+      padding: 26px 20px 20px;
+      transition: background var(--tr), border-color var(--tr);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .monogram {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--h1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--h1);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: 0.05em;
+      color: var(--h1);
+    }
+    .brand-year {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-style: italic;
+      color: var(--h1);
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-left: 2px solid transparent;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all var(--tr);
+    }
+    .nav-item:hover {
+      color: var(--text);
+      background: var(--bg-subtle);
+    }
+    .nav-item.active {
+      color: var(--h1);
+      border-left-color: var(--h1);
+      background: var(--bg-subtle);
+    }
+    .nav-roman {
+      display: inline-block;
+      min-width: 18px;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .profile-name {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .profile-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .sync-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .sync-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .sync-dot.synced { background: var(--h2); }
+    .sync-dot.syncing { background: var(--brass); }
+    .sync-dot.offline { background: var(--h1); }
+
+    .footer-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kbd-btn {
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      transition: border-color var(--tr), color var(--tr);
+    }
+    .kbd-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .theme-toggle {
+      width: 34px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: all var(--tr);
+    }
+    .theme-toggle:hover { border-color: var(--border-strong); color: var(--h1); }
+
+    /* Main Content */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      padding: 36px 44px 72px;
+      max-width: 1320px;
+    }
+
+    .mobile-header, .bottom-nav { display: none; }
+
+    /* Header */
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .greeting-h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4vw, 42px);
+      font-weight: 400;
+      line-height: 1.08;
+      color: var(--h1);
+      margin: 0 0 6px;
+      letter-spacing: -0.01em;
+    }
+    .greeting-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .metrics-row {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+    .metric-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .metric-val {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--h1);
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-label {
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .metric-sep {
+      width: 1px;
+      height: 36px;
+      background: var(--border);
+    }
+
+    /* Editorial Hairline Card with Corner Ticks */
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      transition: background var(--tr), border-color var(--tr);
+    }
+    .card.ticks::before,
+    .card.ticks::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      border-color: var(--border-strong);
+      border-style: solid;
+    }
+    .card.ticks::before {
+      top: -1px; left: -1px;
+      border-width: 1px 0 0 1px;
+      border-top-left-radius: var(--radius);
+    }
+    .card.ticks::after {
+      bottom: -1px; right: -1px;
+      border-width: 0 1px 1px 0;
+      border-bottom-right-radius: var(--radius);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .card-h2 {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--h2);
+      margin: 0;
+      line-height: 1.2;
+    }
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      background: transparent;
+      transition: all var(--tr);
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--text); background: var(--bg-subtle); }
+    .btn-primary {
+      border-color: var(--h2);
+      color: var(--h2);
+    }
+    .btn-primary:hover {
+      background: var(--h2);
+      color: var(--bg);
+    }
+    .btn-maroon {
+      border-color: var(--h1);
+      color: var(--h1);
+    }
+    .btn-maroon:hover {
+      background: var(--h1);
+      color: var(--bg);
+    }
+    .btn-link {
+      background: none;
+      border: none;
+      padding: 4px 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-link:hover { color: var(--h2); }
+    .btn-link.active { color: var(--h1); font-weight: 500; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: all var(--tr);
+    }
+    .icon-btn:hover { background: var(--bg-subtle); color: var(--text); }
+    .icon-btn.danger:hover { color: var(--danger); }
+
+    /* Inputs */
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 11px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--tr);
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--h2);
+    }
+    .textarea { resize: vertical; min-height: 76px; }
+    .field-label {
+      display: block;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    /* Quick Add Bar */
+    .quick-add {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      background: var(--bg-card);
+      margin-bottom: 14px;
+    }
+    .quick-add input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 13.5px;
+      padding: 4px 0;
+    }
+    .quick-add input::placeholder { color: var(--text-muted); opacity: 0.8; }
+
+    /* Utility Action Strip */
+    .action-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      font-size: 12px;
+    }
+    .action-strip-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .countdown-line {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .countdown-urgent { color: var(--h1); font-weight: 500; }
+
+    /* Daily Pulse Inline Drawer */
+    .pulse-bar {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      background: var(--bg-subtle);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .mood-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: all var(--tr);
+    }
+    .mood-btn.active {
+      border-color: var(--h1);
+      background: var(--h1);
+      color: var(--bg);
+    }
+
+    /* Grids */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .full-span { grid-column: 1 / -1; }
+
+    /* Progress bar */
+    .progress-track {
+      height: 4px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--h2);
+      border-radius: 999px;
+      transition: width 320ms ease;
+    }
+
+    /* Category Dot (Zero Box Clutter) */
+    .cat-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .cat-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .hard-dot {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--h1);
+      margin-right: 4px;
+    }
+
+    /* Task Rows */
+    .task-list { display: flex; flex-direction: column; }
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 4px;
+      border-bottom: 1px solid var(--border);
+      transition: background var(--tr);
+    }
+    .task-row:last-child { border-bottom: none; }
+    .task-row:hover { background: var(--bg-subtle); margin: 0 -8px; padding-left: 12px; padding-right: 12px; border-radius: 6px; }
+    .check-box {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--bg);
+      transition: all var(--tr);
+    }
+    .check-box.checked {
+      background: var(--h2);
+      border-color: var(--h2);
+    }
+    .task-main { flex: 1; min-width: 0; }
+    .task-title {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.4;
+      cursor: text;
+      word-break: break-word;
+    }
+    .task-title.done {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .inline-edit-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--h2);
+      outline: none;
+      font-size: 13.5px;
+      padding: 1px 0;
+      background: transparent;
+    }
+    .task-sub {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .task-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Tabs (Underline Editorial) */
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      padding: 9px 2px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: all var(--tr);
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--h1);
+      border-bottom-color: var(--h1);
+      font-weight: 500;
+    }
+
+    /* Habit Grid */
+    .habit-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .habit-table th {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 500;
+      padding: 6px 4px;
+      text-align: center;
+    }
+    .habit-table th:first-child,
+    .habit-table td:first-child { text-align: left; }
+    .habit-table td {
+      padding: 9px 4px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      vertical-align: middle;
+    }
+    .habit-cell {
+      width: 24px;
+      height: 24px;
+      margin: 0 auto;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all var(--tr);
+    }
+    .habit-cell:hover { border-color: var(--border-strong); }
+    .habit-cell.done {
+      border-color: var(--h2);
+      color: var(--h2);
+      background: var(--bg-subtle);
+    }
+    .habit-cell.skip {
+      border-color: var(--brass);
+      color: var(--brass);
+      border-style: dashed;
+    }
+    .habit-cell.miss {
+      border-color: var(--h1);
+      color: var(--h1);
+      opacity: 0.7;
+    }
+
+    /* Mini Calendar & Full Calendar */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .cal-wd {
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 4px 0 8px;
+    }
+    .cal-day-mini {
+      aspect-ratio: 1;
+      border-radius: 999px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      position: relative;
+      transition: background var(--tr);
+    }
+    .cal-day-mini:hover { background: var(--bg-subtle); }
+    .cal-day-mini.other { color: var(--text-muted); opacity: 0.35; }
+    .cal-day-mini.today {
+      background: var(--h1);
+      color: var(--bg);
+      font-weight: 500;
+    }
+    .cal-day-mini.selected:not(.today) {
+      border: 1px solid var(--h2);
+    }
+    .cal-dots {
+      display: flex;
+      gap: 2px;
+      position: absolute;
+      bottom: 3px;
+    }
+    .cal-dots span {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+    }
+    .cal-day-full {
+      min-height: 92px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+      transition: border-color var(--tr), background var(--tr);
+    }
+    .cal-day-full:hover { border-color: var(--border-strong); background: var(--bg-subtle); }
+    .cal-day-full.other { opacity: 0.4; }
+    .cal-day-full.selected { border-color: var(--h2); }
+    .cal-day-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .cal-day-num.today { background: var(--h1); color: var(--bg); font-weight: 500; }
+    .cal-chip {
+      font-size: 10.5px;
+      line-height: 1.25;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Weekly Columns */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .day-col {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 10px;
+      min-height: 210px;
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color var(--tr), background var(--tr);
+    }
+    .day-col.today { border-color: var(--h1); }
+    .day-col.drag-over { background: var(--bg-subtle); border-color: var(--h2); border-style: dashed; }
+    .day-col-head {
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .day-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 9px;
+      background: var(--bg);
+      font-size: 12px;
+      cursor: grab;
+      transition: border-color var(--tr);
+    }
+    .day-card:hover { border-color: var(--border-strong); }
+    .day-card.done { opacity: 0.55; text-decoration: line-through; }
+
+    /* Filters bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .filter-bar .input, .filter-bar .select { width: auto; min-width: 130px; padding: 6px 10px; font-size: 12.5px; }
+
+    /* Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 17, 16, 0.48);
+      backdrop-filter: blur(2px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--h1);
+      margin: 0;
+    }
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Zen Focus Mode */
+    .zen-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+    }
+    .zen-ring-wrap {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 22px auto;
+    }
+    .zen-time {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 54px;
+      font-weight: 400;
+      color: var(--h1);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Command Palette */
+    .cmd-list {
+      max-height: 300px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+    .cmd-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 6px;
+      text-align: left;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .cmd-item:hover { background: var(--bg-subtle); color: var(--h1); }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 140;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--h2);
+      border-radius: 6px;
+      padding: 11px 15px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 230px;
+    }
+    .toast-undo {
+      color: var(--h1);
+      font-weight: 600;
+      font-size: 12px;
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      padding: 26px 12px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-style: italic;
+      font-family: var(--font-serif);
+    }
+
+    /* Responsive */
+    @media (max-width: 1150px) {
+      .week-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main { padding: 28px 24px 72px; }
+    }
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .mobile-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        background: var(--bg-sidebar);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+      .main {
+        margin-left: 0;
+        padding: 20px 16px 88px;
+      }
+      .dash-grid, .two-col, .form-grid { grid-template-columns: 1fr; }
+      .week-grid { grid-template-columns: 1fr; }
+      .metric-sep { display: none; }
+      .bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        background: var(--bg-sidebar);
+        border-top: 1px solid var(--border);
+        justify-content: space-around;
+        padding: 6px 4px env(safe-area-inset-bottom, 6px);
+      }
+      .bottom-nav button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 6px 8px;
+        font-size: 9.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+      .bottom-nav button.active { color: var(--h1); font-weight: 600; }
+      .cal-day-full { min-height: 62px; padding: 4px; }
+      .cal-chip { display: none; }
+      .toast-wrap { bottom: 72px; right: 14px; left: 14px; }
+    }
+
+    /* Print / PDF */
+    @media print {
+      html, body, html[data-theme="dark"] {
+        background: #FFFFFF !important;
+        color: #23201E !important;
+        --bg: #FFFFFF !important;
+        --bg-card: #FFFFFF !important;
+        --bg-subtle: #F6F4F0 !important;
+        --border: #E5E0D8 !important;
+        --h1: #641E26 !important;
+        --h2: #1E3D30 !important;
+        --text: #23201E !important;
+        --text-muted: #686058 !important;
+      }
+      .sidebar, .mobile-header, .bottom-nav, .quick-add, .action-strip,
+      .filter-bar, .no-print, .toast-wrap, .overlay, .zen-overlay,
+      .task-actions, .icon-btn {
+        display: none !important;
+      }
+      .main {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-header">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="monogram" style="width:32px;height:32px;font-size:13px;">LP</div>
+      <span class="serif h1-color" style="font-size:16px;letter-spacing:0.05em;">LIFE PLANNER 2027</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="kbd-btn" onclick="openCommandPalette()">Ctrl+K</button>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Ganti Tema" id="mobileThemeBtn"></button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="monogram">LP</div>
+          <div>
+            <div class="brand-title">LIFE PLANNER</div>
+            <div class="brand-year">2027</div>
+          </div>
+        </div>
+        <nav class="nav-list" id="sidebarNav"></nav>
+      </div>
+      <div class="sidebar-footer">
+        <div>
+          <div class="profile-name" id="sidebarOwner">Agnes Gabriela</div>
+          <div class="profile-sub">STMIK LIKMI · UKM L-Kom</div>
+        </div>
+        <div class="sync-row" onclick="navigate('settings'); state.ui.settingsTab='sync'; render();" title="Klik untuk pengaturan sinkronisasi">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncText">Mode Lokal</span>
+        </div>
+        <div class="footer-controls">
+          <button class="kbd-btn" onclick="openCommandPalette()">Ctrl+K</button>
+          <button class="theme-toggle" onclick="toggleTheme()" aria-label="Ganti Tema" id="desktopThemeBtn"></button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" id="appMain"></main>
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav"></nav>
+  <div id="modalRoot"></div>
+  <div id="zenRoot"></div>
+  <div class="toast-wrap" id="toastRoot"></div>
+
+  <script>
+    /* ============================================================
+       I. STORAGE, CONSTANTS & SAFE HELPERS
+    ============================================================ */
+    const STORAGE_KEY = "life_planner_2027_state_v1";
+    const SYNC_CFG_KEY = "life_planner_2027_sync_cfg_v1";
+    const QUEUE_KEY = "life_planner_2027_sync_queue_v1";
+    const THEME_KEY = "life_planner_2027_theme_v1";
+
+    const ID_MONTHS = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+    const ID_MONTHS_SHORT = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+    const ID_DAYS_SHORT = ["Sen","Sel","Rab","Kam","Jum","Sab","Min"];
+    const ID_DAYS_FULL = ["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"];
+
+    const FIXED_HOLIDAYS_2027 = {
+      "2027-01-01": "Tahun Baru Masehi",
+      "2027-08-17": "HUT RI ke-82",
+      "2027-12-25": "Hari Natal"
+    };
+
+    const DARK_CAT_COLORS = {
+      cat_kuliah: "#89B39E",
+      cat_ukm: "#D48A92",
+      cat_selfdev: "#8BA8C2",
+      cat_keuangan: "#C99D6E",
+      cat_pribadi: "#A89E92"
+    };
+
+    const memoryStore = {};
+    function safeGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw !== null ? raw : (memoryStore[key] ?? fallback);
+      } catch (e) {
+        return memoryStore[key] ?? fallback;
+      }
+    }
+    function safeSet(key, val) {
+      memoryStore[key] = val;
+      try { localStorage.setItem(key, val); } catch (e) { /* sandbox fallback */ }
+    }
+    function safeParseJSON(str, fallback) {
+      try {
+        if (Array.isArray(str) || (typeof str === "object" && str !== null)) return str;
+        const parsed = JSON.parse(str || "");
+        return parsed ?? fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    function uid(prefix) {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+    function getWibToday() {
+      try {
+        const fmt = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Jakarta",
+          year: "numeric", month: "2-digit", day: "2-digit"
+        });
+        return fmt.format(new Date());
+      } catch (e) {
+        return "2027-01-01";
+      }
+    }
+    function getWibHour() {
+      try {
+        return Number(new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Jakarta", hour: "2-digit", hour12: false
+        }).format(new Date()));
+      } catch (e) {
+        return 19;
+      }
+    }
+    function parseDate(iso) {
+      const [y, m, d] = (iso || "2027-01-01").split("-").map(Number);
+      return new Date(Date.UTC(y, (m || 1) - 1, d || 1));
+    }
+    function fmtDateISO(dt) {
+      return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+    }
+    function addDays(iso, delta) {
+      const dt = parseDate(iso);
+      dt.setUTCDate(dt.getUTCDate() + delta);
+      return fmtDateISO(dt);
+    }
+    function addMonths(iso, delta) {
+      const dt = parseDate(iso);
+      const day = dt.getUTCDate();
+      dt.setUTCDate(1);
+      dt.setUTCMonth(dt.getUTCMonth() + delta);
+      const maxDay = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 0)).getUTCDate();
+      dt.setUTCDate(Math.min(day, maxDay));
+      return fmtDateISO(dt);
+    }
+    function diffDays(isoA, isoB) {
+      return Math.round((parseDate(isoB) - parseDate(isoA)) / 86400000);
+    }
+    function getMonday(iso) {
+      const dt = parseDate(iso);
+      const day = dt.getUTCDay(); // 0=Sun..6=Sat
+      const diff = day === 0 ? -6 : 1 - day;
+      dt.setUTCDate(dt.getUTCDate() + diff);
+      return fmtDateISO(dt);
+    }
+    function formatIDDate(iso, withWeekday = true) {
+      if (!iso) return "";
+      const dt = parseDate(iso);
+      const wdIdx = (dt.getUTCDay() + 6) % 7;
+      const base = `${dt.getUTCDate()} ${ID_MONTHS[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`;
+      return withWeekday ? `${ID_DAYS_FULL[wdIdx]}, ${base}` : base;
+    }
+    function formatIDShort(iso) {
+      if (!iso) return "";
+      const dt = parseDate(iso);
+      return `${dt.getUTCDate()} ${ID_MONTHS_SHORT[dt.getUTCMonth()]}`;
+    }
+    function formatDuration(mins) {
+      const n = Number(mins) || 0;
+      if (n <= 0) return "0m";
+      const h = Math.floor(n / 60);
+      const m = n % 60;
+      if (h && m) return `${h}j ${m}m`;
+      if (h) return `${h}j`;
+      return `${m}m`;
+    }
+
+    /* ============================================================
+       II. SEED DATA (EXACT 13-TAB SCHEMA)
+    ============================================================ */
+    function buildSeedData() {
+      const reviews = [
+        { period: "Q1", review_type: "quarterly", achievements: "", lessons_learned: "", adjustments: "" },
+        { period: "Q2", review_type: "quarterly", achievements: "", lessons_learned: "", adjustments: "" },
+        { period: "Q3", review_type: "quarterly", achievements: "", lessons_learned: "", adjustments: "" },
+        { period: "Q4", review_type: "quarterly", achievements: "", lessons_learned: "", adjustments: "" }
+      ];
+      for (let m = 1; m <= 12; m++) {
+        reviews.push({
+          period: `2027-${String(m).padStart(2, "0")}`,
+          review_type: "monthly",
+          achievements: "", lessons_learned: "", adjustments: ""
+        });
+      }
+
+      return {
+        Settings: [
+          { key: "owner_name", value: "Agnes Gabriela", notes: "Nama pemilik planner" },
+          { key: "annual_theme", value: "Clarity, Consistency & Sustainable Growth", notes: "Tema tahunan 2027" },
+          { key: "annual_vision", value: "Menjalani tahun 2027 dengan ritme kuliah, organisasi, dan pengembangan diri yang seimbang serta progres terukur setiap kuartal.", notes: "Visi tahunan" },
+          { key: "timezone", value: "Asia/Jakarta", notes: "Zona waktu WIB" },
+          { key: "week_start", value: "Senin", notes: "Awal minggu" },
+          { key: "default_theme", value: "light", notes: "Mode terang default" },
+          { key: "study_interval_minutes", value: "30", notes: "Interval fokus (menit)" },
+          { key: "break_interval_minutes", value: "10", notes: "Interval istirahat (menit)" },
+          { key: "calendar_sync_enabled", value: "FALSE", notes: "Push ke Google Calendar" },
+          { key: "google_calendar_id", value: "primary", notes: "ID kalender target" },
+          { key: "last_archive_date", value: "", notes: "Tanggal arsip terakhir" }
+        ],
+        Categories: [
+          { id: "cat_kuliah", name: "Kuliah STMIK LIKMI", hashtag: "#kuliah", color: "#1E3D30", is_active: true },
+          { id: "cat_ukm", name: "UKM L-Kom", hashtag: "#ukm", color: "#641E26", is_active: true },
+          { id: "cat_selfdev", name: "Self-Dev & Kursus", hashtag: "#selfdev", color: "#2B3E50", is_active: true },
+          { id: "cat_keuangan", name: "Keuangan", hashtag: "#keuangan", color: "#7A5430", is_active: true },
+          { id: "cat_pribadi", name: "Pribadi", hashtag: "#pribadi", color: "#635A52", is_active: true }
+        ],
+        Goals: [
+          { id: "goal_1", pillar: "Akademik", title: "Jaga IPK & Persiapan Semester Lanjut STMIK LIKMI", description: "Fokus penguasaan materi inti, catatan rapi, dan persiapan UTS/UAS lebih awal.", quarter_target: "Q1–Q4", status: "Proses", sort_order: 1 },
+          { id: "goal_2", pillar: "Organisasi & Karier", title: "Eksekusi Program Kerja UKM L-Kom", description: "Koordinasi rapi, dokumentasi notulensi & LPJ tepat waktu.", quarter_target: "Q1–Q4", status: "Proses", sort_order: 2 },
+          { id: "goal_3", pillar: "Skill & Bahasa", title: "Tuntaskan Kursus MySkill & Konsisten Bahasa", description: "Menyelesaikan modul terstruktur dan menjaga streak Duolingo.", quarter_target: "Q1–Q2", status: "Proses", sort_order: 3 },
+          { id: "goal_4", pillar: "Keuangan Pribadi", title: "Disiplin Tracking Pemasukan & Pengeluaran", description: "Pencatatan bulanan rapi dan evaluasi langganan aktif.", quarter_target: "Q1–Q4", status: "Proses", sort_order: 4 },
+          { id: "goal_5", pillar: "Kesehatan & Habit", title: "Rutinitas Istirahat & Kebugaran Seimbang", description: "Tidur cukup, jalan santai rutin, dan hindari burnout.", quarter_target: "Q1–Q4", status: "Proses", sort_order: 5 }
+        ],
+        Milestones: [
+          { id: "ms_1", goal_id: "goal_1", quarter: "Q1", title: "Rapikan silabus, jadwal & folder catatan semester", status: "Proses", target_date: "2027-01-15" },
+          { id: "ms_2", goal_id: "goal_2", quarter: "Q1", title: "Finalisasi kalender & rapat awal tahun UKM L-Kom", status: "Proses", target_date: "2027-01-20" },
+          { id: "ms_3", goal_id: "goal_3", quarter: "Q1", title: "Selesaikan catatan MySkill Brand Strategy", status: "Proses", target_date: "2027-01-31" },
+          { id: "ms_4", goal_id: "goal_3", quarter: "Q1", title: "Mulai & tuntaskan modul dasar Social Media Course", status: "Proses", target_date: "2027-02-28" },
+          { id: "ms_5", goal_id: "goal_4", quarter: "Q1", title: "Setup template pencatatan keuangan bulanan 2027", status: "Proses", target_date: "2027-01-10" },
+          { id: "ms_6", goal_id: "goal_3", quarter: "Q1", title: "Bangun rutinitas Duolingo stabil setiap pukul 20:00", status: "Proses", target_date: "2027-03-31" }
+        ],
+        Tasks: [
+          { id: "task_1", title: 'Salin catatan MySkill "Finding the Brand Benefit" ke StarNotes', notes: "Rangkum poin utama value proposition dan contoh kasus.", category_id: "cat_selfdev", goal_id: "goal_3", milestone_id: "ms_3", priority: "Tinggi", due_date: "2027-01-02", due_time: "13:00", completed: false, subtasks_json: "[]", updated_at: "2027-01-01T09:00:00Z", status: "todo", waiting_on: "", resource_url: "", duration_minutes: 45, repeat_rule: "none", is_hard_deadline: false, energy_level: "Sedang" },
+          { id: "task_2", title: "Latihan Duolingo harian", notes: "Jaga konsistensi minimal 1–2 pelajaran setiap malam.", category_id: "cat_selfdev", goal_id: "goal_3", milestone_id: "ms_6", priority: "Sedang", due_date: "2027-01-01", due_time: "20:00", completed: false, subtasks_json: "[]", updated_at: "2027-01-01T09:00:00Z", status: "todo", waiting_on: "", resource_url: "", duration_minutes: 15, repeat_rule: "daily", is_hard_deadline: false, energy_level: "Ringan" },
+          { id: "task_3", title: "Mulai modul awal Social Media Course", notes: "Tonton video pembuka dan catat framework konten.", category_id: "cat_selfdev", goal_id: "goal_3", milestone_id: "ms_4", priority: "Sedang", due_date: "2027-01-03", due_time: "14:00", completed: false, subtasks_json: "[]", updated_at: "2027-01-01T09:00:00Z", status: "todo", waiting_on: "", resource_url: "", duration_minutes: 60, repeat_rule: "none", is_hard_deadline: false, energy_level: "Berat" },
+          { id: "task_4", title: "Cek jadwal & persiapan rapat awal tahun UKM L-Kom", notes: "Konfirmasi kehadiran pengurus dan susun agenda inti.", category_id: "cat_ukm", goal_id: "goal_2", milestone_id: "ms_2", priority: "Tinggi", due_date: "2027-01-04", due_time: "10:00", completed: false, subtasks_json: "[]", updated_at: "2027-01-01T09:00:00Z", status: "todo", waiting_on: "", resource_url: "", duration_minutes: 30, repeat_rule: "weekly", is_hard_deadline: true, energy_level: "Sedang" },
+          { id: "task_5", title: "Siapkan catatan keuangan Januari 2027", notes: "Kelompokkan anggaran makan, transport, kuliah, dan langganan.", category_id: "cat_keuangan", goal_id: "goal_4", milestone_id: "ms_5", priority: "Sedang", due_date: "2027-01-02", due_time: "16:00", completed: false, subtasks_json: "[]", updated_at: "2027-01-01T09:00:00Z", status: "todo", waiting_on: "", resource_url: "", duration_minutes: 30, repeat_rule: "monthly", is_hard_deadline: false, energy_level: "Ringan" },
+          { id: "task_6", title: "Review silabus & folder catatan kuliah STMIK LIKMI", notes: "Pastikan seluruh mata kuliah punya folder tugas & referensi.", category_id: "cat_kuliah", goal_id: "goal_1", milestone_id: "ms_1", priority: "Tinggi", due_date: "2027-01-04", due_time: "19:00", completed: false, subtasks_json: "[]", updated_at: "2027-01-01T09:00:00Z", status: "todo", waiting_on: "", resource_url: "", duration_minutes: 45, repeat_rule: "none", is_hard_deadline: true, energy_level: "Berat" }
+        ],
+        Habits: [
+          { id: "hab_1", name: "Duolingo", target_time: "20:00", target_days_per_week: 7, category_id: "cat_selfdev", is_active: true },
+          { id: "hab_2", name: "Lanjut Kursus MySkill 30 mnt", target_time: "13:00", target_days_per_week: 5, category_id: "cat_selfdev", is_active: true },
+          { id: "hab_3", name: "Review Catatan Kuliah", target_time: "19:00", target_days_per_week: 5, category_id: "cat_kuliah", is_active: true },
+          { id: "hab_4", name: "Olahraga / Jalan Santai", target_time: "17:00", target_days_per_week: 4, category_id: "cat_pribadi", is_active: true }
+        ],
+        HabitLogs: [
+          { id: "hl_1", habit_id: "hab_1", date: "2026-12-30", status: "done" },
+          { id: "hl_2", habit_id: "hab_1", date: "2026-12-31", status: "done" },
+          { id: "hl_3", habit_id: "hab_2", date: "2026-12-30", status: "done" },
+          { id: "hl_4", habit_id: "hab_4", date: "2026-12-30", status: "done" }
+        ],
+        Events: [
+          { id: "ev_1", title: "Quality Time Keluarga Tahun Baru", date: "2027-01-01", start_time: "11:00", end_time: "18:00", location: "Rumah", category_id: "cat_pribadi", notes: "Makan bersama dan istirahat awal tahun.", repeat_rule: "none", event_type: "agenda", resource_url: "", calendar_event_id: "" },
+          { id: "ev_2", title: "Sesi Belajar MySkill English", date: "2027-01-03", start_time: "16:00", end_time: "17:00", location: "Online", category_id: "cat_selfdev", notes: "Latihan listening & catat kosakata baru.", repeat_rule: "weekly", event_type: "agenda", resource_url: "", calendar_event_id: "" },
+          { id: "ev_3", title: "Koordinasi Awal Tahun UKM L-Kom", date: "2027-01-05", start_time: "15:00", end_time: "16:30", location: "Kampus STMIK LIKMI", category_id: "cat_ukm", notes: "Bahas timeline proker semester.\nKirim notulensi ke grup pengurus.", repeat_rule: "none", event_type: "agenda", resource_url: "", calendar_event_id: "" },
+          { id: "ev_4", title: "Batas Perpanjangan Adobe Express", date: "2027-03-25", start_time: "09:00", end_time: "09:30", location: "Online", category_id: "cat_keuangan", notes: "Cek apakah langganan masih dipakai atau perlu dibatalkan.", repeat_rule: "none", event_type: "renewal", resource_url: "", calendar_event_id: "" }
+        ],
+        WeeklyPlans: [
+          { week_start: "2026-12-28", top_priority_1: "Rapikan catatan MySkill & mulai modul Social Media", top_priority_2: "Koordinasi awal tahun UKM L-Kom", top_priority_3: "Susun anggaran keuangan Januari 2027", wins: "Struktur Life Planner 2027 siap dipakai.", challenges: "Menjaga jam mulai belajar tetap konsisten.", next_week_focus: "Mulai rutinitas review catatan kuliah harian." }
+        ],
+        Reviews: reviews,
+        Templates: [
+          {
+            id: "tpl_1", name: "Checklist Event UKM L-Kom", category_id: "cat_ukm",
+            tasks_json: JSON.stringify([
+              { title: "Susun proposal & anggaran acara", duration_minutes: 60, priority: "Tinggi", energy_level: "Berat", is_hard_deadline: true },
+              { title: "Koordinasi & Technical Meeting panitia", duration_minutes: 45, priority: "Tinggi", energy_level: "Sedang", is_hard_deadline: false },
+              { title: "Siapkan absensi & perlengkapan hari-H", duration_minutes: 30, priority: "Sedang", energy_level: "Ringan", is_hard_deadline: false },
+              { title: "Tulis notulensi & arsip LPJ kegiatan", duration_minutes: 60, priority: "Tinggi", energy_level: "Sedang", is_hard_deadline: true }
+            ])
+          },
+          {
+            id: "tpl_2", name: "Reset & Evaluasi Bulanan", category_id: "cat_pribadi",
+            tasks_json: JSON.stringify([
+              { title: "Rekap pemasukan & pengeluaran bulan ini", duration_minutes: 30, priority: "Tinggi", energy_level: "Ringan", is_hard_deadline: false },
+              { title: "Isi Review Bulanan di Life Planner 2027", duration_minutes: 20, priority: "Sedang", energy_level: "Ringan", is_hard_deadline: false },
+              { title: "Arsipkan tugas selesai & bersihkan Inbox", duration_minutes: 15, priority: "Rendah", energy_level: "Ringan", is_hard_deadline: false }
+            ])
+          },
+          {
+            id: "tpl_3", name: "Persiapan UTS / UAS STMIK LIKMI", category_id: "cat_kuliah",
+            tasks_json: JSON.stringify([
+              { title: "Kumpulkan seluruh silabus & rangkuman slide", duration_minutes: 45, priority: "Tinggi", energy_level: "Ringan", is_hard_deadline: false },
+              { title: "Buat daftar topik prioritas & jadwal belajar", duration_minutes: 30, priority: "Tinggi", energy_level: "Sedang", is_hard_deadline: true },
+              { title: "Latihan soal / review studi kasus mandiri", duration_minutes: 90, priority: "Tinggi", energy_level: "Berat", is_hard_deadline: true }
+            ])
+          }
+        ],
+        DailyLogs: [
+          { date: "2027-01-01", mood_score: 4, sleep_hours: "7.5", note: "Hari pertama 2027 bersama keluarga, merampungkan struktur Life Planner 2027." }
+        ],
+        Archive: []
+      };
+    }
+
+    /* ============================================================
+       III. APP STATE & THEME
+    ============================================================ */
+    const loadedRaw = safeGet(STORAGE_KEY, null);
+    let data = loadedRaw ? safeParseJSON(loadedRaw, null) : null;
+    if (!data || !data.Settings || !data.Tasks) {
+      data = buildSeedData();
+      safeSet(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    const syncCfg = safeParseJSON(safeGet(SYNC_CFG_KEY, "{}"), { url: "", token: "" });
+    let syncQueue = safeParseJSON(safeGet(QUEUE_KEY, "[]"), []);
+    let syncStatus = syncCfg.url && syncCfg.token ? "synced" : "local"; // local | syncing | synced | offline
+    let lastSyncedAt = "";
+
+    const todayISO = getWibToday();
+    const state = {
+      route: "dashboard", // dashboard | todos | weekly | calendar | goals | settings
+      theme: safeGet(THEME_KEY, getSetting("default_theme", "light")),
+      ui: {
+        dashTab: "all",
+        lowEnergy: false,
+        showPulse: false,
+        todoTab: "all",
+        todoCat: "",
+        todoPriority: "",
+        todoEnergy: "",
+        todoSearch: "",
+        todoSort: "date",
+        expandedTask: null,
+        editingTaskId: null,
+        weekStart: getMonday(todayISO),
+        calYear: 2027,
+        calMonth: todayISO.startsWith("2027-") ? Number(todayISO.slice(5, 7)) - 1 : 0,
+        calView: "month", // month | agenda
+        selectedDate: todayISO,
+        settingsTab: "review", // review | templates | archive | sync
+        reviewType: "quarterly", // quarterly | monthly
+        reviewPeriod: "Q1"
+      },
+      zen: {
+        open: false,
+        taskId: null,
+        phase: "focus", // focus | break
+        secondsLeft: 1800,
+        running: false,
+        intervalId: null
+      },
+      toasts: []
+    };
+
+    function applyTheme(t) {
+      state.theme = t === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      safeSet(THEME_KEY, state.theme);
+      const icon = state.theme === "dark"
+        ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`
+        : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+      const d = document.getElementById("desktopThemeBtn");
+      const m = document.getElementById("mobileThemeBtn");
+      if (d) d.innerHTML = icon;
+      if (m) m.innerHTML = icon;
+    }
+    function toggleTheme() {
+      applyTheme(state.theme === "dark" ? "light" : "dark");
+      render();
+    }
+
+    function persistLocal() {
+      safeSet(STORAGE_KEY, JSON.stringify(data));
+      safeSet(QUEUE_KEY, JSON.stringify(syncQueue));
+    }
+
+    /* ============================================================
+       IV. GETTERS & DERIVED METRICS
+    ============================================================ */
+    function getSetting(key, fallback = "") {
+      const row = (data.Settings || []).find(s => s.key === key);
+      return row && row.value !== undefined && row.value !== "" ? row.value : fallback;
+    }
+    function setSetting(key, value, notes = "") {
+      const idx = data.Settings.findIndex(s => s.key === key);
+      const row = { key, value: String(value), notes: idx >= 0 ? (notes || data.Settings[idx].notes) : notes };
+      if (idx >= 0) data.Settings[idx] = row; else data.Settings.push(row);
+      persistLocal();
+      enqueueSync({ action: "upsert", sheet: "Settings", row });
+    }
+    function getCategory(id) {
+      return (data.Categories || []).find(c => c.id === id) || { id: "", name: "Umum", hashtag: "", color: "#635A52" };
+    }
+    function getCatColor(cat) {
+      if (!cat) return "#635A52";
+      if (state.theme === "dark" && DARK_CAT_COLORS[cat.id]) return DARK_CAT_COLORS[cat.id];
+      return cat.color || "#635A52";
+    }
+    function getGoalProgress(goalId) {
+      const tasks = data.Tasks.filter(t => t.goal_id === goalId);
+      if (tasks.length) {
+        const done = tasks.filter(t => t.completed).length;
+        return Math.round((done / tasks.length) * 100);
+      }
+      const mss = data.Milestones.filter(m => m.goal_id === goalId);
+      if (!mss.length) return 0;
+      const done = mss.filter(m => m.status === "Selesai").length;
+      const prog = mss.filter(m => m.status === "Proses").length * 0.35;
+      return Math.min(100, Math.round(((done + prog) / mss.length) * 100));
+    }
+    function getOverallGoalsProgress() {
+      if (!data.Goals.length) return 0;
+      const total = data.Goals.reduce((acc, g) => acc + getGoalProgress(g.id), 0);
+      return Math.round(total / data.Goals.length);
+    }
+    function getHabitLogStatus(habitId, dateISO) {
+      const log = data.HabitLogs.find(l => l.habit_id === habitId && l.date === dateISO);
+      return log ? log.status : "";
+    }
+    function getHabitStreak(habitId) {
+      let streak = 0;
+      let cursor = todayISO;
+      const todayStatus = getHabitLogStatus(habitId, cursor);
+      if (!todayStatus) cursor = addDays(cursor, -1);
+      for (let i = 0; i < 365; i++) {
+        const st = getHabitLogStatus(habitId, cursor);
+        if (st === "done") {
+          streak++;
+          cursor = addDays(cursor, -1);
+        } else if (st === "skip") {
+          cursor = addDays(cursor, -1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+    function getEventsForDate(iso) {
+      const result = [];
+      const targetDt = parseDate(iso);
+      const targetWd = targetDt.getUTCDay();
+      const targetDom = targetDt.getUTCDate();
+      for (const ev of data.Events) {
+        if (ev.date === iso) { result.push(ev); continue; }
+        if (!ev.date || ev.date > iso) continue;
+        if (ev.repeat_rule === "daily") result.push(ev);
+        else if (ev.repeat_rule === "weekly" && parseDate(ev.date).getUTCDay() === targetWd) result.push(ev);
+        else if (ev.repeat_rule === "monthly" && parseDate(ev.date).getUTCDate() === targetDom) result.push(ev);
+      }
+      return result.sort((a, b) => (a.start_time || "").localeCompare(b.start_time || ""));
+    }
+    function getNearestCountdown() {
+      const special = data.Events
+        .filter(e => ["birthday", "deadline", "renewal"].includes(e.event_type) && e.date >= todayISO)
+        .sort((a, b) => a.date.localeCompare(b.date));
+      if (!special.length) return null;
+      const ev = special[0];
+      return { ...ev, daysLeft: diffDays(todayISO, ev.date) };
+    }
+
+    /* ============================================================
+       V. SYNC CLIENT (ANTI-CORS GOOGLE SHEETS APPS SCRIPT)
+    ============================================================ */
+    function updateSyncIndicator() {
+      const dot = document.getElementById("syncDot");
+      const txt = document.getElementById("syncText");
+      if (!dot || !txt) return;
+      dot.className = "sync-dot";
+      if (!syncCfg.url || !syncCfg.token) {
+        txt.textContent = "Mode Lokal";
+        return;
+      }
+      if (syncStatus === "syncing") {
+        dot.classList.add("syncing");
+        txt.textContent = "Menyinkronkan...";
+      } else if (syncStatus === "offline") {
+        dot.classList.add("offline");
+        txt.textContent = syncQueue.length ? `Offline (${syncQueue.length} antre)` : "Offline / Lokal";
+      } else {
+        dot.classList.add("synced");
+        txt.textContent = "Tersinkron · Google Sheets";
+      }
+    }
+
+    function enqueueSync(op) {
+      if (!syncCfg.url || !syncCfg.token) return;
+      syncQueue.push({ ...op, queuedAt: new Date().toISOString() });
+      persistLocal();
+      flushSyncQueue(true);
+    }
+
+    async function postSheets(payload) {
+      const res = await fetch(syncCfg.url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ token: syncCfg.token, ...payload })
+      });
+      return res.json();
+    }
+
+    async function flushSyncQueue(silent = false) {
+      if (!syncCfg.url || !syncCfg.token || !syncQueue.length) return;
+      syncStatus = "syncing";
+      updateSyncIndicator();
+      const pending = [...syncQueue];
+      try {
+        const json = await postSheets({ action: "batch", ops: pending });
+        if (json && json.ok) {
+          syncQueue = syncQueue.slice(pending.length);
+          syncStatus = "synced";
+          lastSyncedAt = json.syncedAt || new Date().toISOString();
+          persistLocal();
+          if (!silent) showToast("Perubahan terkirim ke Google Sheets.");
+        } else {
+          throw new Error((json && json.error) || "Gagal kirim");
+        }
+      } catch (e) {
+        syncStatus = "offline";
+        if (!silent) showToast("Gagal sync — tersimpan di antrean offline.");
+      }
+      updateSyncIndicator();
+    }
+
+    async function pullFromSheets() {
+      if (!syncCfg.url || !syncCfg.token) {
+        showToast("Isi Web App URL & API Token di Pengaturan terlebih dahulu.");
+        return;
+      }
+      syncStatus = "syncing";
+      updateSyncIndicator();
+      try {
+        if (syncQueue.length) await flushSyncQueue(true);
+        const url = `${syncCfg.url}?token=${encodeURIComponent(syncCfg.token)}`;
+        const res = await fetch(url);
+        const json = await res.json();
+        if (!json || !json.ok || !json.data) throw new Error((json && json.error) || "Respon tidak valid");
+
+        // Simple conflict detection on Tasks updated_at
+        const cloudTasks = json.data.Tasks || [];
+        const conflicts = [];
+        for (const ct of cloudTasks) {
+          const lt = data.Tasks.find(x => x.id === ct.id);
+          if (lt && lt.updated_at && ct.updated_at && ct.updated_at > lt.updated_at && lt.title !== ct.title) {
+            conflicts.push({ local: lt, cloud: ct });
+          }
+        }
+        if (conflicts.length) {
+          openConflictModal(conflicts, json.data, json.syncedAt);
+          return;
+        }
+        applyCloudData(json.data, json.syncedAt);
+      } catch (e) {
+        syncStatus = "offline";
+        showToast("Tidak bisa menjangkau Google Sheets. Mode lokal aktif.");
+      }
+      updateSyncIndicator();
+    }
+
+    function applyCloudData(cloud, syncedAt) {
+      const tabs = ["Settings","Categories","Goals","Milestones","Tasks","Habits","HabitLogs","Events","WeeklyPlans","Reviews","Templates","DailyLogs"];
+      tabs.forEach(t => {
+        if (Array.isArray(cloud[t])) data[t] = cloud[t];
+      });
+      syncStatus = "synced";
+      lastSyncedAt = syncedAt || new Date().toISOString();
+      persistLocal();
+      updateSyncIndicator();
+      showToast("Data berhasil disinkronkan dari Google Sheets.");
+      render();
+    }
+
+    function openConflictModal(conflicts, cloudData, syncedAt) {
+      const html = `
+        <div class="overlay" onclick="closeModal()">
+          <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-head">
+              <h3 class="modal-title">Deteksi Konflik Sinkronisasi</h3>
+              <button class="icon-btn" onclick="closeModal()">✕</button>
+            </div>
+            <p class="small muted">Ditemukan ${conflicts.length} tugas yang memiliki versi lebih baru di Google Sheets dibanding perangkat ini.</p>
+            <div style="display:flex;flex-direction:column;gap:10px;margin:14px 0;">
+              ${conflicts.map(c => `
+                <div style="border:1px solid var(--border);border-radius:6px;padding:10px;">
+                  <div class="micro">Lokal</div><div>${esc(c.local.title)}</div>
+                  <div class="micro" style="margin-top:6px;">Cloud (${esc(c.cloud.updated_at)})</div><div class="h2-color">${esc(c.cloud.title)}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="modal-foot">
+              <button class="btn" onclick="resolveConflictKeepLocal()">Timpa dengan Versi Lokal</button>
+              <button class="btn btn-primary" id="useCloudBtn">Pakai Versi Cloud</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("modalRoot").innerHTML = html;
+      document.getElementById("useCloudBtn").onclick = () => {
+        closeModal();
+        applyCloudData(cloudData, syncedAt);
+      };
+    }
+    function resolveConflictKeepLocal() {
+      closeModal();
+      enqueueSync({ action: "replaceSheet", sheet: "Tasks", rows: data.Tasks });
+      showToast("Versi lokal dikirim untuk menimpa Cloud.");
+    }
+
+    /* ============================================================
+       VI. TOAST & UNDO
+    ============================================================ */
+    function showToast(msg, undoFn = null) {
+      const id = uid("toast");
+      state.toasts.push({ id, msg, undoFn });
+      renderToasts();
+      setTimeout(() => {
+        state.toasts = state.toasts.filter(t => t.id !== id);
+        renderToasts();
+      }, undoFn ? 5000 : 3200);
+    }
+    function triggerUndo(id) {
+      const t = state.toasts.find(x => x.id === id);
+      if (t && t.undoFn) t.undoFn();
+      state.toasts = state.toasts.filter(x => x.id !== id);
+      renderToasts();
+    }
+    function renderToasts() {
+      const root = document.getElementById("toastRoot");
+      if (!root) return;
+      root.innerHTML = state.toasts.map(t => `
+        <div class="toast">
+          <span>${esc(t.msg)}</span>
+          ${t.undoFn ? `<button class="toast-undo" onclick="triggerUndo('${t.id}')">Urungkan</button>` : ""}
+        </div>
+      `).join("");
+    }
+
+    /* ============================================================
+       VII. SMART QUICK ADD PARSER
+    ============================================================ */
+    function parseQuickAdd(input) {
+      let text = input.trim();
+      let category_id = data.Categories[0]?.id || "cat_pribadi";
+      let due_date = todayISO;
+      let due_time = "";
+      let priority = "Sedang";
+      let duration_minutes = 30;
+      let energy_level = "Sedang";
+      let is_hard_deadline = false;
+      let repeat_rule = "none";
+
+      // Hashtag category
+      const hashMatch = text.match(/#([a-zA-Z0-9_-]+)/);
+      if (hashMatch) {
+        const tag = "#" + hashMatch[1].toLowerCase();
+        const cat = data.Categories.find(c => (c.hashtag || "").toLowerCase() === tag);
+        if (cat) category_id = cat.id;
+        text = text.replace(hashMatch[0], "");
+      }
+      // Hard deadline
+      if (/(^|\s)!hard(\s|$)/i.test(text)) {
+        is_hard_deadline = true;
+        text = text.replace(/(^|\s)!hard(\s|$)/i, " ");
+      }
+      // Date keywords
+      const isoMatch = text.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
+      if (isoMatch) { due_date = isoMatch[1]; text = text.replace(isoMatch[0], ""); }
+      else if (/\bhari ini\b/i.test(text)) { due_date = todayISO; text = text.replace(/\bhari ini\b/i, ""); }
+      else if (/\bbesok\b/i.test(text)) { due_date = addDays(todayISO, 1); text = text.replace(/\bbesok\b/i, ""); }
+      else if (/\blusa\b/i.test(text)) { due_date = addDays(todayISO, 2); text = text.replace(/\blusa\b/i, ""); }
+      else if (/\binbox\b/i.test(text)) { due_date = ""; text = text.replace(/\binbox\b/i, ""); }
+
+      // Time HH:MM
+      const timeMatch = text.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+      if (timeMatch) {
+        due_time = `${String(timeMatch[1]).padStart(2,"0")}:${timeMatch[2]}`;
+        text = text.replace(timeMatch[0], "");
+      }
+      // Duration 30m / 1j / 2j
+      const durM = text.match(/\b(\d+)\s*m(?:nt)?\b/i);
+      const durJ = text.match(/\b(\d+)\s*j(?:am)?\b/i);
+      if (durM) { duration_minutes = Number(durM[1]); text = text.replace(durM[0], ""); }
+      else if (durJ) { duration_minutes = Number(durJ[1]) * 60; text = text.replace(durJ[0], ""); }
+
+      // Priority
+      if (/\btinggi\b/i.test(text)) { priority = "Tinggi"; text = text.replace(/\btinggi\b/i, ""); }
+      else if (/\brendah\b/i.test(text)) { priority = "Rendah"; text = text.replace(/\brendah\b/i, ""); }
+      else if (/\bsedang\b/i.test(text)) { priority = "Sedang"; text = text.replace(/\bsedang\b/i, ""); }
+
+      // Energy
+      if (/\bring?an\b/i.test(text)) { energy_level = "Ringan"; text = text.replace(/\bring?an\b/i, ""); }
+      else if (/\bberat\b/i.test(text)) { energy_level = "Berat"; text = text.replace(/\bberat\b/i, ""); }
+
+      // Repeat
+      if (/\bharian\b/i.test(text)) { repeat_rule = "daily"; text = text.replace(/\bharian\b/i, ""); }
+      else if (/\bmingguan\b/i.test(text)) { repeat_rule = "weekly"; text = text.replace(/\bmingguan\b/i, ""); }
+      else if (/\bbulanan\b/i.test(text)) { repeat_rule = "monthly"; text = text.replace(/\bbulanan\b/i, ""); }
+
+      return {
+        id: uid("task"),
+        title: text.replace(/\s+/g, " ").trim() || input.trim(),
+        notes: "",
+        category_id,
+        goal_id: "",
+        milestone_id: "",
+        priority,
+        due_date,
+        due_time,
+        completed: false,
+        subtasks_json: "[]",
+        updated_at: new Date().toISOString(),
+        status: "todo",
+        waiting_on: "",
+        resource_url: "",
+        duration_minutes,
+        repeat_rule,
+        is_hard_deadline,
+        energy_level
+      };
+    }
+
+    function handleQuickAddSubmit(e, inputId) {
+      e.preventDefault();
+      const inp = document.getElementById(inputId);
+      if (!inp || !inp.value.trim()) return;
+      const task = parseQuickAdd(inp.value);
+      data.Tasks.unshift(task);
+      persistLocal();
+      enqueueSync({ action: "upsert", sheet: "Tasks", row: task });
+      inp.value = "";
+      showToast(`Tugas ditambahkan: ${task.title}`);
+      render();
+    }
+
+    /* ============================================================
+       VIII. TASK, HABIT, EVENT & TEMPLATE MUTATIONS
+    ============================================================ */
+    function toggleTaskComplete(id) {
+      const idx = data.Tasks.findIndex(t => t.id === id);
+      if (idx < 0) return;
+      const task = data.Tasks[idx];
+      const prev = { ...task };
+      task.completed = !task.completed;
+      task.status = task.completed ? "done" : (task.waiting_on ? "waiting" : "todo");
+      task.updated_at = new Date().toISOString();
+
+      let spawnedId = null;
+      if (task.completed && task.repeat_rule && task.repeat_rule !== "none" && task.due_date) {
+        const nextDate = task.repeat_rule === "daily" ? addDays(task.due_date, 1)
+          : task.repeat_rule === "weekly" ? addDays(task.due_date, 7)
+          : addMonths(task.due_date, 1);
+        const clone = {
+          ...task,
+          id: uid("task"),
+          due_date: nextDate,
+          completed: false,
+          status: "todo",
+          updated_at: new Date().toISOString()
+        };
+        data.Tasks.push(clone);
+        spawnedId = clone.id;
+        enqueueSync({ action: "upsert", sheet: "Tasks", row: clone });
+      }
+      persistLocal();
+      enqueueSync({ action: "upsert", sheet: "Tasks", row: task });
+      showToast(task.completed ? "Tugas selesai" : "Tugas dibuka kembali", () => {
+        Object.assign(data.Tasks[idx], prev);
+        if (spawnedId) data.Tasks = data.Tasks.filter(x => x.id !== spawnedId);
+        persistLocal();
+        enqueueSync({ action: "upsert", sheet: "Tasks", row: data.Tasks[idx] });
+        render();
+      });
+      render();
+    }
+
+    function deleteTask(id) {
+      const idx = data.Tasks.findIndex(t => t.id === id);
+      if (idx < 0) return;
+      const removed = data.Tasks.splice(idx, 1)[0];
+      persistLocal();
+      enqueueSync({ action: "delete", sheet: "Tasks", keyValue: id });
+      showToast("Tugas dihapus", () => {
+        data.Tasks.splice(idx, 0, removed);
+        persistLocal();
+        enqueueSync({ action: "upsert", sheet: "Tasks", row: removed });
+        render();
+      });
+      render();
+    }
+
+    function moveTaskDate(id, newDate) {
+      const task = data.Tasks.find(t => t.id === id);
+      if (!task) return;
+      task.due_date = newDate;
+      task.updated_at = new Date().toISOString();
+      persistLocal();
+      enqueueSync({ action: "upsert", sheet: "Tasks", row: task });
+      showToast(newDate ? `Dipindah ke ${formatIDShort(newDate)}` : "Dipindah ke Inbox");
+      render();
+    }
+
+    function startInlineEdit(id) {
+      state.ui.editingTaskId = id;
+      render();
+      setTimeout(() => {
+        const el = document.getElementById("inlineEditInput");
+        if (el) { el.focus(); el.select(); }
+      }, 20);
+    }
+    function commitInlineEdit(id, val) {
+      state.ui.editingTaskId = null;
+      const task = data.Tasks.find(t => t.id === id);
+      const trimmed = (val || "").trim();
+      if (task && trimmed && trimmed !== task.title) {
+        task.title = trimmed;
+        task.updated_at = new Date().toISOString();
+        persistLocal();
+        enqueueSync({ action: "upsert", sheet: "Tasks", row: task });
+        showToast("Tersimpan");
+      }
+      render();
+    }
+
+    function cycleHabitLog(habitId, dateISO) {
+      const order = ["", "done", "skip", "miss"];
+      const idx = data.HabitLogs.findIndex(l => l.habit_id === habitId && l.date === dateISO);
+      const cur = idx >= 0 ? data.HabitLogs[idx].status : "";
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      if (!next && idx >= 0) {
+        const removed = data.HabitLogs.splice(idx, 1)[0];
+        enqueueSync({ action: "delete", sheet: "HabitLogs", keyValue: removed.id });
+      } else if (next && idx >= 0) {
+        data.HabitLogs[idx].status = next;
+        enqueueSync({ action: "upsert", sheet: "HabitLogs", row: data.HabitLogs[idx] });
+      } else if (next) {
+        const row = { id: uid("hl"), habit_id: habitId, date: dateISO, status: next };
+        data.HabitLogs.push(row);
+        enqueueSync({ action: "upsert", sheet: "HabitLogs", row });
+      }
+      persistLocal();
+      render();
+    }
+
+    function applyTemplate(tplId, startDate) {
+      const tpl = data.Templates.find(t => t.id === tplId);
+      if (!tpl) return;
+      const items = safeParseJSON(tpl.tasks_json, []);
+      const baseDate = startDate || todayISO;
+      items.forEach((item, i) => {
+        const task = {
+          id: uid("task"),
+          title: item.title,
+          notes: `Dari template SOP: ${tpl.name}`,
+          category_id: tpl.category_id || "cat_pribadi",
+          goal_id: "", milestone_id: "",
+          priority: item.priority || "Sedang",
+          due_date: addDays(baseDate, i),
+          due_time: "",
+          completed: false,
+          subtasks_json: "[]",
+          updated_at: new Date().toISOString(),
+          status: "todo", waiting_on: "", resource_url: "",
+          duration_minutes: Number(item.duration_minutes) || 30,
+          repeat_rule: "none",
+          is_hard_deadline: !!item.is_hard_deadline,
+          energy_level: item.energy_level || "Sedang"
+        };
+        data.Tasks.unshift(task);
+        enqueueSync({ action: "upsert", sheet: "Tasks", row: task });
+      });
+      persistLocal();
+      closeModal();
+      showToast(`${items.length} tugas dibuat dari template "${tpl.name}".`);
+      navigate("todos");
+    }
+
+    /* ============================================================
+       IX. ZEN FOCUS TIMER (30/10 + SOFT CHIME)
+    ============================================================ */
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(528, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.4);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 1.4);
+      } catch (e) {}
+    }
+
+    function openZenFocus(taskId) {
+      const mins = Number(getSetting("study_interval_minutes", "30")) || 30;
+      clearInterval(state.zen.intervalId);
+      state.zen = { open: true, taskId, phase: "focus", secondsLeft: mins * 60, running: false, intervalId: null };
+      renderZen();
+    }
+    function closeZenFocus() {
+      clearInterval(state.zen.intervalId);
+      state.zen.open = false;
+      state.zen.running = false;
+      renderZen();
+    }
+    function toggleZenTimer() {
+      if (state.zen.running) {
+        clearInterval(state.zen.intervalId);
+        state.zen.running = false;
+        renderZen();
+        return;
+      }
+      state.zen.running = true;
+      state.zen.intervalId = setInterval(() => {
+        if (state.zen.secondsLeft > 0) {
+          state.zen.secondsLeft--;
+          renderZen();
+        } else {
+          clearInterval(state.zen.intervalId);
+          state.zen.running = false;
+          playChime();
+          showToast(state.zen.phase === "focus" ? "Sesi fokus selesai — saatnya istirahat!" : "Waktu istirahat selesai!");
+          switchZenPhase(state.zen.phase === "focus" ? "break" : "focus");
+        }
+      }, 1000);
+      renderZen();
+    }
+    function switchZenPhase(phase) {
+      clearInterval(state.zen.intervalId);
+      state.zen.running = false;
+      state.zen.phase = phase;
+      const m = phase === "focus"
+        ? (Number(getSetting("study_interval_minutes", "30")) || 30)
+        : (Number(getSetting("break_interval_minutes", "10")) || 10);
+      state.zen.secondsLeft = m * 60;
+      renderZen();
+    }
+    function renderZen() {
+      const root = document.getElementById("zenRoot");
+      if (!state.zen.open) { root.innerHTML = ""; return; }
+      const task = data.Tasks.find(t => t.id === state.zen.taskId);
+      const total = (state.zen.phase === "focus"
+        ? (Number(getSetting("study_interval_minutes", "30")) || 30)
+        : (Number(getSetting("break_interval_minutes", "10")) || 10)) * 60;
+      const pct = total ? state.zen.secondsLeft / total : 0;
+      const r = 108, circ = 2 * Math.PI * r;
+      const mm = String(Math.floor(state.zen.secondsLeft / 60)).padStart(2, "0");
+      const ss = String(state.zen.secondsLeft % 60).padStart(2, "0");
+      const cat = task ? getCategory(task.category_id) : null;
+
+      root.innerHTML = `
+        <div class="zen-overlay">
+          <div class="micro" style="margin-bottom:8px;">${state.zen.phase === "focus" ? "Mode Fokus · Zen" : "Waktu Istirahat"}</div>
+          <h2 class="serif h2-color" style="font-size:32px;font-weight:400;margin:0 0 6px;max-width:640px;">${esc(task ? task.title : "Fokus Tanpa Distraksi")}</h2>
+          ${cat ? `<div class="cat-meta" style="margin-bottom:10px;"><span class="cat-dot" style="background:${getCatColor(cat)}"></span>${esc(cat.name)} · ${formatDuration(task.duration_minutes)}</div>` : ""}
+          <div class="zen-ring-wrap">
+            <svg width="240" height="240" viewBox="0 0 240 240" style="transform:rotate(-90deg);">
+              <circle cx="120" cy="120" r="${r}" fill="none" stroke="var(--border)" stroke-width="3"/>
+              <circle cx="120" cy="120" r="${r}" fill="none" stroke="var(--h2)" stroke-width="3"
+                stroke-dasharray="${circ}" stroke-dashoffset="${circ * (1 - pct)}" style="transition:stroke-dashoffset 0.9s linear;"/>
+            </svg>
+            <div class="zen-time">${mm}:${ss}<span class="micro" style="margin-top:6px;">${state.zen.phase === "focus" ? "Fokus" : "Istirahat"}</span></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:22px;">
+            <button class="btn btn-primary" onclick="toggleZenTimer()">${state.zen.running ? "Jeda" : "Mulai"}</button>
+            <button class="btn" onclick="switchZenPhase('${state.zen.phase}')">Reset</button>
+            <button class="btn" onclick="switchZenPhase('${state.zen.phase === "focus" ? "break" : "focus"}')">${state.zen.phase === "focus" ? "Pindah Istirahat" : "Pindah Fokus"}</button>
+          </div>
+          ${task ? `
+            <div style="width:100%;max-width:460px;text-align:left;margin-bottom:18px;">
+              <label class="field-label">Catatan Cepat Sesi</label>
+              <textarea class="textarea" onchange="updateTaskNote('${task.id}', this.value)" placeholder="Tulis progres atau poin penting...">${esc(task.notes || "")}</textarea>
+            </div>
+          ` : ""}
+          <div style="display:flex;gap:12px;">
+            ${task && !task.completed ? `<button class="btn btn-primary" onclick="toggleTaskComplete('${task.id}');closeZenFocus();">Selesai &amp; Tutup</button>` : ""}
+            <button class="btn-link" onclick="closeZenFocus()">Keluar dari Mode Fokus</button>
+          </div>
+        </div>
+      `;
+    }
+    function updateTaskNote(id, val) {
+      const t = data.Tasks.find(x => x.id === id);
+      if (t) {
+        t.notes = val;
+        t.updated_at = new Date().toISOString();
+        persistLocal();
+        enqueueSync({ action: "upsert", sheet: "Tasks", row: t });
+      }
+    }
+
+    /* ============================================================
+       X. EXPORT .ICS & JSON BACKUP
+    ============================================================ */
+    function exportICS() {
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Life Planner 2027//ID",
+        "CALSCALE:GREGORIAN",
+        "X-WR-CALNAME:Life Planner 2027",
+        "X-WR-TIMEZONE:Asia/Jakarta"
+      ];
+      data.Events.forEach(ev => {
+        const d = (ev.date || "2027-01-01").replace(/-/g, "");
+        const st = (ev.start_time || "09:00").replace(":", "") + "00";
+        const et = (ev.end_time || "10:00").replace(":", "") + "00";
+        lines.push("BEGIN:VEVENT");
+        lines.push(`UID:${ev.id}@lifeplanner2027`);
+        lines.push(`DTSTART;TZID=Asia/Jakarta:${d}T${st}`);
+        lines.push(`DTEND;TZID=Asia/Jakarta:${d}T${et}`);
+        lines.push(`SUMMARY:${(ev.title || "").replace(/,/g, "\\,")}`);
+        if (ev.location) lines.push(`LOCATION:${ev.location.replace(/,/g, "\\,")}`);
+        if (ev.notes) lines.push(`DESCRIPTION:${ev.notes.replace(/\n/g, "\\n")}`);
+        if (ev.repeat_rule === "daily") lines.push("RRULE:FREQ=DAILY");
+        if (ev.repeat_rule === "weekly") lines.push("RRULE:FREQ=WEEKLY");
+        if (ev.repeat_rule === "monthly") lines.push("RRULE:FREQ=MONTHLY");
+        lines.push("END:VEVENT");
+      });
+      lines.push("END:VCALENDAR");
+      downloadFile("life-planner-2027.ics", lines.join("\r\n"), "text/calendar;charset=utf-8");
+      showToast("File .ics siap diimpor ke Google Calendar.");
+    }
+
+    function exportJSON() {
+      downloadFile(`life-planner-2027-backup-${todayISO}.json`, JSON.stringify(data, null, 2), "application/json");
+      showToast("Backup JSON berhasil diunduh.");
+    }
+
+    function importJSON(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const parsed = safeParseJSON(reader.result, null);
+        if (!parsed || !parsed.Tasks || !parsed.Settings) {
+          showToast("File backup JSON tidak valid.");
+          return;
+        }
+        data = parsed;
+        persistLocal();
+        showToast("Backup JSON berhasil dipulihkan.");
+        render();
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadFile(name, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    /* ============================================================
+       XI. NAVIGATION SHELL
+    ============================================================ */
+    const NAV_ITEMS = [
+      { id: "dashboard", roman: "I", label: "Dasbor Hari Ini", short: "Dasbor" },
+      { id: "todos", roman: "II", label: "To-Do List", short: "Tugas" },
+      { id: "weekly", roman: "III", label: "Rencana Mingguan", short: "Minggu" },
+      { id: "calendar", roman: "IV", label: "Kalender 2027", short: "Kalender" },
+      { id: "goals", roman: "V", label: "Goals & Pilar Hidup", short: "Goals" },
+      { id: "settings", roman: "VI", label: "Review & Pengaturan", short: "Review" }
+    ];
+
+    function navigate(route) {
+      state.route = route;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    }
+
+    function renderNav() {
+      document.getElementById("sidebarNav").innerHTML = NAV_ITEMS.map(n => `
+        <button class="nav-item ${state.route === n.id ? "active" : ""}" onclick="navigate('${n.id}')">
+          <span class="nav-roman">${n.roman}</span>
+          <span>· ${n.label}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("bottomNav").innerHTML = NAV_ITEMS.map(n => `
+        <button class="${state.route === n.id ? "active" : ""}" onclick="navigate('${n.id}')">
+          <span class="serif" style="font-size:14px;">${n.roman}</span>
+          <span>${n.short}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("sidebarOwner").textContent = getSetting("owner_name", "Agnes Gabriela");
+      updateSyncIndicator();
+    }
+
+    /* ============================================================
+       XII. SHARED TASK ROW RENDERER
+    ============================================================ */
+    function renderTaskRow(t, showDate = true) {
+      const cat = getCategory(t.category_id);
+      const isEditing = state.ui.editingTaskId === t.id;
+      const subs = safeParseJSON(t.subtasks_json, []);
+      const expanded = state.ui.expandedTask === t.id;
+
+      return `
+        <div class="task-row">
+          <button class="check-box ${t.completed ? "checked" : ""}" onclick="toggleTaskComplete('${t.id}')" title="Tandai selesai">
+            ${t.completed ? "✓" : ""}
+          </button>
+          <div class="task-main">
+            ${isEditing ? `
+              <input id="inlineEditInput" class="inline-edit-input" value="${esc(t.title)}"
+                onkeydown="if(event.key==='Enter') commitInlineEdit('${t.id}', this.value); if(event.key==='Escape'){state.ui.editingTaskId=null;render();}"
+                onblur="commitInlineEdit('${t.id}', this.value)" />
+            ` : `
+              <div class="task-title ${t.completed ? "done" : ""}" onclick="startInlineEdit('${t.id}')" title="Klik untuk edit cepat">${esc(t.title)}</div>
+            `}
+            <div class="task-sub">
+              <span class="cat-meta"><span class="cat-dot" style="background:${getCatColor(cat)}"></span>${esc(cat.name)}</span>
+              ${t.is_hard_deadline ? `<span class="h1-color"><span class="hard-dot"></span>Hard</span>` : ""}
+              ${showDate && t.due_date ? `<span class="tabular">${formatIDShort(t.due_date)}${t.due_time ? " · " + esc(t.due_time) : ""}</span>` : (t.due_time ? `<span class="tabular">${esc(t.due_time)}</span>` : "")}
+              ${t.duration_minutes ? `<span class="tabular">${formatDuration(t.duration_minutes)}</span>` : ""}
+              ${t.energy_level ? `<span>${esc(t.energy_level)}</span>` : ""}
+              ${t.status === "waiting" ? `<span class="brass-color">Menunggu: ${esc(t.waiting_on || "konfirmasi")}</span>` : ""}
+              ${t.repeat_rule && t.repeat_rule !== "none" ? `<span>↻ ${t.repeat_rule === "daily" ? "Harian" : t.repeat_rule === "weekly" ? "Mingguan" : "Bulanan"}</span>` : ""}
+              ${t.resource_url ? `<a href="${esc(t.resource_url)}" target="_blank" rel="noopener" title="Buka tautan lampiran">↗ Tautan</a>` : ""}
+              ${subs.length ? `<button class="btn-link" style="padding:0;" onclick="state.ui.expandedTask = state.ui.expandedTask==='${t.id}'?null:'${t.id}'; render();">${subs.filter(s=>s.done).length}/${subs.length} sub</button>` : ""}
+            </div>
+            ${expanded ? `
+              <div style="margin-top:8px;padding-left:8px;border-left:1px solid var(--border);display:flex;flex-direction:column;gap:5px;">
+                ${subs.map((s, si) => `
+                  <label style="display:flex;align-items:center;gap:7px;font-size:12px;cursor:pointer;">
+                    <input type="checkbox" ${s.done ? "checked" : ""} onchange="toggleSubtask('${t.id}', ${si})" />
+                    <span class="${s.done ? "muted" : ""}" style="${s.done ? "text-decoration:line-through;" : ""}">${esc(s.title)}</span>
+                  </label>
+                `).join("")}
+                <div style="display:flex;gap:6px;margin-top:4px;">
+                  <input class="input" style="padding:4px 8px;font-size:12px;" placeholder="+ Sub-task baru..." id="subInput_${t.id}"
+                    onkeydown="if(event.key==='Enter') addSubtask('${t.id}')" />
+                  <button class="btn btn-sm" onclick="addSubtask('${t.id}')">Tambah</button>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+          <div class="task-actions">
+            <button class="icon-btn" onclick="openZenFocus('${t.id}')" title="Mulai Focus Timer">▷</button>
+            <button class="icon-btn" onclick="openTaskModal('${t.id}')" title="Edit lengkap">✎</button>
+            <button class="icon-btn danger" onclick="deleteTask('${t.id}')" title="Hapus">×</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleSubtask(taskId, idx) {
+      const t = data.Tasks.find(x => x.id === taskId);
+      if (!t) return;
+      const subs = safeParseJSON(t.subtasks_json, []);
+      if (subs[idx]) subs[idx].done = !subs[idx].done;
+      t.subtasks_json = JSON.stringify(subs);
+      t.updated_at = new Date().toISOString();
+      persistLocal();
+      enqueueSync({ action: "upsert", sheet: "Tasks", row: t });
+      render();
+    }
+    function addSubtask(taskId) {
+      const el = document.getElementById("subInput_" + taskId);
+      if (!el || !el.value.trim()) return;
+      const t = data.Tasks.find(x => x.id === taskId);
+      const subs = safeParseJSON(t.subtasks_json, []);
+      subs.push({ title: el.value.trim(), done: false });
+      t.subtasks_json = JSON.stringify(subs);
+      t.updated_at = new Date().toISOString();
+      persistLocal();
+      enqueueSync({ action: "upsert", sheet: "Tasks", row: t });
+      render();
+    }
+
+    /* ============================================================
+       XIII. MODULE I — DASBOR HARI INI
+    ============================================================ */
+    function renderDashboard() {
+      const hr = getWibHour();
+      const greet = hr < 11 ? "Selamat pagi" : hr < 15 ? "Selamat siang" : hr < 18 ? "Selamat sore" : "Selamat malam";
+      const firstName = getSetting("owner_name", "Agnes Gabriela").split(" ")[0];
+      const overallPct = getOverallGoalsProgress();
+      const todayTasksAll = data.Tasks.filter(t => t.due_date === todayISO);
+      const doneToday = todayTasksAll.filter(t => t.completed).length;
+      const totalDurToday = todayTasksAll.reduce((a, t) => a + (Number(t.duration_minutes) || 0), 0);
+      const duoHabit = data.Habits[0];
+      const duoStreak = duoHabit ? getHabitStreak(duoHabit.id) : 0;
+      const countdown = getNearestCountdown();
+
+      // Filtered dash tasks
+      let dashTasks = todayTasksAll.slice();
+      if (state.ui.dashTab === "important") dashTasks = dashTasks.filter(t => t.priority === "Tinggi" || t.is_hard_deadline);
+      if (state.ui.dashTab === "open") dashTasks = dashTasks.filter(t => !t.completed);
+      if (state.ui.lowEnergy) dashTasks = dashTasks.filter(t => t.energy_level === "Ringan" || t.is_hard_deadline);
+
+      // Ring math
+      const r = 20, c = 2 * Math.PI * r;
+      const weekMon = getMonday(todayISO);
+      const weekDays = Array.from({ length: 7 }, (_, i) => addDays(weekMon, i));
+
+      // Mini calendar
+      const y = state.ui.calYear, m = state.ui.calMonth;
+      const firstDay = new Date(Date.UTC(y, m, 1));
+      const startOffset = (firstDay.getUTCDay() + 6) % 7;
+      const gridStart = addDays(`${y}-${String(m+1).padStart(2,"0")}-01`, -startOffset);
+      const miniDays = Array.from({ length: 35 }, (_, i) => addDays(gridStart, i));
+
+      const pulseToday = data.DailyLogs.find(l => l.date === todayISO) || { date: todayISO, mood_score: 4, sleep_hours: "", note: "" };
+
+      return `
+        <header class="page-header">
+          <div>
+            <h1 class="greeting-h1">${greet}, ${esc(firstName)}.</h1>
+            <p class="greeting-sub">${formatIDDate(todayISO)} — ${esc(getSetting("annual_theme"))}</p>
+          </div>
+          <div class="metrics-row">
+            <div class="metric-item">
+              <svg width="48" height="48" viewBox="0 0 48 48" style="transform:rotate(-90deg);">
+                <circle cx="24" cy="24" r="${r}" fill="none" stroke="var(--border)" stroke-width="2.5"/>
+                <circle cx="24" cy="24" r="${r}" fill="none" stroke="var(--h1)" stroke-width="2.5"
+                  stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - overallPct / 100)}"/>
+              </svg>
+              <div>
+                <div class="metric-val">${overallPct}%</div>
+                <div class="metric-label">Progres Goals 2027</div>
+              </div>
+            </div>
+            <div class="metric-sep"></div>
+            <div>
+              <div class="metric-val">${doneToday} / ${todayTasksAll.length}</div>
+              <div class="metric-label">Tugas Hari Ini · ${formatDuration(totalDurToday)}</div>
+            </div>
+            <div class="metric-sep"></div>
+            <div>
+              <div class="metric-val">${duoStreak} Hari</div>
+              <div class="metric-label">Streak ${esc(duoHabit ? duoHabit.name : "Habit")}</div>
+            </div>
+          </div>
+        </header>
+
+        <form class="quick-add" onsubmit="handleQuickAddSubmit(event, 'dashQuickAdd')">
+          <span class="h2-color" style="font-size:15px;">+</span>
+          <input id="dashQuickAdd" placeholder='Ketik cepat: "Review materi besok 16:00 tinggi 45m !hard #kuliah"' />
+          <button type="submit" class="btn btn-sm btn-primary">Tambah</button>
+        </form>
+
+        <div class="action-strip no-print">
+          <div class="action-strip-group">
+            <button class="btn-link ${state.ui.lowEnergy ? "active" : ""}" onclick="state.ui.lowEnergy=!state.ui.lowEnergy; render();">
+              ${state.ui.lowEnergy ? "●" : "○"} Low Energy Day
+            </button>
+            <button class="btn-link" onclick="openSweepModal()">Tutup Hari (Sweep)</button>
+            <button class="btn-link ${state.ui.showPulse ? "active" : ""}" onclick="state.ui.showPulse=!state.ui.showPulse; render();">
+              Daily Pulse${pulseToday.mood_score ? ` (${pulseToday.mood_score}/5)` : ""}
+            </button>
+            <button class="btn-link" onclick="openEventModal()">+ Agenda Baru</button>
+          </div>
+          ${countdown ? `
+            <div class="countdown-line ${countdown.daysLeft <= 7 ? "countdown-urgent" : ""}">
+              <span class="micro" style="color:inherit;">Countdown</span>
+              <span class="tabular">H-${countdown.daysLeft} · ${esc(countdown.title)} (${formatIDShort(countdown.date)})</span>
+            </div>
+          ` : ""}
+        </div>
+
+        ${state.ui.showPulse ? `
+          <div class="pulse-bar no-print">
+            <span class="micro">Mood</span>
+            <div style="display:flex;gap:5px;">
+              ${[1,2,3,4,5].map(n => `<button class="mood-btn ${Number(pulseToday.mood_score)===n?'active':''}" onclick="saveDailyPulse({mood_score:${n}})">${n}</button>`).join("")}
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="micro">Tidur (jam)</span>
+              <input class="input tabular" style="width:68px;padding:4px 8px;" value="${esc(pulseToday.sleep_hours)}" placeholder="7.5"
+                onchange="saveDailyPulse({sleep_hours:this.value})" />
+            </div>
+            <input class="input" style="flex:1;min-width:180px;padding:5px 10px;" value="${esc(pulseToday.note)}" placeholder="Satu kalimat catatan hari ini..."
+              onchange="saveDailyPulse({note:this.value})" />
+          </div>
+        ` : ""}
+
+        <div class="dash-grid">
+          <section class="card ticks">
+            <div class="card-head">
+              <div>
+                <h2 class="card-h2">I / Pilar Hidup &amp; Goals 2027</h2>
+                <p class="card-sub">Target &amp; capaian terhubung otomatis dari tugas</p>
+              </div>
+              <button class="btn-link" onclick="navigate('goals')">Lihat semua →</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              ${data.Goals.map(g => {
+                const pct = getGoalProgress(g.id);
+                return `
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;">
+                      <span><strong style="font-weight:500;">${esc(g.pillar)}</strong> <span class="muted">— ${esc(g.title)}</span></span>
+                      <span class="tabular h1-color" style="font-size:12px;">${pct}%</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </section>
+
+          <section class="card ticks">
+            <div class="card-head">
+              <div>
+                <h2 class="card-h2">II / Daftar Tugas Hari Ini</h2>
+                <p class="card-sub">${formatIDDate(todayISO)}</p>
+              </div>
+              <div style="display:flex;gap:10px;font-size:12px;">
+                <button class="btn-link ${state.ui.dashTab==='all'?'active':''}" onclick="state.ui.dashTab='all';render();">Semua</button>
+                <button class="btn-link ${state.ui.dashTab==='important'?'active':''}" onclick="state.ui.dashTab='important';render();">Penting</button>
+                <button class="btn-link ${state.ui.dashTab==='open'?'active':''}" onclick="state.ui.dashTab='open';render();">Belum</button>
+              </div>
+            </div>
+            <div class="task-list">
+              ${dashTasks.length ? dashTasks.map(t => renderTaskRow(t, false)).join("") : `<div class="empty-state">Tidak ada tugas pada filter ini — nikmati ruang kosong hari ini.</div>`}
+            </div>
+            <div style="margin-top:10px;">
+              <button class="btn-link" onclick="openTaskModal(null, '${todayISO}')">+ Tambah Tugas Baru</button>
+            </div>
+          </section>
+
+          <section class="card ticks">
+            <div class="card-head">
+              <div>
+                <h2 class="card-h2">III / Habit Tracker Mingguan</h2>
+                <p class="card-sub">Minggu mulai ${formatIDShort(weekMon)} · Klik siklus: ✓ Selesai · — Izin · × Lewat</p>
+              </div>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="habit-table">
+                <thead>
+                  <tr>
+                    <th>Habit</th>
+                    ${ID_DAYS_SHORT.map(d => `<th>${d}</th>`).join("")}
+                    <th>Capaian</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${data.Habits.filter(h => h.is_active !== false).map(h => {
+                    const doneCount = weekDays.filter(d => getHabitLogStatus(h.id, d) === "done").length;
+                    return `
+                      <tr>
+                        <td style="font-size:12.5px;white-space:nowrap;">${esc(h.name)} <span class="muted tabular small">${esc(h.target_time || "")}</span></td>
+                        ${weekDays.map(d => {
+                          const st = getHabitLogStatus(h.id, d);
+                          const sym = st === "done" ? "✓" : st === "skip" ? "—" : st === "miss" ? "×" : "";
+                          return `<td><button class="habit-cell ${st}" onclick="cycleHabitLog('${h.id}','${d}')" title="${d}">${sym}</button></td>`;
+                        }).join("")}
+                        <td class="tabular small muted">${doneCount}/${h.target_days_per_week || 7}</td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card ticks">
+            <div class="card-head">
+              <div>
+                <h2 class="card-h2">IV / Kalender ${ID_MONTHS[m]} ${y}</h2>
+                <p class="card-sub">Agenda terdekat &amp; ringkasan bulanan</p>
+              </div>
+              <button class="btn-link" onclick="exportICS()">Ekspor .ics</button>
+            </div>
+            <div class="two-col" style="grid-template-columns:1.1fr 1fr;gap:16px;">
+              <div>
+                <div class="cal-grid">
+                  ${ID_DAYS_SHORT.map(d => `<div class="cal-wd">${d}</div>`).join("")}
+                  ${miniDays.map(iso => {
+                    const dt = parseDate(iso);
+                    const other = dt.getUTCMonth() !== m;
+                    const evs = getEventsForDate(iso);
+                    const dots = evs.slice(0, 3).map(ev => `<span style="background:${getCatColor(getCategory(ev.category_id))}"></span>`).join("");
+                    return `
+                      <button class="cal-day-mini ${other ? "other" : ""} ${iso === todayISO ? "today" : ""}"
+                        onclick="state.ui.selectedDate='${iso}'; navigate('calendar');">
+                        ${dt.getUTCDate()}
+                        ${dots ? `<span class="cal-dots">${dots}</span>` : ""}
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div class="micro">Agenda Terdekat</div>
+                ${data.Events.filter(e => e.date >= todayISO).sort((a,b) => a.date.localeCompare(b.date)).slice(0, 4).map(ev => {
+                  const cat = getCategory(ev.category_id);
+                  return `
+                    <div style="font-size:12.5px;padding-bottom:8px;border-bottom:1px solid var(--border);">
+                      <div style="display:flex;justify-content:space-between;gap:6px;">
+                        <span class="h1-color tabular" style="font-size:11.5px;">${formatIDShort(ev.date)}</span>
+                        <span class="muted tabular" style="font-size:11px;">${esc(ev.start_time || "")}</span>
+                      </div>
+                      <div style="margin-top:2px;">${esc(ev.title)}</div>
+                      <div class="cat-meta" style="margin-top:2px;"><span class="cat-dot" style="background:${getCatColor(cat)}"></span>${esc(ev.location || cat.name)}</div>
+                    </div>
+                  `;
+                }).join("") || `<div class="muted small">Belum ada agenda mendatang.</div>`}
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function saveDailyPulse(patch) {
+      const idx = data.DailyLogs.findIndex(l => l.date === todayISO);
+      const row = idx >= 0
+        ? { ...data.DailyLogs[idx], ...patch }
+        : { date: todayISO, mood_score: 4, sleep_hours: "", note: "", ...patch };
+      if (idx >= 0) data.DailyLogs[idx] = row; else data.DailyLogs.push(row);
+      persistLocal();
+      enqueueSync({ action: "upsert", sheet: "DailyLogs", row });
+      showToast("Daily Pulse tersimpan.");
+      render();
+    }
+
+    /* ============================================================
+       XIV. MODULE II — TO-DO LIST & TASK MANAGER
+    ============================================================ */
+    function renderTodos() {
+      let list = data.Tasks.slice();
+      if (state.ui.todoTab === "today") list = list.filter(t => t.due_date === todayISO && !t.completed);
+      else if (state.ui.todoTab === "overdue") list = list.filter(t => t.due_date && t.due_date < todayISO && !t.completed);
+      else if (state.ui.todoTab === "inbox") list = list.filter(t => !t.due_date && !t.completed);
+      else if (state.ui.todoTab === "waiting") list = list.filter(t => t.status === "waiting" && !t.completed);
+      else if (state.ui.todoTab === "done") list = list.filter(t => t.completed);
+
+      if (state.ui.todoCat) list = list.filter(t => t.category_id === state.ui.todoCat);
+      if (state.ui.todoPriority) list = list.filter(t => t.priority === state.ui.todoPriority);
+      if (state.ui.todoEnergy) list = list.filter(t => t.energy_level === state.ui.todoEnergy);
+      if (state.ui.lowEnergy) list = list.filter(t => t.energy_level === "Ringan" || t.is_hard_deadline);
+      if (state.ui.todoSearch) {
+        const q = state.ui.todoSearch.toLowerCase();
+        list = list.filter(t => (t.title || "").toLowerCase().includes(q) || (t.notes || "").toLowerCase().includes(q));
+      }
+
+      if (state.ui.todoSort === "date") {
+        list.sort((a, b) => (a.due_date || "9999").localeCompare(b.due_date || "9999") || (a.due_time || "99:99").localeCompare(b.due_time || "99:99"));
+      } else if (state.ui.todoSort === "priority") {
+        const rank = { Tinggi: 1, Sedang: 2, Rendah: 3 };
+        list.sort((a, b) => (rank[a.priority] || 4) - (rank[b.priority] || 4));
+      } else if (state.ui.todoSort === "duration") {
+        list.sort((a, b) => (Number(b.duration_minutes) || 0) - (Number(a.duration_minutes) || 0));
+      }
+
+      const estMins = list.filter(t => !t.completed).reduce((s, t) => s + (Number(t.duration_minutes) || 0), 0);
+
+      return `
+        <header class="page-header">
+          <div>
+            <h1 class="greeting-h1">II · To-Do List &amp; Task Manager</h1>
+            <p class="greeting-sub">Klik langsung judul tugas untuk inline edit, atau tekan ▷ untuk Mode Fokus.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+            <button class="btn" onclick="openBulkAddModal()">Bulk Add</button>
+            <button class="btn" onclick="openApplyTemplateModal()">Template SOP</button>
+            <button class="btn" onclick="openCategoriesModal()">Kategori</button>
+            <button class="btn btn-primary" onclick="openTaskModal()">+ Tugas Baru</button>
+          </div>
+        </header>
+
+        <form class="quick-add" onsubmit="handleQuickAddSubmit(event, 'todoQuickAdd')">
+          <span class="h2-color" style="font-size:15px;">+</span>
+          <input id="todoQuickAdd" placeholder='Smart Add: "Rapat UKM besok 15:00 tinggi 30m mingguan #ukm !hard" (ketik "inbox" tanpa tanggal)' />
+          <button type="submit" class="btn btn-sm btn-primary">Tambah</button>
+        </form>
+
+        <div class="tabs no-print">
+          ${[
+            ["all","Semua"], ["today","Hari Ini"], ["overdue","Terlambat"],
+            ["inbox","Inbox"], ["waiting","Menunggu"], ["done","Selesai"]
+          ].map(([id, lbl]) => `
+            <button class="tab-btn ${state.ui.todoTab === id ? "active" : ""}" onclick="state.ui.todoTab='${id}'; render();">${lbl}</button>
+          `).join("")}
+        </div>
+
+        <div class="filter-bar no-print">
+          <input class="input" placeholder="Cari tugas..." value="${esc(state.ui.todoSearch)}" oninput="state.ui.todoSearch=this.value; renderTodosListOnly();" />
+          <select class="select" onchange="state.ui.todoCat=this.value; render();">
+            <option value="">Semua Kategori</option>
+            ${data.Categories.map(c => `<option value="${c.id}" ${state.ui.todoCat===c.id?'selected':''}>${esc(c.name)}</option>`).join("")}
+          </select>
+          <select class="select" onchange="state.ui.todoPriority=this.value; render();">
+            <option value="">Semua Prioritas</option>
+            <option ${state.ui.todoPriority==='Tinggi'?'selected':''}>Tinggi</option>
+            <option ${state.ui.todoPriority==='Sedang'?'selected':''}>Sedang</option>
+            <option ${state.ui.todoPriority==='Rendah'?'selected':''}>Rendah</option>
+          </select>
+          <select class="select" onchange="state.ui.todoEnergy=this.value; render();">
+            <option value="">Semua Energi</option>
+            <option ${state.ui.todoEnergy==='Ringan'?'selected':''}>Ringan</option>
+            <option ${state.ui.todoEnergy==='Sedang'?'selected':''}>Sedang</option>
+            <option ${state.ui.todoEnergy==='Berat'?'selected':''}>Berat</option>
+          </select>
+          <select class="select" onchange="state.ui.todoSort=this.value; render();">
+            <option value="date" ${state.ui.todoSort==='date'?'selected':''}>Urut: Tanggal</option>
+            <option value="priority" ${state.ui.todoSort==='priority'?'selected':''}>Urut: Prioritas</option>
+            <option value="duration" ${state.ui.todoSort==='duration'?'selected':''}>Urut: Durasi</option>
+          </select>
+          <span class="muted small tabular" style="margin-left:auto;">Estimasi terbuka: <strong>${formatDuration(estMins)}</strong></span>
+        </div>
+
+        <section class="card ticks">
+          <div class="task-list" id="todosListContainer">
+            ${list.length ? list.map(t => renderTaskRow(t, true)).join("") : `<div class="empty-state">Tidak ada tugas yang sesuai filter.</div>`}
+          </div>
+        </section>
+      `;
+    }
+    function renderTodosListOnly() {
+      const container = document.getElementById("todosListContainer");
+      if (!container) return;
+      let list = data.Tasks.slice();
+      if (state.ui.todoTab === "today") list = list.filter(t => t.due_date === todayISO && !t.completed);
+      else if (state.ui.todoTab === "overdue") list = list.filter(t => t.due_date && t.due_date < todayISO && !t.completed);
+      else if (state.ui.todoTab === "inbox") list = list.filter(t => !t.due_date && !t.completed);
+      else if (state.ui.todoTab === "waiting") list = list.filter(t => t.status === "waiting" && !t.completed);
+      else if (state.ui.todoTab === "done") list = list.filter(t => t.completed);
+      if (state.ui.todoCat) list = list.filter(t => t.category_id === state.ui.todoCat);
+      if (state.ui.todoPriority) list = list.filter(t => t.priority === state.ui.todoPriority);
+      if (state.ui.todoEnergy) list = list.filter(t => t.energy_level === state.ui.todoEnergy);
+      const q = (state.ui.todoSearch || "").toLowerCase();
+      if (q) list = list.filter(t => (t.title || "").toLowerCase().includes(q) || (t.notes || "").toLowerCase().includes(q));
+      container.innerHTML = list.length ? list.map(t => renderTaskRow(t, true)).join("") : `<div class="empty-state">Tidak ada tugas yang sesuai pencarian.</div>`;
+    }
+
+    /* ============================================================
+       XV. MODULE III — RENCANA MINGGUAN (DRAG & DROP)
+    ============================================================ */
+    function getOrCreateWeeklyPlan(weekStart) {
+      let wp = data.WeeklyPlans.find(w => w.week_start === weekStart);
+      if (!wp) {
+        wp = { week_start: weekStart, top_priority_1: "", top_priority_2: "", top_priority_3: "", wins: "", challenges: "", next_week_focus: "" };
+        data.WeeklyPlans.push(wp);
+      }
+      return wp;
+    }
+    function updateWeeklyField(field, val) {
+      const wp = getOrCreateWeeklyPlan(state.ui.weekStart);
+      wp[field] = val;
+      persistLocal();
+      enqueueSync({ action: "upsert", sheet: "WeeklyPlans", row: wp });
+      showToast("Rencana mingguan tersimpan.");
+    }
+
+    function renderWeekly() {
+      const mon = state.ui.weekStart;
+      const days = Array.from({ length: 7 }, (_, i) => addDays(mon, i));
+      const wp = getOrCreateWeeklyPlan(mon);
+
+      return `
+        <header class="page-header">
+          <div>
+            <h1 class="greeting-h1">III · Rencana Mingguan</h1>
+            <p class="greeting-sub">${formatIDShort(mon)} — ${formatIDShort(days[6])} ${days[6].slice(0,4)}</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+            <button class="btn btn-sm" onclick="state.ui.weekStart=addDays(state.ui.weekStart,-7);render();">‹ Minggu Lalu</button>
+            <button class="btn btn-sm" onclick="state.ui.weekStart=getMonday(todayISO);render();">Minggu Ini</button>
+            <button class="btn btn-sm" onclick="state.ui.weekStart=addDays(state.ui.weekStart,7);render();">Minggu Depan ›</button>
+            <button class="btn btn-sm btn-primary" onclick="window.print()">Cetak / PDF</button>
+          </div>
+        </header>
+
+        <section class="card ticks" style="margin-bottom:20px;">
+          <h2 class="card-h2" style="margin-bottom:12px;">Top 3 Prioritas Minggu Ini</h2>
+          <div class="form-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+            <input class="input" value="${esc(wp.top_priority_1)}" placeholder="1. Prioritas utama..." onchange="updateWeeklyField('top_priority_1', this.value)" />
+            <input class="input" value="${esc(wp.top_priority_2)}" placeholder="2. Prioritas kedua..." onchange="updateWeeklyField('top_priority_2', this.value)" />
+            <input class="input" value="${esc(wp.top_priority_3)}" placeholder="3. Prioritas ketiga..." onchange="updateWeeklyField('top_priority_3', this.value)" />
+          </div>
+        </section>
+
+        <div class="week-grid" style="margin-bottom:20px;">
+          ${days.map((iso, i) => {
+            const dTasks = data.Tasks.filter(t => t.due_date === iso).sort((a,b) => (a.due_time||"").localeCompare(b.due_time||""));
+            const mins = dTasks.reduce((s, t) => s + (Number(t.duration_minutes) || 0), 0);
+            const overbooked = mins > 360;
+            return `
+              <div class="day-col ${iso === todayISO ? "today" : ""}"
+                ondragover="event.preventDefault(); this.classList.add('drag-over');"
+                ondragleave="this.classList.remove('drag-over');"
+                ondrop="event.preventDefault(); this.classList.remove('drag-over'); moveTaskDate(event.dataTransfer.getData('text/plain'), '${iso}');">
+                <div class="day-col-head">
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                    <span class="micro ${iso===todayISO?'h1-color':''}">${ID_DAYS_SHORT[i]}</span>
+                    <span class="tabular serif" style="font-size:18px;color:${iso===todayISO?'var(--h1)':'var(--text)'};">${parseDate(iso).getUTCDate()}</span>
+                  </div>
+                  <div class="tabular" style="font-size:10.5px;color:${overbooked?'var(--h1)':'var(--text-muted)'};">${formatDuration(mins)}${overbooked ? " · padat" : ""}</div>
+                </div>
+                ${dTasks.map(t => {
+                  const cat = getCategory(t.category_id);
+                  return `
+                    <div class="day-card ${t.completed ? "done" : ""}" draggable="true" ondragstart="event.dataTransfer.setData('text/plain', '${t.id}')">
+                      <div style="display:flex;align-items:flex-start;gap:6px;">
+                        <input type="checkbox" ${t.completed ? "checked" : ""} onchange="toggleTaskComplete('${t.id}')" style="margin-top:2px;" />
+                        <span style="flex:1;line-height:1.3;">${esc(t.title)}</span>
+                      </div>
+                      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px;">
+                        <span class="cat-meta" style="font-size:10.5px;"><span class="cat-dot" style="background:${getCatColor(cat)}"></span>${esc(t.due_time || formatDuration(t.duration_minutes))}</span>
+                        <select class="no-print" style="font-size:10px;border:none;color:var(--text-muted);" title="Pindah ke hari" onchange="if(this.value) moveTaskDate('${t.id}', this.value)">
+                          <option value="">⇄</option>
+                          ${days.map((di, idx) => `<option value="${di}">${ID_DAYS_SHORT[idx]}</option>`).join("")}
+                          <option value="">Inbox</option>
+                        </select>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+                <button class="btn-link no-print" style="margin-top:auto;font-size:11px;" onclick="openTaskModal(null,'${iso}')">+ Tambah</button>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="dash-grid">
+          <section class="card ticks">
+            <div class="card-head">
+              <div>
+                <h2 class="card-h2">Habit Tracker Mingguan</h2>
+                <p class="card-sub">Klik kotak untuk siklus selesai / izin / lewat</p>
+              </div>
+              <button class="btn btn-sm no-print" onclick="openHabitModal()">+ Tambah Habit</button>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="habit-table">
+                <thead>
+                  <tr>
+                    <th>Habit</th>
+                    ${ID_DAYS_SHORT.map(d => `<th>${d}</th>`).join("")}
+                    <th>Streak</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${data.Habits.filter(h => h.is_active !== false).map(h => `
+                    <tr>
+                      <td style="font-size:12.5px;white-space:nowrap;">
+                        ${esc(h.name)}
+                        <button class="icon-btn danger no-print" style="width:18px;height:18px;font-size:11px;" onclick="deleteHabit('${h.id}')">×</button>
+                      </td>
+                      ${days.map(d => {
+                        const st = getHabitLogStatus(h.id, d);
+                        return `<td><button class="habit-cell ${st}" onclick="cycleHabitLog('${h.id}','${d}')">${st==="done"?"✓":st==="skip"?"—":st==="miss"?"×":""}</button></td>`;
+                      }).join("")}
+                      <td class="tabular small h1-color">${getHabitStreak(h.id)}h</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card ticks">
+            <h2 class="card-h2" style="margin-bottom:12px;">Refleksi Mingguan</h2>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <label class="field-label">Yang Berhasil (Wins)</label>
+                <textarea class="textarea" onchange="updateWeeklyField('wins', this.value)" placeholder="Hal baik yang berjalan lancar minggu ini...">${esc(wp.wins)}</textarea>
+              </div>
+              <div>
+                <label class="field-label">Kendala (Challenges)</label>
+                <textarea class="textarea" onchange="updateWeeklyField('challenges', this.value)" placeholder="Hambatan yang perlu diantisipasi...">${esc(wp.challenges)}</textarea>
+              </div>
+              <div>
+                <label class="field-label">Fokus Minggu Depan</label>
+                <textarea class="textarea" onchange="updateWeeklyField('next_week_focus', this.value)" placeholder="Satu perbaikan kecil untuk minggu depan...">${esc(wp.next_week_focus)}</textarea>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /* ============================================================
+       XVI. MODULE IV — KALENDER 2027
+    ============================================================ */
+    function renderCalendar() {
+      const y = state.ui.calYear, m = state.ui.calMonth;
+      const firstDay = new Date(Date.UTC(y, m, 1));
+      const startOffset = (firstDay.getUTCDay() + 6) % 7;
+      const gridStart = addDays(`${y}-${String(m+1).padStart(2,"0")}-01`, -startOffset);
+      const gridDays = Array.from({ length: 42 }, (_, i) => addDays(gridStart, i));
+
+      const sel = state.ui.selectedDate;
+      const selEvents = getEventsForDate(sel);
+      const selTasks = data.Tasks.filter(t => t.due_date === sel);
+      const selHoliday = FIXED_HOLIDAYS_2027[sel];
+
+      return `
+        <header class="page-header">
+          <div>
+            <h1 class="greeting-h1">IV · Kalender ${ID_MONTHS[m]} ${y}</h1>
+            <p class="greeting-sub">Agenda, jadwal berulang, tugas jatuh tempo, &amp; ekspor Google Calendar.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+            <button class="btn btn-sm" onclick="shiftCalMonth(-1)">‹</button>
+            <select class="select" style="width:auto;padding:5px 8px;" onchange="state.ui.calMonth=Number(this.value);render();">
+              ${ID_MONTHS.map((nm, i) => `<option value="${i}" ${i===m?'selected':''}>${nm} 2027</option>`).join("")}
+            </select>
+            <button class="btn btn-sm" onclick="shiftCalMonth(1)">›</button>
+            <button class="btn btn-sm" onclick="state.ui.calView=state.ui.calView==='month'?'agenda':'month';render();">${state.ui.calView==='month'?'Agenda':'Bulanan'}</button>
+            <button class="btn btn-sm" onclick="exportICS()">Ekspor .ics</button>
+            <button class="btn btn-sm" onclick="pushGoogleCalendar()">Push Google Cal</button>
+            <button class="btn btn-sm btn-primary" onclick="openEventModal(null,'${sel}')">+ Event</button>
+          </div>
+        </header>
+
+        <div class="two-col">
+          <section class="card ticks">
+            ${state.ui.calView === "month" ? `
+              <div class="cal-grid">
+                ${ID_DAYS_SHORT.map(d => `<div class="cal-wd">${d}</div>`).join("")}
+                ${gridDays.map(iso => {
+                  const dt = parseDate(iso);
+                  const other = dt.getUTCMonth() !== m;
+                  const evs = getEventsForDate(iso);
+                  const tks = data.Tasks.filter(t => t.due_date === iso);
+                  const hol = FIXED_HOLIDAYS_2027[iso];
+                  return `
+                    <button class="cal-day-full ${other ? "other" : ""} ${iso === sel ? "selected" : ""}" onclick="state.ui.selectedDate='${iso}'; render();">
+                      <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+                        <span class="cal-day-num ${iso === todayISO ? "today" : ""}">${dt.getUTCDate()}</span>
+                        ${hol ? `<span class="hard-dot" title="${esc(hol)}"></span>` : ""}
+                      </div>
+                      ${evs.slice(0,2).map(ev => `<div class="cal-chip"><span class="cat-dot" style="background:${getCatColor(getCategory(ev.category_id))}"></span>${esc(ev.title)}</div>`).join("")}
+                      ${tks.slice(0,1).map(tk => `<div class="cal-chip muted"><span class="cat-dot" style="background:var(--border-strong)"></span>${esc(tk.title)}</div>`).join("")}
+                      ${evs.length + tks.length > 3 ? `<span class="small muted">+${evs.length + tks.length - 3}</span>` : ""}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            ` : `
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                ${data.Events.filter(e => e.date.startsWith(`${y}-${String(m+1).padStart(2,"0")}`)).sort((a,b) => a.date.localeCompare(b.date)).map(ev => `
+                  <div style="padding-bottom:12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:12px;">
+                    <div>
+                      <div class="h1-color tabular small">${formatIDDate(ev.date)} · ${esc(ev.start_time || "")}–${esc(ev.end_time || "")}</div>
+                      <div style="font-size:14.5px;margin-top:2px;">${esc(ev.title)}</div>
+                      <div class="small muted">${esc(ev.location || "")}</div>
+                    </div>
+                    <button class="btn-link" onclick="state.ui.selectedDate='${ev.date}';state.ui.calView='month';render();">Detail →</button>
+                  </div>
+                `).join("") || `<div class="empty-state">Belum ada event terjadwal di bulan ini.</div>`}
+              </div>
+            `}
+          </section>
+
+          <section class="card ticks">
+            <div class="card-head">
+              <div>
+                <h2 class="card-h2">${formatIDDate(sel, false)}</h2>
+                <p class="card-sub">${selHoliday ? `<span class="h1-color">${esc(selHoliday)}</span>` : "Detail event &amp; tugas"}</p>
+              </div>
+              <button class="btn btn-sm no-print" onclick="openTaskModal(null,'${sel}')">+ Tugas</button>
+            </div>
+
+            <div class="micro" style="margin-bottom:8px;">Event (${selEvents.length})</div>
+            ${selEvents.length ? selEvents.map(ev => {
+              const cat = getCategory(ev.category_id);
+              const dLeft = diffDays(todayISO, ev.date);
+              return `
+                <div style="border:1px solid var(--border);border-radius:6px;padding:11px;margin-bottom:10px;">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                    <div>
+                      <div style="font-weight:500;">${esc(ev.title)}</div>
+                      <div class="small muted tabular">${esc(ev.start_time || "")}–${esc(ev.end_time || "")} ${ev.location ? "· " + esc(ev.location) : ""}</div>
+                    </div>
+                    <div class="no-print" style="display:flex;gap:2px;">
+                      <button class="icon-btn" onclick="openEventModal('${ev.id}')">✎</button>
+                      <button class="icon-btn danger" onclick="deleteEvent('${ev.id}')">×</button>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:10px;align-items:center;margin-top:5px;">
+                    <span class="cat-meta"><span class="cat-dot" style="background:${getCatColor(cat)}"></span>${esc(cat.name)}</span>
+                    ${ev.event_type && ev.event_type !== "agenda" ? `<span class="h1-color small">${esc(ev.event_type)} ${dLeft >= 0 ? `(H-${dLeft})` : ""}</span>` : ""}
+                  </div>
+                  ${ev.notes ? `
+                    <div class="small muted" style="margin-top:8px;white-space:pre-line;border-top:1px solid var(--border);padding-top:6px;">${esc(ev.notes)}</div>
+                    <button class="btn-link no-print" style="padding-left:0;margin-top:4px;" onclick="convertNotesToTasks('${ev.id}')">→ Jadikan Notulensi Action Item</button>
+                  ` : ""}
+                </div>
+              `;
+            }).join("") : `<div class="muted small" style="margin-bottom:14px;">Tidak ada event pada tanggal ini.</div>`}
+
+            <div class="micro" style="margin:14px 0 6px;">Tugas Jatuh Tempo (${selTasks.length})</div>
+            <div class="task-list">
+              ${selTasks.length ? selTasks.map(t => renderTaskRow(t, false)).join("") : `<div class="muted small">Tidak ada tugas jatuh tempo.</div>`}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+    function shiftCalMonth(delta) {
+      let m = state.ui.calMonth + delta;
+      if (m < 0) m = 11;
+      if (m > 11) m = 0;
+      state.ui.calMonth = m;
+      render();
+    }
+    function convertNotesToTasks(eventId) {
+      const ev = data.Events.find(e => e.id === eventId);
+      if (!ev || !ev.notes) return;
+      const lines = ev.notes.split("\n").map(l => l.trim()).filter(Boolean);
+      lines.forEach(line => {
+        const task = {
+          id: uid("task"),
+          title: line.replace(/^[-•*]\s*/, ""),
+          notes: `Dari notulensi: ${ev.title} (${ev.date})`,
+          category_id: ev.category_id || "cat_pribadi",
+          goal_id: "", milestone_id: "",
+          priority: "Sedang",
+          due_date: ev.date,
+          due_time: "",
+          completed: false,
+          subtasks_json: "[]",
+          updated_at: new Date().toISOString(),
+          status: "todo", waiting_on: "", resource_url: ev.resource_url || "",
+          duration_minutes: 30, repeat_rule: "none", is_hard_deadline: false, energy_level: "Sedang"
+        };
+        data.Tasks.unshift(task);
+        enqueueSync({ action: "upsert", sheet: "Tasks", row: task });
+      });
+      persistLocal();
+      showToast(`${lines.length} action item ditambahkan ke To-Do List.`);
+      render();
+    }
+    async function pushGoogleCalendar() {
+      if (!syncCfg.url || !syncCfg.token) {
+        showToast("Sambungkan Google Sheets di menu VI · Pengaturan terlebih dahulu.");
+        return;
+      }
+      try {
+        const json = await postSheets({ action: "syncCalendar", calendarId: getSetting("google_calendar_id", "primary"), events: data.Events });
+        if (json && json.ok) showToast("Agenda berhasil didorong ke Google Calendar.");
+        else throw new Error((json && json.error) || "Gagal");
+      } catch (e) {
+        showToast("Push Google Calendar belum aktif di Apps Script — gunakan Ekspor .ics.");
+      }
+    }
+
+    /* ============================================================
+       XVII. MODULE V — GOALS & PILAR HIDUP (NO NUMERIC TARGETS)
+    ============================================================ */
+    function renderGoals() {
+      return `
+        <header class="page-header">
+          <div>
+            <h1 class="greeting-h1">V · Goals &amp; Pilar Hidup 2027</h1>
+            <p class="greeting-sub">Struktur Goal → Milestone Kuartalan (Q1–Q4) → Action Item terhubung.</p>
+          </div>
+          <button class="btn btn-primary no-print" onclick="openGoalModal()">+ Goal Baru</button>
+        </header>
+
+        <section class="card ticks" style="margin-bottom:20px;">
+          <div class="micro" style="margin-bottom:6px;">Visi &amp; Tema Utama 2027</div>
+          <input class="input serif h1-color" style="font-size:24px;font-style:italic;border:none;border-bottom:1px solid var(--border);border-radius:0;padding:4px 0;margin-bottom:10px;"
+            value="${esc(getSetting("annual_theme"))}" onchange="setSetting('annual_theme', this.value); showToast('Tema tersimpan.');" />
+          <textarea class="textarea" style="min-height:54px;" onchange="setSetting('annual_vision', this.value); showToast('Visi tersimpan.');">${esc(getSetting("annual_vision"))}</textarea>
+        </section>
+
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          ${data.Goals.sort((a,b) => (a.sort_order||0) - (b.sort_order||0)).map(g => {
+            const pct = getGoalProgress(g.id);
+            const mss = data.Milestones.filter(m => m.goal_id === g.id);
+            return `
+              <section class="card ticks">
+                <div class="card-head">
+                  <div style="flex:1;">
+                    <div class="micro">${esc(g.pillar)} · ${esc(g.quarter_target || "2027")}</div>
+                    <h2 class="card-h2" style="margin-top:3px;">${esc(g.title)}</h2>
+                    <p class="card-sub">${esc(g.description || "")}</p>
+                  </div>
+                  <div style="text-align:right;min-width:110px;">
+                    <div class="metric-val">${pct}%</div>
+                    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                    <div class="no-print" style="margin-top:6px;">
+                      <button class="btn-link" onclick="openMilestoneModal('${g.id}')">+ Milestone</button>
+                      <button class="icon-btn danger" onclick="deleteGoal('${g.id}')" title="Hapus Goal">×</button>
+                    </div>
+                  </div>
+                </div>
+                ${mss.length ? `
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    ${mss.map(ms => {
+                      const linkedCount = data.Tasks.filter(t => t.milestone_id === ms.id).length;
+                      const linkedDone = data.Tasks.filter(t => t.milestone_id === ms.id && t.completed).length;
+                      return `
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--border);border-radius:6px;">
+                          <div style="flex:1;min-width:180px;">
+                            <span class="micro" style="margin-right:8px;">${esc(ms.quarter)}</span>
+                            <span>${esc(ms.title)}</span>
+                            <span class="small muted tabular" style="margin-left:8px;">${ms.target_date ? formatIDShort(ms.target_date) : ""} ${linkedCount ? `· ${linkedDone}/${linkedCount} tugas` : ""}</span>
+                          </div>
+                          <div class="no-print" style="display:flex;align-items:center;gap:8px;">
+                            <select class="select" style="width:auto;padding:4px 8px;font-size:12px;" onchange="updateMilestoneStatus('${ms.id}', this.value)">
+                              <option ${ms.status==='Belum'?'selected':''}>Belum</option>
+                              <option ${ms.status==='Proses'?'selected':''}>Proses</option>
+                              <option ${ms.status==='Selesai'?'selected':''}>Selesai</option>
+                            </select>
+                            <button class="btn-link" onclick="openTaskModal(null, '${todayISO}', '${g.id}', '${ms.id}')">+ ke To-Do</button>
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                ` : `<div class="muted small">Belum ada milestone untuk goal ini.</div>`}
+              </section>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function updateMilestoneStatus(msId, status) {
+      const ms = data.Milestones.find(m => m.id === msId);
+      if (!ms) return;
+      ms.status = status;
+      persistLocal();
+      enqueueSync({ action: "upsert", sheet: "Milestones", row: ms });
+      showToast("Status milestone diperbarui.");
+      render();
+    }
+    function deleteGoal(id) {
+      data.Goals = data.Goals.filter(g => g.id !== id);
+      persistLocal();
+      enqueueSync({ action: "delete", sheet: "Goals", keyValue: id });
+      showToast("Goal dihapus.");
+      render();
+    }
+
+    /* ============================================================
+       XVIII. MODULE VI — REVIEW, TEMPLATE SOP, ARSIP & PENGATURAN
+    ============================================================ */
+    function renderSettings() {
+      const tab = state.ui.settingsTab;
+      return `
+        <header class="page-header">
+          <div>
+            <h1 class="greeting-h1">VI · Review, Arsip &amp; Pengaturan</h1>
+            <p class="greeting-sub">Evaluasi berkala, Template SOP, arsip tahunan, &amp; koneksi Google Sheets.</p>
+          </div>
+          <button class="btn btn-sm btn-primary no-print" onclick="window.print()">Cetak / PDF</button>
+        </header>
+
+        <div class="tabs no-print">
+          ${[
+            ["review","Review & Insights"],
+            ["templates","Template SOP"],
+            ["archive","Arsip Tahunan"],
+            ["sync","Pengaturan & Sync"]
+          ].map(([id, lbl]) => `
+            <button class="tab-btn ${tab === id ? "active" : ""}" onclick="state.ui.settingsTab='${id}'; render();">${lbl}</button>
+          `).join("")}
+        </div>
+
+        ${tab === "review" ? renderReviewSubtab() : ""}
+        ${tab === "templates" ? renderTemplatesSubtab() : ""}
+        ${tab === "archive" ? renderArchiveSubtab() : ""}
+        ${tab === "sync" ? renderSyncSubtab() : ""}
+      `;
+    }
+
+    function renderReviewSubtab() {
+      const rType = state.ui.reviewType;
+      const options = rType === "quarterly"
+        ? ["Q1","Q2","Q3","Q4"]
+        : Array.from({ length: 12 }, (_, i) => `2027-${String(i+1).padStart(2,"0")}`);
+      if (!options.includes(state.ui.reviewPeriod)) state.ui.reviewPeriod = options[0];
+
+      let rv = data.Reviews.find(r => r.period === state.ui.reviewPeriod);
+      if (!rv) {
+        rv = { period: state.ui.reviewPeriod, review_type: rType, achievements: "", lessons_learned: "", adjustments: "" };
+        data.Reviews.push(rv);
+      }
+
+      const logs = data.DailyLogs.slice().sort((a,b) => b.date.localeCompare(a.date));
+      const avgMood = logs.length ? (logs.reduce((s,l) => s + (Number(l.mood_score)||0), 0) / logs.length).toFixed(1) : "—";
+      const sleepLogs = logs.filter(l => Number(l.sleep_hours) > 0);
+      const avgSleep = sleepLogs.length ? (sleepLogs.reduce((s,l) => s + Number(l.sleep_hours), 0) / sleepLogs.length).toFixed(1) : "—";
+
+      return `
+        <div class="two-col">
+          <section class="card ticks">
+            <div class="card-head">
+              <h2 class="card-h2">Evaluasi ${esc(rv.period)}</h2>
+              <div style="display:flex;gap:8px;" class="no-print">
+                <select class="select" style="width:auto;padding:5px 8px;" onchange="state.ui.reviewType=this.value; state.ui.reviewPeriod=this.value==='quarterly'?'Q1':'2027-01'; render();">
+                  <option value="quarterly" ${rType==='quarterly'?'selected':''}>Kuartalan</option>
+                  <option value="monthly" ${rType==='monthly'?'selected':''}>Bulanan</option>
+                </select>
+                <select class="select" style="width:auto;padding:5px 8px;" onchange="state.ui.reviewPeriod=this.value; render();">
+                  ${options.map(o => `<option value="${o}" ${o===rv.period?'selected':''}>${o}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div>
+                <label class="field-label">Pencapaian Utama</label>
+                <textarea class="textarea" onchange="saveReviewField('${rv.period}','${rType}','achievements',this.value)" placeholder="Apa yang paling patut diapresiasi pada periode ini?">${esc(rv.achievements)}</textarea>
+              </div>
+              <div>
+                <label class="field-label">Pelajaran &amp; Evaluasi</label>
+                <textarea class="textarea" onchange="saveReviewField('${rv.period}','${rType}','lessons_learned',this.value)" placeholder="Pola baik atau kendala yang berulang...">${esc(rv.lessons_learned)}</textarea>
+              </div>
+              <div>
+                <label class="field-label">Penyesuaian Periode Berikutnya</label>
+                <textarea class="textarea" onchange="saveReviewField('${rv.period}','${rType}','adjustments',this.value)" placeholder="Target yang perlu ditambah, dikurangi, atau digeser...">${esc(rv.adjustments)}</textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="card ticks">
+            <h2 class="card-h2" style="margin-bottom:14px;">Daily Pulse Insights</h2>
+            <div style="display:flex;gap:24px;margin-bottom:16px;">
+              <div><div class="metric-val">${avgMood}</div><div class="metric-label">Rata-rata Mood</div></div>
+              <div><div class="metric-val">${avgSleep}j</div><div class="metric-label">Rata-rata Tidur</div></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              ${logs.slice(0, 6).map(l => `
+                <div style="border-top:1px solid var(--border);padding-top:8px;font-size:12.5px;">
+                  <div style="display:flex;justify-content:space-between;">
+                    <span class="tabular h1-color">${formatIDShort(l.date)}</span>
+                    <span class="muted tabular">Mood ${l.mood_score}/5 ${l.sleep_hours ? `· ${l.sleep_hours}j` : ""}</span>
+                  </div>
+                  ${l.note ? `<div class="muted" style="margin-top:2px;">${esc(l.note)}</div>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+    function saveReviewField(period, rType, field, val) {
+      let rv = data.Reviews.find(r => r.period === period);
+      if (!rv) {
+        rv = { period, review_type: rType, achievements: "", lessons_learned: "", adjustments: "" };
+        data.Reviews.push(rv);
+      }
+      rv[field] = val;
+      persistLocal();
+      enqueueSync({ action: "upsert", sheet: "Reviews", row: rv });
+      showToast("Review tersimpan.");
+    }
+
+    function renderTemplatesSubtab() {
+      return `
+        <section class="card ticks">
+          <div class="card-head">
+            <div>
+              <h2 class="card-h2">Template SOP &amp; Checklist</h2>
+              <p class="card-sub">Satu klik langsung membuat rangkaian tugas baru di To-Do List.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openTemplateModal()">+ Template Baru</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+            ${data.Templates.map(tpl => {
+              const items = safeParseJSON(tpl.tasks_json, []);
+              const cat = getCategory(tpl.category_id);
+              return `
+                <div style="border:1px solid var(--border);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:8px;">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                    <div>
+                      <div style="font-weight:500;">${esc(tpl.name)}</div>
+                      <div class="cat-meta"><span class="cat-dot" style="background:${getCatColor(cat)}"></span>${esc(cat.name)} · ${items.length} langkah</div>
+                    </div>
+                    <button class="icon-btn danger" onclick="deleteTemplate('${tpl.id}')">×</button>
+                  </div>
+                  <ul style="margin:4px 0;padding-left:18px;font-size:12px;color:var(--text-muted);">
+                    ${items.map(i => `<li>${esc(i.title)}</li>`).join("")}
+                  </ul>
+                  <button class="btn btn-sm btn-primary" style="margin-top:auto;" onclick="applyTemplate('${tpl.id}', todayISO)">Pakai Hari Ini</button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderArchiveSubtab() {
+      const doneCount = data.Tasks.filter(t => t.completed).length;
+      const archRows = data.Archive || [];
+      return `
+        <section class="card ticks">
+          <div class="card-head">
+            <div>
+              <h2 class="card-h2">Arsip Tugas Tahunan</h2>
+              <p class="card-sub">Menjaga aplikasi &amp; sinkronisasi Google Sheets tetap ringan sepanjang 2027.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm" onclick="loadArchiveFromSheets()">Muat Arsip dari Sheets</button>
+              <button class="btn btn-sm btn-maroon" onclick="archiveCompletedTasks()">Arsipkan ${doneCount} Tugas Selesai</button>
+            </div>
+          </div>
+          <p class="small muted">Arsip terakhir: ${esc(getSetting("last_archive_date") || "Belum pernah")}</p>
+          ${archRows.length ? `
+            <div class="task-list">
+              ${archRows.map(a => `
+                <div class="task-row">
+                  <div class="task-main">
+                    <div class="task-title done">${esc(a.title)}</div>
+                    <div class="task-sub"><span class="tabular">${esc(a.due_date || "")}</span><span>Diarsipkan ${esc((a.archived_at||"").slice(0,10))}</span></div>
+                  </div>
+                  <button class="btn btn-sm" onclick="restoreArchived('${a.id}')">Pulihkan</button>
+                </div>
+              `).join("")}
+            </div>
+          ` : `<div class="empty-state">Belum ada tugas di dalam arsip.</div>`}
+        </section>
+      `;
+    }
+
+    function archiveCompletedTasks() {
+      const done = data.Tasks.filter(t => t.completed);
+      if (!done.length) { showToast("Tidak ada tugas selesai untuk diarsipkan."); return; }
+      const now = new Date().toISOString();
+      done.forEach(t => data.Archive.unshift({ ...t, archived_at: now }));
+      data.Tasks = data.Tasks.filter(t => !t.completed);
+      setSetting("last_archive_date", todayISO);
+      persistLocal();
+      if (syncCfg.url && syncCfg.token) {
+        postSheets({ action: "archiveCompleted", archivedAt: now }).catch(() => {});
+      }
+      showToast(`${done.length} tugas dipindahkan ke Arsip.`);
+      render();
+    }
+    async function loadArchiveFromSheets() {
+      if (!syncCfg.url || !syncCfg.token) { showToast("Sambungkan Google Sheets terlebih dahulu."); return; }
+      try {
+        const json = await postSheets({ action: "getArchive" });
+        if (json && json.ok && Array.isArray(json.rows)) {
+          data.Archive = json.rows;
+          persistLocal();
+          showToast(`${json.rows.length} baris arsip dimuat.`);
+          render();
+        }
+      } catch (e) { showToast("Gagal memuat arsip dari Sheets."); }
+    }
+    function restoreArchived(id) {
+      const idx = data.Archive.findIndex(a => a.id === id);
+      if (idx < 0) return;
+      const item = { ...data.Archive.splice(idx, 1)[0], completed: false, status: "todo", updated_at: new Date().toISOString() };
+      delete item.archived_at;
+      data.Tasks.unshift(item);
+      persistLocal();
+      enqueueSync({ action: "upsert", sheet: "Tasks", row: item });
+      showToast("Tugas dipulihkan ke To-Do List.");
+      render();
+    }
+
+    function renderSyncSubtab() {
+      return `
+        <div class="dash-grid">
+          <section class="card ticks">
+            <h2 class="card-h2" style="margin-bottom:12px;">Koneksi Google Sheets</h2>
+            <p class="small muted" style="margin-top:0;">URL dan token hanya disimpan di browser ini (<code>localStorage</code>) dan tidak pernah ditanam di dalam kode.</p>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <label class="field-label">Web App URL (/exec)</label>
+                <input class="input" id="cfgUrl" value="${esc(syncCfg.url)}" placeholder="https://script.google.com/macros/s/.../exec" />
+              </div>
+              <div>
+                <label class="field-label">API Token</label>
+                <input class="input" id="cfgToken" type="password" value="${esc(syncCfg.token)}" placeholder="Kode rahasia Apps Script" />
+              </div>
+              <div>
+                <label class="field-label">Google Calendar ID (untuk Push)</label>
+                <input class="input" id="cfgCalId" value="${esc(getSetting("google_calendar_id","primary"))}" />
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="saveSyncConfig()">Simpan &amp; Uji Sync</button>
+                <button class="btn" onclick="pullFromSheets()">Sync Sekarang</button>
+              </div>
+              <div class="small muted">Status: ${esc(syncStatus)} ${syncQueue.length ? `· ${syncQueue.length} antrean offline` : ""} ${lastSyncedAt ? `· Terakhir ${esc(lastSyncedAt.slice(11,19))} UTC` : ""}</div>
+            </div>
+          </section>
+
+          <section class="card ticks">
+            <h2 class="card-h2" style="margin-bottom:12px;">Preferensi &amp; Backup Data</h2>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <label class="field-label">Nama Tampilan</label>
+                <input class="input" value="${esc(getSetting("owner_name"))}" onchange="setSetting('owner_name', this.value); renderNav();" />
+              </div>
+              <div class="form-grid">
+                <div>
+                  <label class="field-label">Fokus Timer (menit)</label>
+                  <input class="input tabular" type="number" value="${esc(getSetting("study_interval_minutes","30"))}" onchange="setSetting('study_interval_minutes', this.value)" />
+                </div>
+                <div>
+                  <label class="field-label">Istirahat (menit)</label>
+                  <input class="input tabular" type="number" value="${esc(getSetting("break_interval_minutes","10"))}" onchange="setSetting('break_interval_minutes', this.value)" />
+                </div>
+              </div>
+              <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn" onclick="exportJSON()">Export Backup (.json)</button>
+                <label class="btn" style="cursor:pointer;">
+                  Import Backup (.json)
+                  <input type="file" accept=".json" style="display:none;" onchange="importJSON(this.files[0])" />
+                </label>
+                <button class="btn btn-maroon" onclick="resetSeedData()">Reset Data Contoh</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function saveSyncConfig() {
+      syncCfg.url = (document.getElementById("cfgUrl")?.value || "").trim();
+      syncCfg.token = (document.getElementById("cfgToken")?.value || "").trim();
+      const calId = (document.getElementById("cfgCalId")?.value || "primary").trim();
+      safeSet(SYNC_CFG_KEY, JSON.stringify(syncCfg));
+      setSetting("google_calendar_id", calId);
+      if (syncCfg.url && syncCfg.token) pullFromSheets();
+      else { syncStatus = "local"; updateSyncIndicator(); showToast("Mode lokal aktif."); }
+    }
+
+    function resetSeedData() {
+      data = buildSeedData();
+      syncQueue = [];
+      persistLocal();
+      showToast("Data contoh berhasil dipulihkan.");
+      render();
+    }
+
+    /* ============================================================
+       XIX. MODALS (TASK, EVENT, BULK, SWEEP, COMMAND PALETTE, ETC)
+    ============================================================ */
+    function closeModal() { document.getElementById("modalRoot").innerHTML = ""; }
+
+    function openTaskModal(id = null, defaultDate = todayISO, goalId = "", msId = "") {
+      const t = id ? data.Tasks.find(x => x.id === id) : {
+        id: "", title: "", notes: "", category_id: data.Categories[0]?.id || "cat_pribadi",
+        goal_id: goalId, milestone_id: msId, priority: "Sedang", due_date: defaultDate, due_time: "",
+        completed: false, subtasks_json: "[]", status: "todo", waiting_on: "", resource_url: "",
+        duration_minutes: 30, repeat_rule: "none", is_hard_deadline: false, energy_level: "Sedang"
+      };
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="overlay" onclick="closeModal()">
+          <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-head">
+              <h3 class="modal-title">${id ? "Edit Tugas" : "Tugas Baru"}</h3>
+              <button class="icon-btn" onclick="closeModal()">✕</button>
+            </div>
+            <div class="form-grid">
+              <div class="full-span">
+                <label class="field-label">Judul Tugas</label>
+                <input class="input" id="tf_title" value="${esc(t.title)}" placeholder="Contoh: Revisi catatan kuliah..." />
+              </div>
+              <div>
+                <label class="field-label">Kategori</label>
+                <select class="select" id="tf_cat">
+                  ${data.Categories.map(c => `<option value="${c.id}" ${t.category_id===c.id?'selected':''}>${esc(c.name)}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Prioritas</label>
+                <select class="select" id="tf_prio">
+                  <option ${t.priority==='Tinggi'?'selected':''}>Tinggi</option>
+                  <option ${t.priority==='Sedang'?'selected':''}>Sedang</option>
+                  <option ${t.priority==='Rendah'?'selected':''}>Rendah</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Tanggal (kosong = Inbox)</label>
+                <input class="input tabular" type="date" id="tf_date" value="${esc(t.due_date || "")}" />
+              </div>
+              <div>
+                <label class="field-label">Jam (WIB)</label>
+                <input class="input tabular" type="time" id="tf_time" value="${esc(t.due_time || "")}" />
+              </div>
+              <div>
+                <label class="field-label">Durasi (menit)</label>
+                <input class="input tabular" type="number" id="tf_dur" value="${esc(t.duration_minutes || 30)}" />
+              </div>
+              <div>
+                <label class="field-label">Level Energi</label>
+                <select class="select" id="tf_energy">
+                  <option ${t.energy_level==='Ringan'?'selected':''}>Ringan</option>
+                  <option ${t.energy_level==='Sedang'?'selected':''}>Sedang</option>
+                  <option ${t.energy_level==='Berat'?'selected':''}>Berat</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Pengulangan</label>
+                <select class="select" id="tf_repeat">
+                  <option value="none" ${t.repeat_rule==='none'?'selected':''}>Tidak berulang</option>
+                  <option value="daily" ${t.repeat_rule==='daily'?'selected':''}>Harian</option>
+                  <option value="weekly" ${t.repeat_rule==='weekly'?'selected':''}>Mingguan</option>
+                  <option value="monthly" ${t.repeat_rule==='monthly'?'selected':''}>Bulanan</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Status</label>
+                <select class="select" id="tf_status">
+                  <option value="todo" ${t.status==='todo'?'selected':''}>Todo</option>
+                  <option value="waiting" ${t.status==='waiting'?'selected':''}>Menunggu (Waiting For)</option>
+                  <option value="done" ${t.status==='done'?'selected':''}>Selesai</option>
+                </select>
+              </div>
+              <div class="full-span">
+                <label class="field-label">Menunggu Siapa / Apa (opsional)</label>
+                <input class="input" id="tf_waiting" value="${esc(t.waiting_on || "")}" placeholder="Misal: Revisi poster dari divisi desain" />
+              </div>
+              <div>
+                <label class="field-label">Hubungkan Goal</label>
+                <select class="select" id="tf_goal">
+                  <option value="">— Tanpa Goal —</option>
+                  ${data.Goals.map(g => `<option value="${g.id}" ${t.goal_id===g.id?'selected':''}>${esc(g.pillar)} — ${esc(g.title)}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Hubungkan Milestone</label>
+                <select class="select" id="tf_ms">
+                  <option value="">— Tanpa Milestone —</option>
+                  ${data.Milestones.map(m => `<option value="${m.id}" ${t.milestone_id===m.id?'selected':''}>${esc(m.quarter)} · ${esc(m.title)}</option>`).join("")}
+                </select>
+              </div>
+              <div class="full-span">
+                <label class="field-label">Tautan Referensi (URL)</label>
+                <input class="input" id="tf_url" value="${esc(t.resource_url || "")}" placeholder="https://..." />
+              </div>
+              <div class="full-span">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
+                  <input type="checkbox" id="tf_hard" ${t.is_hard_deadline ? "checked" : ""} />
+                  <span>Hard Deadline (tidak boleh meleset)</span>
+                </label>
+              </div>
+              <div class="full-span">
+                <label class="field-label">Catatan</label>
+                <textarea class="textarea" id="tf_notes">${esc(t.notes || "")}</textarea>
+              </div>
+            </div>
+            <div class="modal-foot">
+              <button class="btn" onclick="closeModal()">Batal</button>
+              <button class="btn btn-primary" onclick="saveTaskForm('${id || ""}')">Simpan</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveTaskForm(existingId) {
+      const title = document.getElementById("tf_title").value.trim();
+      if (!title) return;
+      const status = document.getElementById("tf_status").value;
+      const obj = {
+        id: existingId || uid("task"),
+        title,
+        category_id: document.getElementById("tf_cat").value,
+        priority: document.getElementById("tf_prio").value,
+        due_date: document.getElementById("tf_date").value,
+        due_time: document.getElementById("tf_time").value,
+        duration_minutes: Number(document.getElementById("tf_dur").value) || 30,
+        energy_level: document.getElementById("tf_energy").value,
+        repeat_rule: document.getElementById("tf_repeat").value,
+        status,
+        completed: status === "done",
+        waiting_on: document.getElementById("tf_waiting").value.trim(),
+        goal_id: document.getElementById("tf_goal").value,
+        milestone_id: document.getElementById("tf_ms").value,
+        resource_url: document.getElementById("tf_url").value.trim(),
+        is_hard_deadline: document.getElementById("tf_hard").checked,
+        notes: document.getElementById("tf_notes").value.trim(),
+        subtasks_json: existingId ? (data.Tasks.find(x => x.id === existingId)?.subtasks_json || "[]") : "[]",
+        updated_at: new Date().toISOString()
+      };
+      if (existingId) {
+        const idx = data.Tasks.findIndex(x => x.id === existingId);
+        if (idx >= 0) data.Tasks[idx] = obj;
+      } else {
+        data.Tasks.unshift(obj);
+      }
+      persistLocal();
+      enqueueSync({ action: "upsert", sheet: "Tasks", row: obj });
+      closeModal();
+      showToast("Tugas tersimpan.");
+      render();
+    }
+
+    function openEventModal(id = null, defaultDate = todayISO) {
+      const ev = id ? data.Events.find(x => x.id === id) : {
+        id: "", title: "", date: defaultDate, start_time: "10:00", end_time: "11:00",
+        location: "", category_id: data.Categories[0]?.id || "cat_pribadi",
+        notes: "", repeat_rule: "none", event_type: "agenda", resource_url: "", calendar_event_id: ""
+      };
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="overlay" onclick="closeModal()">
+          <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-head">
+              <h3 class="modal-title">${id ? "Edit Agenda" : "Agenda / Event Baru"}</h3>
+              <button class="icon-btn" onclick="closeModal()">✕</button>
+            </div>
+            <div class="form-grid">
+              <div class="full-span">
+                <label class="field-label">Judul Event</label>
+                <input class="input" id="ef_title" value="${esc(ev.title)}" />
+              </div>
+              <div>
+                <label class="field-label">Tanggal</label>
+                <input class="input tabular" type="date" id="ef_date" value="${esc(ev.date)}" />
+              </div>
+              <div>
+                <label class="field-label">Jenis Event</label>
+                <select class="select" id="ef_type">
+                  <option value="agenda" ${ev.event_type==='agenda'?'selected':''}>Agenda biasa</option>
+                  <option value="birthday" ${ev.event_type==='birthday'?'selected':''}>Ulang Tahun</option>
+                  <option value="deadline" ${ev.event_type==='deadline'?'selected':''}>Deadline Penting</option>
+                  <option value="renewal" ${ev.event_type==='renewal'?'selected':''}>Perpanjangan / Tagihan</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Jam Mulai</label>
+                <input class="input tabular" type="time" id="ef_start" value="${esc(ev.start_time)}" />
+              </div>
+              <div>
+                <label class="field-label">Jam Selesai</label>
+                <input class="input tabular" type="time" id="ef_end" value="${esc(ev.end_time)}" />
+              </div>
+              <div>
+                <label class="field-label">Kategori</label>
+                <select class="select" id="ef_cat">
+                  ${data.Categories.map(c => `<option value="${c.id}" ${ev.category_id===c.id?'selected':''}>${esc(c.name)}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Pengulangan</label>
+                <select class="select" id="ef_repeat">
+                  <option value="none" ${ev.repeat_rule==='none'?'selected':''}>Tidak berulang</option>
+                  <option value="daily" ${ev.repeat_rule==='daily'?'selected':''}>Harian</option>
+                  <option value="weekly" ${ev.repeat_rule==='weekly'?'selected':''}>Mingguan</option>
+                  <option value="monthly" ${ev.repeat_rule==='monthly'?'selected':''}>Bulanan</option>
+                </select>
+              </div>
+              <div class="full-span">
+                <label class="field-label">Lokasi / Platform</label>
+                <input class="input" id="ef_loc" value="${esc(ev.location || "")}" placeholder="Kampus / Online / Rumah" />
+              </div>
+              <div class="full-span">
+                <label class="field-label">Notulensi / Catatan (setiap baris bisa dijadikan action item)</label>
+                <textarea class="textarea" id="ef_notes">${esc(ev.notes || "")}</textarea>
+              </div>
+            </div>
+            <div class="modal-foot">
+              <button class="btn" onclick="closeModal()">Batal</button>
+              <button class="btn btn-primary" onclick="saveEventForm('${id || ""}')">Simpan</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function saveEventForm(existingId) {
+      const title = document.getElementById("ef_title").value.trim();
+      if (!title) return;
+      const obj = {
+        id: existingId || uid("ev"),
+        title,
+        date: document.getElementById("ef_date").value,
+        start_time: document.getElementById("ef_start").value,
+        end_time: document.getElementById("ef_end").value,
+        location: document.getElementById("ef_loc").value.trim(),
+        category_id: document.getElementById("ef_cat").value,
+        notes: document.getElementById("ef_notes").value.trim(),
+        repeat_rule: document.getElementById("ef_repeat").value,
+        event_type: document.getElementById("ef_type").value,
+        resource_url: "", calendar_event_id: ""
+      };
+      if (existingId) {
+        const idx = data.Events.findIndex(x => x.id === existingId);
+        if (idx >= 0) data.Events[idx] = obj;
+      } else {
+        data.Events.push(obj);
+      }
+      persistLocal();
+      enqueueSync({ action: "upsert", sheet: "Events", row: obj });
+      closeModal();
+      showToast("Agenda tersimpan.");
+      render();
+    }
+    function deleteEvent(id) {
+      data.Events = data.Events.filter(e => e.id !== id);
+      persistLocal();
+      enqueueSync({ action: "delete", sheet: "Events", keyValue: id });
+      showToast("Agenda dihapus.");
+      render();
+    }
+
+    function openBulkAddModal() {
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="overlay" onclick="closeModal()">
+          <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-head">
+              <h3 class="modal-title">Bulk Add (Tempel Daftar Sekaligus)</h3>
+              <button class="icon-btn" onclick="closeModal()">✕</button>
+            </div>
+            <p class="small muted">Satu baris = satu tugas. Format Smart Add tetap didukung (mis. <code>#kuliah besok 15:00 tinggi</code>).</p>
+            <textarea class="textarea" style="min-height:160px;" id="bulkInput" placeholder="Contoh:&#10;Rangkum bab 3 #kuliah&#10;Balas chat panitia #ukm hari ini&#10;Bayar uang kas #keuangan"></textarea>
+            <div class="modal-foot">
+              <button class="btn" onclick="closeModal()">Batal</button>
+              <button class="btn btn-primary" onclick="submitBulkAdd()">Tambahkan Semua</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function submitBulkAdd() {
+      const raw = document.getElementById("bulkInput").value;
+      const lines = raw.split("\n").map(l => l.trim()).filter(Boolean);
+      lines.forEach(line => {
+        const t = parseQuickAdd(line);
+        data.Tasks.unshift(t);
+        enqueueSync({ action: "upsert", sheet: "Tasks", row: t });
+      });
+      persistLocal();
+      closeModal();
+      showToast(`${lines.length} tugas ditambahkan.`);
+      render();
+    }
+
+    function openApplyTemplateModal() {
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="overlay" onclick="closeModal()">
+          <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-head">
+              <h3 class="modal-title">Gunakan Template SOP</h3>
+              <button class="icon-btn" onclick="closeModal()">✕</button>
+            </div>
+            <div style="margin-bottom:14px;">
+              <label class="field-label">Tanggal Mulai</label>
+              <input class="input tabular" type="date" id="tplStartDate" value="${todayISO}" />
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              ${data.Templates.map(tpl => {
+                const count = safeParseJSON(tpl.tasks_json, []).length;
+                return `
+                  <div style="border:1px solid var(--border);border-radius:6px;padding:12px;display:flex;justify-content:space-between;align-items:center;">
+                    <div><strong>${esc(tpl.name)}</strong><div class="small muted">${count} tugas berurutan</div></div>
+                    <button class="btn btn-sm btn-primary" onclick="applyTemplate('${tpl.id}', document.getElementById('tplStartDate').value)">Terapkan</button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openTemplateModal() {
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="overlay" onclick="closeModal()">
+          <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-head">
+              <h3 class="modal-title">Template SOP Baru</h3>
+              <button class="icon-btn" onclick="closeModal()">✕</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div><label class="field-label">Nama Template</label><input class="input" id="tplName" placeholder="Misal: Checklist Tugas Kelompok" /></div>
+              <div>
+                <label class="field-label">Kategori</label>
+                <select class="select" id="tplCat">${data.Categories.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select>
+              </div>
+              <div>
+                <label class="field-label">Daftar Langkah (1 baris = 1 tugas)</label>
+                <textarea class="textarea" style="min-height:120px;" id="tplLines"></textarea>
+              </div>
+            </div>
+            <div class="modal-foot">
+              <button class="btn" onclick="closeModal()">Batal</button>
+              <button class="btn btn-primary" onclick="saveNewTemplate()">Simpan Template</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function saveNewTemplate() {
+      const name = document.getElementById("tplName").value.trim();
+      const lines = document.getElementById("tplLines").value.split("\n").map(l => l.trim()).filter(Boolean);
+      if (!name || !lines.length) return;
+      const tpl = {
+        id: uid("tpl"), name, category_id: document.getElementById("tplCat").value,
+        tasks_json: JSON.stringify(lines.map(title => ({ title, duration_minutes: 30, priority: "Sedang", energy_level: "Sedang", is_hard_deadline: false })))
+      };
+      data.Templates.push(tpl);
+      persistLocal();
+      enqueueSync({ action: "upsert", sheet: "Templates", row: tpl });
+      closeModal();
+      showToast("Template SOP tersimpan.");
+      render();
+    }
+    function deleteTemplate(id) {
+      data.Templates = data.Templates.filter(t => t.id !== id);
+      persistLocal();
+      enqueueSync({ action: "delete", sheet: "Templates", keyValue: id });
+      showToast("Template dihapus.");
+      render();
+    }
+
+    function openCategoriesModal() {
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="overlay" onclick="closeModal()">
+          <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-head">
+              <h3 class="modal-title">Kelola Kategori</h3>
+              <button class="icon-btn" onclick="closeModal()">✕</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+              ${data.Categories.map(c => `
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--border);border-radius:6px;">
+                  <span class="cat-meta"><span class="cat-dot" style="background:${esc(c.color)}"></span>${esc(c.name)} <span class="muted">${esc(c.hashtag)}</span></span>
+                  <button class="icon-btn danger" onclick="deleteCategory('${c.id}')">×</button>
+                </div>
+              `).join("")}
+            </div>
+            <div class="form-grid">
+              <input class="input" id="newCatName" placeholder="Nama kategori baru" />
+              <input class="input" id="newCatTag" placeholder="#tag" />
+            </div>
+            <div class="modal-foot">
+              <button class="btn" onclick="closeModal()">Tutup</button>
+              <button class="btn btn-primary" onclick="addCategory()">+ Tambah Kategori</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function addCategory() {
+      const name = document.getElementById("newCatName").value.trim();
+      const tag = document.getElementById("newCatTag").value.trim() || "#" + name.toLowerCase().replace(/\s+/g, "");
+      if (!name) return;
+      const cat = { id: uid("cat"), name, hashtag: tag.startsWith("#") ? tag : "#" + tag, color: "#635A52", is_active: true };
+      data.Categories.push(cat);
+      persistLocal();
+      enqueueSync({ action: "upsert", sheet: "Categories", row: cat });
+      openCategoriesModal();
+      render();
+    }
+    function deleteCategory(id) {
+      data.Categories = data.Categories.filter(c => c.id !== id);
+      persistLocal();
+      enqueueSync({ action: "delete", sheet: "Categories", keyValue: id });
+      openCategoriesModal();
+      render();
+    }
+
+    function openHabitModal() {
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="overlay" onclick="closeModal()">
+          <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-head">
+              <h3 class="modal-title">Habit Baru</h3>
+              <button class="icon-btn" onclick="closeModal()">✕</button>
+            </div>
+            <div class="form-grid">
+              <div class="full-span"><label class="field-label">Nama Habit</label><input class="input" id="hf_name" placeholder="Contoh: Baca buku 15 menit" /></div>
+              <div><label class="field-label">Jam Target</label><input class="input tabular" type="time" id="hf_time" value="20:00" /></div>
+              <div><label class="field-label">Target Hari / Minggu</label><input class="input tabular" type="number" id="hf_days" min="1" max="7" value="5" /></div>
+            </div>
+            <div class="modal-foot">
+              <button class="btn" onclick="closeModal()">Batal</button>
+              <button class="btn btn-primary" onclick="saveNewHabit()">Simpan</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function saveNewHabit() {
+      const name = document.getElementById("hf_name").value.trim();
+      if (!name) return;
+      const h = { id: uid("hab"), name, target_time: document.getElementById("hf_time").value, target_days_per_week: Number(document.getElementById("hf_days").value) || 5, category_id: "cat_pribadi", is_active: true };
+      data.Habits.push(h);
+      persistLocal();
+      enqueueSync({ action: "upsert", sheet: "Habits", row: h });
+      closeModal();
+      showToast("Habit ditambahkan.");
+      render();
+    }
+    function deleteHabit(id) {
+      data.Habits = data.Habits.filter(h => h.id !== id);
+      persistLocal();
+      enqueueSync({ action: "delete", sheet: "Habits", keyValue: id });
+      showToast("Habit dihapus.");
+      render();
+    }
+
+    function openGoalModal() {
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="overlay" onclick="closeModal()">
+          <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-head"><h3 class="modal-title">Goal Tahunan Baru</h3><button class="icon-btn" onclick="closeModal()">✕</button></div>
+            <div class="form-grid">
+              <div><label class="field-label">Pilar</label><input class="input" id="gf_pillar" placeholder="Misal: Akademik / Karier" /></div>
+              <div><label class="field-label">Target Kuartal</label><input class="input" id="gf_q" value="Q1–Q4" /></div>
+              <div class="full-span"><label class="field-label">Judul Goal</label><input class="input" id="gf_title" /></div>
+              <div class="full-span"><label class="field-label">Deskripsi</label><textarea class="textarea" id="gf_desc"></textarea></div>
+            </div>
+            <div class="modal-foot">
+              <button class="btn" onclick="closeModal()">Batal</button>
+              <button class="btn btn-primary" onclick="saveNewGoal()">Simpan</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function saveNewGoal() {
+      const title = document.getElementById("gf_title").value.trim();
+      if (!title) return;
+      const g = { id: uid("goal"), pillar: document.getElementById("gf_pillar").value.trim() || "Pribadi", title, description: document.getElementById("gf_desc").value.trim(), quarter_target: document.getElementById("gf_q").value.trim() || "2027", status: "Proses", sort_order: data.Goals.length + 1 };
+      data.Goals.push(g);
+      persistLocal();
+      enqueueSync({ action: "upsert", sheet: "Goals", row: g });
+      closeModal();
+      showToast("Goal baru ditambahkan.");
+      render();
+    }
+
+    function openMilestoneModal(goalId) {
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="overlay" onclick="closeModal()">
+          <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-head"><h3 class="modal-title">Milestone Baru</h3><button class="icon-btn" onclick="closeModal()">✕</button></div>
+            <div class="form-grid">
+              <div><label class="field-label">Kuartal</label><select class="select" id="mf_q"><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option></select></div>
+              <div><label class="field-label">Target Tanggal</label><input class="input tabular" type="date" id="mf_date" value="2027-03-31" /></div>
+              <div class="full-span"><label class="field-label">Judul Milestone</label><input class="input" id="mf_title" /></div>
+            </div>
+            <div class="modal-foot">
+              <button class="btn" onclick="closeModal()">Batal</button>
+              <button class="btn btn-primary" onclick="saveNewMilestone('${goalId}')">Simpan</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function saveNewMilestone(goalId) {
+      const title = document.getElementById("mf_title").value.trim();
+      if (!title) return;
+      const ms = { id: uid("ms"), goal_id: goalId, quarter: document.getElementById("mf_q").value, title, status: "Proses", target_date: document.getElementById("mf_date").value };
+      data.Milestones.push(ms);
+      persistLocal();
+      enqueueSync({ action: "upsert", sheet: "Milestones", row: ms });
+      closeModal();
+      showToast("Milestone ditambahkan.");
+      render();
+    }
+
+    /* End-of-Day Sweep Modal */
+    function openSweepModal() {
+      const openList = data.Tasks.filter(t => !t.completed && t.due_date && t.due_date <= todayISO);
+      const tomorrow = addDays(todayISO, 1);
+      const nextWeek = addDays(todayISO, 4);
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="overlay" onclick="closeModal()">
+          <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-head">
+              <h3 class="modal-title">Tutup Hari · 2 Menit</h3>
+              <button class="icon-btn" onclick="closeModal()">✕</button>
+            </div>
+            ${openList.length ? `
+              <p class="small muted">Rapikan ${openList.length} tugas hari ini atau terlambat agar besok dimulai dengan bersih:</p>
+              <div style="display:flex;flex-direction:column;gap:10px;margin:14px 0;">
+                ${openList.map(t => `
+                  <div style="border:1px solid var(--border);border-radius:6px;padding:10px;">
+                    <div style="font-weight:500;margin-bottom:6px;">${esc(t.title)}</div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button class="btn btn-sm" onclick="moveTaskDate('${t.id}','${tomorrow}');openSweepModal();">Besok</button>
+                      <button class="btn btn-sm" onclick="moveTaskDate('${t.id}','${nextWeek}');openSweepModal();">Minggu Ini</button>
+                      <button class="btn btn-sm" onclick="moveTaskDate('${t.id}','');openSweepModal();">Inbox</button>
+                      <button class="btn btn-sm btn-primary" onclick="toggleTaskComplete('${t.id}');openSweepModal();">Selesai</button>
+                      <button class="btn btn-sm btn-maroon" onclick="deleteTask('${t.id}');openSweepModal();">Hapus</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : `<div class="empty-state">Seluruh tugas hari ini sudah bersih — selamat beristirahat!</div>`}
+            <div class="modal-foot"><button class="btn btn-primary" onclick="closeModal()">Tutup</button></div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* Command Palette (Ctrl+K) */
+    function openCommandPalette() {
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="overlay" onclick="closeModal()">
+          <div class="modal" style="max-width:500px;padding:16px;" onclick="event.stopPropagation()">
+            <input class="input" id="cmdSearch" placeholder="Cari halaman, tugas, event, atau aksi..." oninput="renderCmdItems(this.value)" autofocus />
+            <div class="cmd-list" id="cmdList"></div>
+          </div>
+        </div>
+      `;
+      renderCmdItems("");
+      setTimeout(() => document.getElementById("cmdSearch")?.focus(), 20);
+    }
+    function renderCmdItems(q) {
+      const term = (q || "").toLowerCase();
+      const actions = [
+        ...NAV_ITEMS.map(n => ({ label: `Buka ${n.roman} · ${n.label}`, hint: "Halaman", run: () => { closeModal(); navigate(n.id); } })),
+        { label: "Tambah Tugas Baru", hint: "Aksi", run: () => { closeModal(); openTaskModal(); } },
+        { label: "Tutup Hari (Sweep)", hint: "Aksi", run: () => { closeModal(); openSweepModal(); } },
+        { label: "Ganti Tema Terang / Gelap", hint: "Aksi", run: () => { closeModal(); toggleTheme(); } },
+        { label: "Sync Google Sheets Sekarang", hint: "Aksi", run: () => { closeModal(); pullFromSheets(); } },
+        { label: "Cetak / Simpan PDF", hint: "Aksi", run: () => { closeModal(); window.print(); } },
+        ...data.Tasks.slice(0, 12).map(t => ({ label: t.title, hint: "Tugas", run: () => { closeModal(); openTaskModal(t.id); } })),
+        ...data.Events.slice(0, 6).map(e => ({ label: e.title, hint: "Event", run: () => { closeModal(); state.ui.selectedDate = e.date; navigate("calendar"); } }))
+      ].filter(a => a.label.toLowerCase().includes(term) || a.hint.toLowerCase().includes(term));
+
+      window.__cmdActions = actions;
+      document.getElementById("cmdList").innerHTML = actions.map((a, i) => `
+        <button class="cmd-item" onclick="window.__cmdActions[${i}].run()">
+          <span>${esc(a.label)}</span>
+          <span class="micro">${a.hint}</span>
+        </button>
+      `).join("") || `<div class="empty-state">Tidak ditemukan.</div>`;
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openCommandPalette();
+      } else if (e.key === "Escape") {
+        closeModal();
+      }
+    });
+
+    /* ============================================================
+       XX. MAIN RENDER & INIT
+    ============================================================ */
+    function render() {
+      renderNav();
+      const main = document.getElementById("appMain");
+      if (state.route === "dashboard") main.innerHTML = renderDashboard();
+      else if (state.route === "todos") main.innerHTML = renderTodos();
+      else if (state.route === "weekly") main.innerHTML = renderWeekly();
+      else if (state.route === "calendar") main.innerHTML = renderCalendar();
+      else if (state.route === "goals") main.innerHTML = renderGoals();
+      else if (state.route === "settings") main.innerHTML = renderSettings();
+    }
+
+    window.addEventListener("load", () => {
+      applyTheme(state.theme);
+      render();
+      if (syncCfg.url && syncCfg.token) pullFromSheets();
+    });
+  </script>
+</body>
+</html>
+```
