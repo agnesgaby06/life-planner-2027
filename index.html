@@ -1,0 +1,2819 @@
+```html
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Planner 2027 — Agnes Gabriela</title>
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS — "Quiet Heritage Editorial"
+       Light mode default (white/alabaster, maroon H1, deep forest green H2)
+       Dark mode warm charcoal with legible maroon/sage accents
+       ===================================================================== */
+    :root {
+      --bg-page: #FAF8F5;
+      --bg-surface: #FFFFFF;
+      --bg-sidebar: #F5F2EC;
+      --bg-subtle: #F2EFE9;
+      --bg-hover: #ECE7DE;
+
+      --border-hairline: #E6E1D8;
+      --border-strong: #D4CCC0;
+
+      --text-primary: #231F1D;
+      --text-secondary: #5C554F;
+      --text-muted: #8A7968;
+
+      --h1-maroon: #641E26;
+      --h1-maroon-soft: rgba(100, 30, 38, 0.08);
+      --h2-forest: #1E3D30;
+      --h2-forest-soft: rgba(30, 61, 48, 0.08);
+
+      --accent-gold: #8A7968;
+      --accent-warning: #B45309;
+      --accent-warning-soft: rgba(180, 83, 9, 0.10);
+      --accent-danger: #991B1B;
+      --accent-danger-soft: rgba(153, 27, 27, 0.10);
+      --accent-success: #1E5A3E;
+      --accent-success-soft: rgba(30, 90, 62, 0.12);
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(35, 31, 29, 0.04);
+      --shadow-md: 0 8px 24px rgba(35, 31, 29, 0.08);
+
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --sidebar-w: 264px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #171514;
+      --bg-surface: #1F1C1A;
+      --bg-sidebar: #141211;
+      --bg-subtle: #262220;
+      --bg-hover: #302B28;
+
+      --border-hairline: #332E2A;
+      --border-strong: #463F3A;
+
+      --text-primary: #F2ECE4;
+      --text-secondary: #C5BBB0;
+      --text-muted: #9A8F82;
+
+      --h1-maroon: #E08E95;
+      --h1-maroon-soft: rgba(224, 142, 149, 0.14);
+      --h2-forest: #88C0A6;
+      --h2-forest-soft: rgba(136, 192, 166, 0.14);
+
+      --accent-gold: #B6A38E;
+      --accent-warning: #F59E0B;
+      --accent-warning-soft: rgba(245, 158, 11, 0.15);
+      --accent-danger: #F87171;
+      --accent-danger-soft: rgba(248, 113, 113, 0.15);
+      --accent-success: #6EE7B7;
+      --accent-success-soft: rgba(110, 231, 183, 0.14);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Typography */
+    h1, .editorial-h1 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      color: var(--h1-maroon);
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    h2, .editorial-h2 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      color: var(--h2-forest);
+      font-size: 1.45rem;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    h3 {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-brand {
+      padding: 24px 20px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--h1-maroon);
+      color: var(--h1-maroon);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--h1-maroon);
+      line-height: 1.1;
+    }
+
+    .brand-year {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn .roman {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      width: 22px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-btn.active {
+      background: var(--bg-surface);
+      border-color: var(--border-hairline);
+      color: var(--h1-maroon);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-btn.active .roman {
+      color: var(--h1-maroon);
+    }
+
+    .sidebar-footer {
+      padding: 16px 18px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .owner-name {
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--text-primary);
+    }
+
+    .owner-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .local-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--accent-success);
+      font-weight: 500;
+    }
+
+    .local-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-success);
+      display: inline-block;
+    }
+
+    .sidebar-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Mobile Header */
+    .mobile-header {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      z-index: 35;
+      padding: 0 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 38;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 36px 40px 64px;
+      max-width: 1180px;
+      width: 100%;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--text-muted);
+    }
+
+    .btn-primary {
+      background: var(--h1-maroon);
+      border-color: var(--h1-maroon);
+      color: #FFFFFF;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      background: #8A2E38;
+      border-color: #8A2E38;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      background: var(--h1-maroon);
+    }
+
+    .btn-forest {
+      background: var(--h2-forest);
+      border-color: var(--h2-forest);
+      color: #FFFFFF;
+    }
+
+    [data-theme="dark"] .btn-forest {
+      background: #2C5E48;
+      border-color: #2C5E48;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.74rem;
+    }
+
+    .btn-icon {
+      padding: 6px 8px;
+      min-width: 32px;
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-danger {
+      color: var(--accent-danger);
+      border-color: var(--border-hairline);
+    }
+
+    .btn-danger:hover {
+      background: var(--accent-danger-soft);
+      border-color: var(--accent-danger);
+    }
+
+    /* Forms */
+    label.field-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    input[type="month"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--h1-maroon);
+      background: var(--bg-surface);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+    }
+
+    .badge-neutral { background: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border-hairline); }
+    .badge-maroon { background: var(--h1-maroon-soft); color: var(--h1-maroon); }
+    .badge-forest { background: var(--h2-forest-soft); color: var(--h2-forest); }
+    .badge-warn { background: var(--accent-warning-soft); color: var(--accent-warning); }
+    .badge-danger { background: var(--accent-danger-soft); color: var(--accent-danger); }
+    .badge-success { background: var(--accent-success-soft); color: var(--accent-success); }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 10px 14px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active {
+      color: var(--h1-maroon);
+      border-bottom-color: var(--h1-maroon);
+      font-weight: 600;
+    }
+
+    /* Pill Filter Bar */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .pill.active {
+      background: var(--h2-forest);
+      border-color: var(--h2-forest);
+      color: #FFFFFF;
+    }
+
+    /* Zen Focus Timer */
+    .timer-display {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: 600;
+      color: var(--h1-maroon);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    /* Habit 3-state buttons */
+    .habit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+    }
+
+    .habit-state-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .habit-state-btn.done {
+      background: var(--accent-success-soft);
+      border-color: var(--accent-success);
+      color: var(--accent-success);
+    }
+
+    .habit-state-btn.skip {
+      background: var(--accent-warning-soft);
+      border-color: var(--accent-warning);
+      color: var(--accent-warning);
+    }
+
+    /* Task Cards */
+    .task-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .task-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .task-card.completed {
+      opacity: 0.62;
+    }
+
+    .task-card.completed .task-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .task-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .task-check {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--h2-forest);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-title {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .subtasks-box {
+      margin-top: 10px;
+      margin-left: 30px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--h2-forest);
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.warn { background: var(--accent-warning); }
+    .progress-fill.danger { background: var(--accent-danger); }
+
+    /* Calendar Grid */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .cal-weekday {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 6px 0;
+    }
+
+    .cal-day {
+      min-height: 82px;
+      padding: 6px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .cal-day:hover {
+      border-color: var(--h1-maroon);
+      background: var(--bg-page);
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .cal-day.today {
+      border-color: var(--h1-maroon);
+      background: var(--h1-maroon-soft);
+    }
+
+    .cal-day-num {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .cal-event-dot {
+      font-size: 0.67rem;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--h2-forest-soft);
+      color: var(--h2-forest);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cal-event-dot.deadline { background: var(--accent-danger-soft); color: var(--accent-danger); }
+    .cal-event-dot.renewal { background: var(--accent-warning-soft); color: var(--accent-warning); }
+    .cal-event-dot.birthday { background: var(--h1-maroon-soft); color: var(--h1-maroon); }
+
+    /* KPI Card */
+    .kpi-value {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-top: 6px;
+    }
+
+    /* Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.69rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 17, 15, 0.52);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      background: #231F1D;
+      color: #FAF8F5;
+      font-size: 0.82rem;
+      box-shadow: var(--shadow-md);
+      animation: fadeIn 0.2s ease;
+    }
+
+    /* Mood Buttons */
+    .mood-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-page);
+      cursor: pointer;
+      font-size: 1.05rem;
+      transition: all 0.15s ease;
+    }
+
+    .mood-btn.active {
+      border-color: var(--h1-maroon);
+      background: var(--h1-maroon-soft);
+      transform: scale(1.08);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 860px) {
+      .mobile-header { display: flex; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .main-content {
+        margin-left: 0;
+        padding: 76px 16px 64px;
+      }
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cal-day { min-height: 62px; }
+    }
+
+    /* Print Styles */
+    @media print {
+      .sidebar, .mobile-header, .no-print, .toast-container { display: none !important; }
+      .main-content { margin-left: 0 !important; padding: 0 !important; max-width: 100% !important; }
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      .card { box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Top Header -->
+  <header class="mobile-header no-print">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="btn btn-icon btn-ghost" onclick="toggleSidebar(true)" aria-label="Buka Menu">☰</button>
+      <span class="brand-title">Life Planner 2027</span>
+    </div>
+    <button class="btn btn-sm btn-ghost" onclick="toggleTheme()" id="mobileThemeBtn" title="Ganti Tema">☀︎</button>
+  </header>
+
+  <div class="sidebar-overlay no-print" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
+
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="monogram">LP</div>
+        <div>
+          <div class="brand-title">LIFE PLANNER</div>
+          <div class="brand-year">2027 EDITION</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu Utama">
+        <button class="nav-btn active" data-page="dashboard" onclick="navigate('dashboard')">
+          <span class="roman">I</span> · Dasbor Hari Ini
+        </button>
+        <button class="nav-btn" data-page="todos" onclick="navigate('todos')">
+          <span class="roman">II</span> · To-Do List
+        </button>
+        <button class="nav-btn" data-page="weekly" onclick="navigate('weekly')">
+          <span class="roman">III</span> · Rencana Mingguan
+        </button>
+        <button class="nav-btn" data-page="calendar" onclick="navigate('calendar')">
+          <span class="roman">IV</span> · Kalender 2027
+        </button>
+        <button class="nav-btn" data-page="goals" onclick="navigate('goals')">
+          <span class="roman">V</span> · Goals & Pilar Hidup
+        </button>
+        <button class="nav-btn" data-page="finance" onclick="navigate('finance')">
+          <span class="roman">VI</span> · Keuangan
+        </button>
+        <button class="nav-btn" data-page="settings" onclick="navigate('settings')">
+          <span class="roman">VII</span> · Review & Backup
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div>
+          <div class="owner-name" id="sidebarOwner">Agnes Gabriela</div>
+          <div class="owner-sub">STMIK LIKMI · UKM L-Kom</div>
+        </div>
+        <div class="local-badge">
+          <span class="local-dot"></span>
+          Mode Lokal · Tersimpan Otomatis
+        </div>
+        <div class="sidebar-actions">
+          <span style="font-size:0.72rem;color:var(--text-muted);" id="sidebarDateLabel">1 Jan 2027</span>
+          <button class="btn btn-sm btn-icon" onclick="toggleTheme()" id="themeToggleBtn" title="Ganti Mode Terang/Gelap">🌙</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+
+      <!-- =================================================================
+           I · DASBOR HARI INI
+           ================================================================= -->
+      <section class="page-view active" id="page-dashboard">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow" id="dashDateEyebrow">Jumat, 1 Januari 2027</div>
+            <h1 id="dashGreeting">Selamat malam, Agnes Gabriela</h1>
+            <div class="subtitle">STMIK LIKMI · UKM L-Kom — ritme tenang, progres terukur.</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;" class="no-print">
+            <button class="btn btn-sm" id="lowEnergyToggleBtn" onclick="toggleLowEnergy()">
+              🌿 Low Energy Day: <span id="lowEnergyLabel">OFF</span>
+            </button>
+            <button class="btn btn-sm" onclick="endOfDaySweep()">
+              ↻ End-of-Day Sweep
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:18px;">
+          <!-- Zen Focus Timer -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Zen Focus Timer</h2>
+              <div style="display:flex;gap:4px;">
+                <button class="pill active" id="modeFocusBtn" onclick="setTimerMode('focus')">Fokus</button>
+                <button class="pill" id="modeBreakBtn" onclick="setTimerMode('break')">Istirahat</button>
+              </div>
+            </div>
+            <div class="timer-display" id="timerDisplay">30:00</div>
+            <div style="display:flex;justify-content:center;gap:8px;">
+              <button class="btn btn-primary btn-sm" id="timerStartBtn" onclick="toggleTimer()">Mulai</button>
+              <button class="btn btn-sm" onclick="resetTimer()">Reset</button>
+            </div>
+            <div style="text-align:center;font-size:0.74rem;color:var(--text-muted);margin-top:10px;" id="timerHint">
+              Interval 30 mnt fokus · 10 mnt istirahat
+            </div>
+          </div>
+
+          <!-- Daily Pulse -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Daily Pulse</h2>
+              <span class="badge badge-forest" id="pulseDateBadge">2027-01-01</span>
+            </div>
+            <div style="margin-bottom:10px;">
+              <label class="field-label">Mood Hari Ini (1–5)</label>
+              <div style="display:flex;gap:6px;" id="moodButtons">
+                <button class="mood-btn" data-mood="1" onclick="savePulse({mood:1})" title="Sangat lelah">😞</button>
+                <button class="mood-btn" data-mood="2" onclick="savePulse({mood:2})" title="Kurang baik">😕</button>
+                <button class="mood-btn" data-mood="3" onclick="savePulse({mood:3})" title="Netral">😐</button>
+                <button class="mood-btn" data-mood="4" onclick="savePulse({mood:4})" title="Baik">🙂</button>
+                <button class="mood-btn" data-mood="5" onclick="savePulse({mood:5})" title="Sangat baik">😄</button>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:110px 1fr;gap:8px;">
+              <div>
+                <label class="field-label">Jam Tidur</label>
+                <input type="number" id="pulseSleep" step="0.5" min="0" max="24" placeholder="7.5" onchange="savePulse({sleep:this.value})" />
+              </div>
+              <div>
+                <label class="field-label">Refleksi 1 Baris</label>
+                <input type="text" id="pulseNote" placeholder="Satu hal yang disyukuri..." onchange="savePulse({note:this.value})" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Countdown Penting -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Countdown Penting</h2>
+              <button class="btn btn-ghost btn-sm" onclick="navigate('calendar')">Lihat →</button>
+            </div>
+            <div class="stack" style="gap:10px;" id="dashCountdownList"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Prioritas Hari Ini -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Prioritas Hari Ini</h2>
+              <button class="btn btn-ghost btn-sm" onclick="navigate('todos')">Semua Tugas →</button>
+            </div>
+            <div class="stack" style="gap:10px;" id="dashTasksList"></div>
+          </div>
+
+          <!-- 3-State Habit Tracker -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Habit Tracker (3-State)</h2>
+              <span class="badge badge-neutral" id="habitProgressBadge">0/0</span>
+            </div>
+            <div class="stack" style="gap:8px;" id="dashHabitsList"></div>
+            <form onsubmit="addHabit(event)" style="display:flex;gap:8px;margin-top:12px;">
+              <input type="text" id="newHabitInput" placeholder="Tambah kebiasaan baru..." required />
+              <button type="submit" class="btn btn-sm">+ Tambah</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           II · TO-DO LIST
+           ================================================================= -->
+      <section class="page-view" id="page-todos">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Manajemen Tugas</div>
+            <h1>II · To-Do List</h1>
+            <div class="subtitle">Smart Quick Add, level energi, deadline keras/lunak, dan sub-tugas.</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn" onclick="openBulkModal()">≡ Bulk Add</button>
+          </div>
+        </div>
+
+        <!-- Smart Quick Add -->
+        <div class="card" style="margin-bottom:18px;">
+          <form onsubmit="handleSmartAdd(event)" style="display:flex;flex-wrap:wrap;gap:10px;">
+            <input
+              type="text"
+              id="smartAddInput"
+              style="flex:1;min-width:240px;"
+              placeholder='Contoh: Salin catatan MySkill #Ringan !hard @Self-Dev 2027-01-03'
+              required
+            />
+            <button type="submit" class="btn btn-primary">+ Tambah Cepat</button>
+          </form>
+          <div style="font-size:0.74rem;color:var(--text-muted);margin-top:8px;">
+            Tag pintar: <code>#Ringan</code> / <code>#Sedang</code> / <code>#Berat</code> · <code>!hard</code> / <code>!soft</code> · <code>@Kuliah</code> / <code>@Organisasi</code> / <code>@Self-Dev</code> / <code>@Pribadi</code> · <code>YYYY-MM-DD</code>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-pills" style="margin-bottom:16px;" id="todoFilterBar">
+          <button class="pill active" data-filter="all" onclick="setTodoFilter('all')">Semua</button>
+          <button class="pill" data-filter="today" onclick="setTodoFilter('today')">Hari Ini</button>
+          <button class="pill" data-filter="Ringan" onclick="setTodoFilter('Ringan')">Ringan</button>
+          <button class="pill" data-filter="Sedang" onclick="setTodoFilter('Sedang')">Sedang</button>
+          <button class="pill" data-filter="Berat" onclick="setTodoFilter('Berat')">Berat</button>
+          <button class="pill" data-filter="hard" onclick="setTodoFilter('hard')">Hard Deadline</button>
+          <button class="pill" data-filter="soft" onclick="setTodoFilter('soft')">Soft Deadline</button>
+          <button class="pill" data-filter="waiting" onclick="setTodoFilter('waiting')">Waiting For</button>
+        </div>
+
+        <div class="stack" style="gap:10px;" id="todoListContainer"></div>
+      </section>
+
+      <!-- =================================================================
+           III · RENCANA MINGGUAN
+           ================================================================= -->
+      <section class="page-view" id="page-weekly">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Fokus 7 Hari</div>
+            <h1>III · Rencana Mingguan</h1>
+            <div class="subtitle">Mulai hari Senin — jaga prioritas agar tidak kewalahan.</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;" class="no-print">
+            <input type="date" id="weekStartPicker" onchange="renderWeekly()" style="width:auto;" />
+            <button class="btn" onclick="window.print()">⎙ Cetak / PDF</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Top 3 Prioritas Mingguan</h2>
+              <span class="badge badge-forest" id="weekRangeBadge">Minggu 2027</span>
+            </div>
+            <div class="stack" style="gap:12px;">
+              <div>
+                <label class="field-label">Prioritas 1</label>
+                <input type="text" id="weeklyTop1" placeholder="Fokus utama minggu ini..." oninput="saveWeekly()" />
+              </div>
+              <div>
+                <label class="field-label">Prioritas 2</label>
+                <input type="text" id="weeklyTop2" placeholder="Target penting kedua..." oninput="saveWeekly()" />
+              </div>
+              <div>
+                <label class="field-label">Prioritas 3</label>
+                <input type="text" id="weeklyTop3" placeholder="Target penting ketiga..." oninput="saveWeekly()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Catatan & Refleksi Mingguan</h2>
+            </div>
+            <div class="stack" style="gap:12px;">
+              <div>
+                <label class="field-label">Catatan Fokus / Halangan</label>
+                <textarea id="weeklyNotes" placeholder="Jadwal rapat, ujian, atau energi minggu ini..." oninput="saveWeekly()"></textarea>
+              </div>
+              <div>
+                <label class="field-label">Evaluasi Singkat Akhir Minggu</label>
+                <textarea id="weeklyReview" placeholder="Apa yang berjalan baik? Apa yang perlu disesuaikan?" oninput="saveWeekly()"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <div class="card-header">
+            <h2>Tugas Terjadwal Minggu Ini</h2>
+            <span class="badge badge-neutral" id="weeklyTaskCount">0 tugas</span>
+          </div>
+          <div class="stack" style="gap:8px;" id="weeklyTasksList"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           IV · KALENDER 2027
+           ================================================================= -->
+      <section class="page-view" id="page-calendar">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Agenda & Perpanjangan</div>
+            <h1>IV · Kalender 2027</h1>
+            <div class="subtitle">Export ke file .ics kapan saja untuk impor ke Google Calendar tanpa API.</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn" onclick="exportICS()">↓ Export ke .ics</button>
+            <button class="btn btn-primary" onclick="openEventModal()">+ Tambah Agenda</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-header">
+            <h2 id="calMonthTitle">Januari 2027</h2>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm" onclick="changeCalMonth(-1)">‹ Seb</button>
+              <button class="btn btn-sm" onclick="changeCalMonth(1)">Ber ›</button>
+            </div>
+          </div>
+          <div class="cal-grid" style="margin-bottom:6px;">
+            <div class="cal-weekday">Sen</div>
+            <div class="cal-weekday">Sel</div>
+            <div class="cal-weekday">Rab</div>
+            <div class="cal-weekday">Kam</div>
+            <div class="cal-weekday">Jum</div>
+            <div class="cal-weekday">Sab</div>
+            <div class="cal-weekday">Min</div>
+          </div>
+          <div class="cal-grid" id="calDaysGrid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Daftar Agenda Bulan Ini</h2>
+          </div>
+          <div class="stack" style="gap:8px;" id="calEventsList"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           V · GOALS & PILAR HIDUP
+           ================================================================= -->
+      <section class="page-view" id="page-goals">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Arah Tahunan</div>
+            <h1>V · Goals & Pilar Hidup</h1>
+            <div class="subtitle">Pecah target besar 2027 menjadi milestone kecil yang mudah dicentang.</div>
+          </div>
+        </div>
+
+        <div class="filter-pills" style="margin-bottom:16px;" id="goalPillarTabs">
+          <button class="pill active" data-pillar="Semua" onclick="setGoalPillar('Semua')">Semua</button>
+          <button class="pill" data-pillar="Kuliah" onclick="setGoalPillar('Kuliah')">Kuliah</button>
+          <button class="pill" data-pillar="Organisasi" onclick="setGoalPillar('Organisasi')">Organisasi</button>
+          <button class="pill" data-pillar="Self-Dev" onclick="setGoalPillar('Self-Dev')">Self-Dev</button>
+          <button class="pill" data-pillar="Keuangan" onclick="setGoalPillar('Keuangan')">Keuangan</button>
+          <button class="pill" data-pillar="Pribadi" onclick="setGoalPillar('Pribadi')">Pribadi</button>
+        </div>
+
+        <!-- Add Goal -->
+        <div class="card" style="margin-bottom:18px;">
+          <form onsubmit="addGoal(event)" style="display:grid;grid-template-columns:1fr 160px 150px auto;gap:10px;align-items:end;">
+            <div>
+              <label class="field-label">Judul Goal</label>
+              <input type="text" id="goalTitleInput" placeholder="Contoh: Lulus sertifikasi MySkill Marketing" required />
+            </div>
+            <div>
+              <label class="field-label">Pilar Hidup</label>
+              <select id="goalPillarInput">
+                <option value="Kuliah">Kuliah</option>
+                <option value="Organisasi">Organisasi</option>
+                <option value="Self-Dev">Self-Dev</option>
+                <option value="Keuangan">Keuangan</option>
+                <option value="Pribadi">Pribadi</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Target Tanggal</label>
+              <input type="date" id="goalTargetInput" value="2027-06-30" />
+            </div>
+            <button type="submit" class="btn btn-primary">+ Tambah Goal</button>
+          </form>
+        </div>
+
+        <div class="grid-2" id="goalsGrid"></div>
+      </section>
+
+      <!-- =================================================================
+           VI · KEUANGAN
+           ================================================================= -->
+      <section class="page-view" id="page-finance">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Arus Kas & Anggaran</div>
+            <h1>VI · Keuangan</h1>
+            <div class="subtitle">Catat pemasukan, pengeluaran, transfer antar-akun, dan pantau batas budget bulanan.</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <label class="field-label" style="margin:0;">Bulan:</label>
+            <input type="month" id="financeMonthPicker" value="2027-01" onchange="renderFinance()" style="width:auto;" />
+          </div>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="eyebrow">Total Pemasukan</div>
+            <div class="kpi-value" style="color:var(--h2-forest);" id="kpiIncome">Rp 0</div>
+          </div>
+          <div class="card">
+            <div class="eyebrow">Total Pengeluaran</div>
+            <div class="kpi-value" style="color:var(--h1-maroon);" id="kpiExpense">Rp 0</div>
+          </div>
+          <div class="card">
+            <div class="eyebrow">Saldo Bersih (Bulan)</div>
+            <div class="kpi-value" id="kpiNet">Rp 0</div>
+          </div>
+          <div class="card">
+            <div class="eyebrow">Sisa Anggaran</div>
+            <div class="kpi-value" style="color:var(--accent-gold);" id="kpiBudgetLeft">Rp 0</div>
+          </div>
+        </div>
+
+        <!-- Accounts Balance Summary -->
+        <div class="grid-4" style="margin-bottom:18px;" id="accountsSummaryGrid"></div>
+
+        <div class="grid-2" style="margin-bottom:18px;">
+          <!-- Quick Transaction Form -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Tambah Transaksi Cepat</h2>
+            </div>
+            <form onsubmit="addTransaction(event)" class="stack" style="gap:10px;">
+              <div class="grid-2" style="gap:10px;">
+                <div>
+                  <label class="field-label">Tanggal</label>
+                  <input type="date" id="trxDate" value="2027-01-01" required />
+                </div>
+                <div>
+                  <label class="field-label">Jenis</label>
+                  <select id="trxType" required>
+                    <option value="expense">Pengeluaran</option>
+                    <option value="income">Pemasukan</option>
+                    <option value="transfer">Transfer / Tabungan</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div>
+                  <label class="field-label">Kategori</label>
+                  <select id="trxCategory" required>
+                    <option value="Makan & Minum">Makan & Minum</option>
+                    <option value="Transportasi">Transportasi</option>
+                    <option value="Kuliah & Organisasi">Kuliah & Organisasi</option>
+                    <option value="Self-Dev & Langganan">Self-Dev & Langganan</option>
+                    <option value="Pribadi & Hiburan">Pribadi & Hiburan</option>
+                    <option value="Uang Saku / Pemasukan">Uang Saku / Pemasukan</option>
+                    <option value="Tabungan & Investasi">Tabungan & Investasi</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">Akun</label>
+                  <select id="trxAccount" required>
+                    <option value="blu by BCA Digital">blu by BCA Digital</option>
+                    <option value="Bank Jago">Bank Jago</option>
+                    <option value="GoPay / DANA">GoPay / DANA</option>
+                    <option value="Tunai">Tunai</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div>
+                  <label class="field-label">Nominal (Rp)</label>
+                  <input type="number" id="trxAmount" min="1" placeholder="35000" required />
+                </div>
+                <div>
+                  <label class="field-label">Keterangan</label>
+                  <input type="text" id="trxDesc" placeholder="Makan siang / jajan kopi" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">+ Simpan Transaksi</button>
+            </form>
+          </div>
+
+          <!-- Monthly Budgets -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Anggaran Bulanan</h2>
+              <span class="badge badge-forest" id="budgetMonthBadge">2027-01</span>
+            </div>
+            <div class="stack" style="gap:12px;" id="budgetsList"></div>
+            <form onsubmit="saveBudget(event)" style="display:grid;grid-template-columns:1fr 120px auto;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-hairline);">
+              <select id="budgetCatInput">
+                <option value="Makan & Minum">Makan & Minum</option>
+                <option value="Transportasi">Transportasi</option>
+                <option value="Kuliah & Organisasi">Kuliah & Organisasi</option>
+                <option value="Self-Dev & Langganan">Self-Dev & Langganan</option>
+                <option value="Pribadi & Hiburan">Pribadi & Hiburan</option>
+              </select>
+              <input type="number" id="budgetLimitInput" min="0" placeholder="Limit Rp" required />
+              <button type="submit" class="btn btn-sm">Atur</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Transactions List -->
+        <div class="card">
+          <div class="card-header" style="flex-wrap:wrap;">
+            <h2>Riwayat Transaksi</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <select id="trxFilterType" onchange="renderFinance()" style="width:auto;padding:5px 10px;">
+                <option value="all">Semua Jenis</option>
+                <option value="income">Pemasukan</option>
+                <option value="expense">Pengeluaran</option>
+                <option value="transfer">Transfer</option>
+              </select>
+              <select id="trxFilterAccount" onchange="renderFinance()" style="width:auto;padding:5px 10px;">
+                <option value="all">Semua Akun</option>
+                <option value="blu by BCA Digital">blu by BCA Digital</option>
+                <option value="Bank Jago">Bank Jago</option>
+                <option value="GoPay / DANA">GoPay / DANA</option>
+                <option value="Tunai">Tunai</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Keterangan</th>
+                  <th>Kategori</th>
+                  <th>Akun</th>
+                  <th>Jenis</th>
+                  <th style="text-align:right;">Nominal</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="transactionsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VII · REVIEW, ARSIP & BACKUP
+           ================================================================= -->
+      <section class="page-view" id="page-settings">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Evaluasi & Keamanan Data</div>
+            <h1>VII · Review, Arsip & Backup</h1>
+            <div class="subtitle">Refleksi berkala, arsip tugas selesai, dan cadangan data lokal (.json).</div>
+          </div>
+          <span class="badge badge-success" style="padding:6px 12px;">
+            <span class="local-dot"></span> Mode Lokal · Tersimpan Otomatis
+          </span>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-subtab="review" onclick="switchSettingsTab('review')">Review & Arsip</button>
+          <button class="tab-btn" data-subtab="backup" onclick="switchSettingsTab('backup')">Preferensi & Backup</button>
+        </div>
+
+        <!-- Subtab: Review & Arsip -->
+        <div id="subtab-review">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2>Refleksi Bulanan / Kuartalan</h2>
+                <select id="reviewPeriodSelect" onchange="renderReviews()" style="width:auto;padding:5px 10px;">
+                  <option value="2027-01">Januari 2027</option>
+                  <option value="2027-Q1">Kuartal 1 · 2027</option>
+                  <option value="2027-Q2">Kuartal 2 · 2027</option>
+                  <option value="2027-Q3">Kuartal 3 · 2027</option>
+                  <option value="2027-Q4">Kuartal 4 · 2027</option>
+                </select>
+              </div>
+              <div class="stack" style="gap:10px;">
+                <div>
+                  <label class="field-label">Pencapaian Terbaik</label>
+                  <textarea id="reviewWins" placeholder="Apa yang paling membanggakan periode ini?" oninput="saveReview()"></textarea>
+                </div>
+                <div>
+                  <label class="field-label">Pelajaran & Perbaikan</label>
+                  <textarea id="reviewLessons" placeholder="Hal apa yang ingin disederhanakan?" oninput="saveReview()"></textarea>
+                </div>
+                <div>
+                  <label class="field-label">Fokus Periode Berikutnya</label>
+                  <textarea id="reviewNext" placeholder="Satu arah utama ke depan..." oninput="saveReview()"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Arsip Tugas Selesai</h2>
+                <span class="badge badge-neutral" id="archiveCountBadge">0 tugas</span>
+              </div>
+              <div class="stack" style="gap:8px;" id="archivedTasksList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab: Preferensi & Backup -->
+        <div id="subtab-backup" style="display:none;">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2>Preferensi Aplikasi</h2>
+              </div>
+              <form onsubmit="savePreferences(event)" class="stack" style="gap:12px;">
+                <div>
+                  <label class="field-label">Nama Tampilan</label>
+                  <input type="text" id="prefOwnerName" value="Agnes Gabriela" required />
+                </div>
+                <div class="grid-2" style="gap:10px;">
+                  <div>
+                    <label class="field-label">Interval Fokus (Menit)</label>
+                    <input type="number" id="prefFocusMin" min="5" max="120" value="30" required />
+                  </div>
+                  <div>
+                    <label class="field-label">Interval Istirahat (Menit)</label>
+                    <input type="number" id="prefBreakMin" min="1" max="60" value="10" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Simpan Preferensi</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Cadangan & Pemulihan Data</h2>
+              </div>
+              <p style="font-size:0.84rem;color:var(--text-secondary);margin:0 0 16px;">
+                Seluruh data tersimpan rapi di <code>localStorage</code> browser ini tanpa ketergantungan server luar. Lakukan <strong>Export Backup (.json)</strong> secara berkala untuk pindah perangkat antara laptop dan HP.
+              </p>
+              <div class="stack" style="gap:10px;">
+                <button class="btn btn-forest" onclick="exportBackupJSON()">↓ Export Backup (.json)</button>
+                <label class="btn" style="cursor:pointer;">
+                  ↑ Import Backup (.json)
+                  <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)" />
+                </label>
+                <button class="btn btn-danger" onclick="resetDemoData()">↻ Reset Data Contoh</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Bulk Add Modal -->
+  <div class="modal-backdrop" id="bulkModal">
+    <div class="modal-card">
+      <div class="card-header">
+        <h2>Bulk Add Tugas</h2>
+        <button class="btn btn-ghost btn-sm" onclick="closeBulkModal()">✕</button>
+      </div>
+      <p style="font-size:0.82rem;color:var(--text-secondary);margin:0 0 10px;">
+        Tempel satu tugas per baris. Bisa menyertakan tag seperti <code>#Ringan</code>, <code>!hard</code>, atau <code>@Kuliah</code>.
+      </p>
+      <textarea id="bulkTextarea" style="min-height:160px;" placeholder="Cek email dosen #Ringan @Kuliah&#10;Rangkum bab 3 #Berat !hard @Kuliah&#10;Update notulensi rapat #Sedang @Organisasi"></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button class="btn" onclick="closeBulkModal()">Batal</button>
+        <button class="btn btn-primary" onclick="submitBulkAdd()">Tambahkan Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Event Modal -->
+  <div class="modal-backdrop" id="eventModal">
+    <div class="modal-card">
+      <div class="card-header">
+        <h2>Tambah Agenda Kalender</h2>
+        <button class="btn btn-ghost btn-sm" onclick="closeEventModal()">✕</button>
+      </div>
+      <form onsubmit="addEvent(event)" class="stack" style="gap:10px;">
+        <div>
+          <label class="field-label">Judul Agenda</label>
+          <input type="text" id="evTitle" required placeholder="Contoh: Rapat Pengurus UKM L-Kom" />
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          <div>
+            <label class="field-label">Tanggal</label>
+            <input type="date" id="evDate" value="2027-01-01" required />
+          </div>
+          <div>
+            <label class="field-label">Jam Mulai</label>
+            <input type="time" id="evTime" value="19:00" />
+          </div>
+        </div>
+        <div>
+          <label class="field-label">Jenis Agenda</label>
+          <select id="evType">
+            <option value="agenda">Agenda</option>
+            <option value="deadline">Deadline</option>
+            <option value="renewal">Perpanjangan Langganan</option>
+            <option value="birthday">Ulang Tahun</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Catatan</label>
+          <textarea id="evNotes" placeholder="Link rapat, lokasi, atau pengingat singkat..."></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button type="button" class="btn" onclick="closeEventModal()">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Agenda</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container no-print" id="toastContainer"></div>
+
+  <script>
+    /* =====================================================================
+       STATE & PERSISTENCE (100% localStorage)
+       ===================================================================== */
+    const STORAGE_KEY = 'life_planner_2027_v2';
+    const DEFAULT_TODAY = '2027-01-01';
+    const MONTH_NAMES = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    const ACCOUNTS = ['blu by BCA Digital', 'Bank Jago', 'GoPay / DANA', 'Tunai'];
+
+    function getSeedData() {
+      return {
+        settings: {
+          ownerName: 'Agnes Gabriela',
+          theme: 'light',
+          focusMinutes: 30,
+          breakMinutes: 10,
+          lowEnergyDay: false
+        },
+        tasks: [
+          {
+            id: 't1',
+            title: "Salin catatan MySkill 'Finding the Brand Benefit' ke StarNotes",
+            category: 'Self-Dev',
+            dueDate: '2027-01-01',
+            deadlineType: 'soft',
+            energy: 'Sedang',
+            waitingFor: false,
+            completed: false,
+            archived: false,
+            subtasks: [
+              { id: 'st1', title: 'Rangkum poin inti brand benefit', done: false },
+              { id: 'st2', title: 'Rapikan highlight di StarNotes', done: false }
+            ]
+          },
+          {
+            id: 't2',
+            title: 'Latihan Duolingo harian (20:00)',
+            category: 'Self-Dev',
+            dueDate: '2027-01-01',
+            deadlineType: 'soft',
+            energy: 'Ringan',
+            waitingFor: false,
+            completed: false,
+            archived: false,
+            subtasks: []
+          },
+          {
+            id: 't3',
+            title: 'Rapikan arsip sekretaris UKM L-Kom',
+            category: 'Organisasi',
+            dueDate: '2027-01-03',
+            deadlineType: 'hard',
+            energy: 'Sedang',
+            waitingFor: false,
+            completed: false,
+            archived: false,
+            subtasks: [
+              { id: 'st3', title: 'Kumpulkan notulensi rapat terakhir', done: true },
+              { id: 'st4', title: 'Upload folder ke Google Drive UKM', done: false }
+            ]
+          }
+        ],
+        habits: [
+          { id: 'h1', name: 'Duolingo harian (20:00)', logs: {} },
+          { id: 'h2', name: 'MySkill Marketing Management', logs: {} },
+          { id: 'h3', name: 'Minum air 2L', logs: { '2027-01-01': 'done' } }
+        ],
+        dailyPulses: {
+          '2027-01-01': { mood: 4, sleep: 7.5, note: 'Awal tahun 2027 yang tenang dan terarah.' }
+        },
+        weeklyPlans: {
+          '2026-12-28': {
+            top1: 'Selesaikan rangkuman modul MySkill pertama',
+            top2: 'Rapikan arsip awal tahun UKM L-Kom',
+            top3: 'Atur pos anggaran Januari 2027',
+            notes: 'Jaga jam tidur tetap konsisten di atas 7 jam.',
+            review: ''
+          }
+        },
+        events: [
+          { id: 'e1', title: 'Deadline Perpanjangan Paket Internet', date: '2027-01-05', time: '09:00', type: 'renewal', notes: 'Cek saldo GoPay / DANA' },
+          { id: 'e2', title: 'Rapat Perdana Pengurus UKM L-Kom', date: '2027-01-08', time: '19:00', type: 'agenda', notes: 'Bahas kalender kerja semester genap' },
+          { id: 'e3', title: 'Pengumpulan Arsip Proposal', date: '2027-01-12', time: '17:00', type: 'deadline', notes: 'Kirim dalam format PDF' }
+        ],
+        goals: [
+          {
+            id: 'g1',
+            title: 'Tuntaskan Kurikulum MySkill Marketing Management',
+            pillar: 'Self-Dev',
+            targetDate: '2027-04-30',
+            milestones: [
+              { id: 'm1', title: 'Selesaikan modul Brand Strategy', done: false },
+              { id: 'm2', title: 'Buat mini portfolio campaign', done: false }
+            ]
+          },
+          {
+            id: 'g2',
+            title: 'Dana Darurat Awal 2027',
+            pillar: 'Keuangan',
+            targetDate: '2027-06-30',
+            milestones: [
+              { id: 'm3', title: 'Konsisten alokasi ke Bank Jago tiap awal bulan', done: true },
+              { id: 'm4', title: 'Review pengeluaran mingguan tanpa jajan impulsif', done: false }
+            ]
+          }
+        ],
+        transactions: [
+          { id: 'trx_1', date: '2027-01-01', type: 'income', category: 'Uang Saku / Pemasukan', account: 'blu by BCA Digital', amount: 1500000, description: 'Saldo awal / pemasukan Januari 2027' },
+          { id: 'trx_2', date: '2027-01-01', type: 'expense', category: 'Makan & Minum', account: 'GoPay / DANA', amount: 35000, description: 'Makan hari pertama' },
+          { id: 'trx_3', date: '2027-01-02', type: 'transfer', category: 'Tabungan & Investasi', account: 'Bank Jago', amount: 300000, description: 'Alokasi tabungan awal bulan' }
+        ],
+        budgets: [
+          { id: 'b1', month: '2027-01', category: 'Makan & Minum', limit: 500000 },
+          { id: 'b2', month: '2027-01', category: 'Transportasi', limit: 150000 },
+          { id: 'b3', month: '2027-01', category: 'Kuliah & Organisasi', limit: 200000 },
+          { id: 'b4', month: '2027-01', category: 'Self-Dev & Langganan', limit: 150000 },
+          { id: 'b5', month: '2027-01', category: 'Pribadi & Hiburan', limit: 200000 }
+        ],
+        reviews: {}
+      };
+    }
+
+    let state = loadState();
+    let currentPage = 'dashboard';
+    let currentTodoFilter = 'all';
+    let currentGoalPillar = 'Semua';
+    let calYear = 2027;
+    let calMonth = 0; // 0 = Jan
+    let lastUndoAction = null;
+
+    // Timer state
+    let timerMode = 'focus';
+    let timerInterval = null;
+    let timerRemaining = (state.settings.focusMinutes || 30) * 60;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getSeedData();
+        const parsed = JSON.parse(raw);
+        return Object.assign(getSeedData(), parsed);
+      } catch (e) {
+        return getSeedData();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Gagal menyimpan ke penyimpanan lokal.');
+      }
+    }
+
+    function uid(prefix = 'id') {
+      return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    }
+
+    function formatRp(num) {
+      const n = Math.round(Number(num) || 0);
+      return 'Rp ' + n.toLocaleString('id-ID');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getTodayISO() {
+      // Keep default aligned with 2027 planning workspace
+      const now = new Date();
+      if (now.getFullYear() === 2027) {
+        return now.toISOString().slice(0, 10);
+      }
+      return DEFAULT_TODAY;
+    }
+
+    function getMondayOf(iso) {
+      const d = new Date(iso + 'T12:00:00');
+      const day = d.getDay();
+      const diff = (day === 0 ? -6 : 1 - day);
+      d.setDate(d.getDate() + diff);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function addDays(iso, days) {
+      const d = new Date(iso + 'T12:00:00');
+      d.setDate(d.getDate() + days);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function diffDays(fromIso, toIso) {
+      const a = new Date(fromIso + 'T00:00:00');
+      const b = new Date(toIso + 'T00:00:00');
+      return Math.round((b - a) / (1000 * 60 * 60 * 24));
+    }
+
+    /* =====================================================================
+       TOAST (with optional Undo)
+       ===================================================================== */
+    function showToast(msg, undoFn = null) {
+      const box = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.innerHTML = `<span>${escapeHtml(msg)}</span>`;
+      if (undoFn) {
+        lastUndoAction = undoFn;
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-sm';
+        btn.style.background = '#FAF8F5';
+        btn.style.color = '#231F1D';
+        btn.textContent = 'Undo';
+        btn.onclick = () => {
+          undoFn();
+          el.remove();
+        };
+        el.appendChild(btn);
+      }
+      box.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.remove(); }, undoFn ? 5000 : 3000);
+    }
+
+    /* =====================================================================
+       THEME & NAVIGATION
+       ===================================================================== */
+    function applyTheme() {
+      const theme = state.settings.theme || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      const icon = theme === 'dark' ? '☀︎' : '🌙';
+      const b1 = document.getElementById('themeToggleBtn');
+      const b2 = document.getElementById('mobileThemeBtn');
+      if (b1) b1.textContent = icon;
+      if (b2) b2.textContent = icon;
+    }
+
+    function toggleTheme() {
+      state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('open', open);
+      document.getElementById('sidebarOverlay').classList.toggle('open', open);
+    }
+
+    function navigate(page) {
+      currentPage = page;
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById('page-' + page);
+      if (target) target.classList.add('active');
+      const btn = document.querySelector(`.nav-btn[data-page="${page}"]`);
+      if (btn) btn.classList.add('active');
+      toggleSidebar(false);
+
+      if (page === 'dashboard') renderDashboard();
+      if (page === 'todos') renderTodos();
+      if (page === 'weekly') renderWeekly();
+      if (page === 'calendar') renderCalendar();
+      if (page === 'goals') renderGoals();
+      if (page === 'finance') renderFinance();
+      if (page === 'settings') renderSettings();
+    }
+
+    /* =====================================================================
+       I · DASBOR HARI INI
+       ===================================================================== */
+    function renderDashboard() {
+      const today = getTodayISO();
+      const owner = state.settings.ownerName || 'Agnes Gabriela';
+      const hr = new Date().getHours();
+      const greet = hr < 11 ? 'Selamat pagi' : hr < 15 ? 'Selamat siang' : hr < 18 ? 'Selamat sore' : 'Selamat malam';
+
+      document.getElementById('dashGreeting').textContent = `${greet}, ${owner}`;
+      document.getElementById('sidebarOwner').textContent = owner;
+      document.getElementById('pulseDateBadge').textContent = today;
+      document.getElementById('sidebarDateLabel').textContent = today;
+      document.getElementById('lowEnergyLabel').textContent = state.settings.lowEnergyDay ? 'ON' : 'OFF';
+      document.getElementById('lowEnergyToggleBtn').classList.toggle('btn-forest', !!state.settings.lowEnergyDay);
+
+      // Timer hint
+      document.getElementById('timerHint').textContent = `Interval ${state.settings.focusMinutes} mnt fokus · ${state.settings.breakMinutes} mnt istirahat`;
+
+      // Daily Pulse
+      const pulse = state.dailyPulses[today] || {};
+      document.querySelectorAll('#moodButtons .mood-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.mood) === Number(pulse.mood));
+      });
+      document.getElementById('pulseSleep').value = pulse.sleep !== undefined ? pulse.sleep : '';
+      document.getElementById('pulseNote').value = pulse.note || '';
+
+      // Countdown Penting
+      const upcoming = state.events
+        .map(ev => ({ ...ev, days: diffDays(today, ev.date) }))
+        .filter(ev => ev.days >= 0)
+        .sort((a, b) => a.days - b.days)
+        .slice(0, 3);
+
+      const cdEl = document.getElementById('dashCountdownList');
+      if (!upcoming.length) {
+        cdEl.innerHTML = `<div style="color:var(--text-muted);font-size:0.83rem;">Belum ada agenda mendatang.</div>`;
+      } else {
+        cdEl.innerHTML = upcoming.map(ev => `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--border-hairline);border-radius:var(--radius-sm);background:var(--bg-page);">
+            <div style="min-width:0;">
+              <div style="font-weight:500;font-size:0.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(ev.title)}</div>
+              <div style="font-size:0.72rem;color:var(--text-muted);">${ev.date}</div>
+            </div>
+            <span class="badge ${ev.days <= 3 ? 'badge-danger' : ev.days <= 7 ? 'badge-warn' : 'badge-forest'}">
+              ${ev.days === 0 ? 'Hari Ini' : 'H-' + ev.days}
+            </span>
+          </div>
+        `).join('');
+      }
+
+      // Today's Priority Tasks
+      let activeTasks = state.tasks.filter(t => !t.archived && !t.completed && t.dueDate <= today);
+      if (state.settings.lowEnergyDay) {
+        activeTasks = activeTasks.filter(t => t.energy === 'Ringan');
+      }
+      const dashTasksEl = document.getElementById('dashTasksList');
+      if (!activeTasks.length) {
+        dashTasksEl.innerHTML = `<div style="color:var(--text-muted);font-size:0.84rem;">${state.settings.lowEnergyDay ? 'Tidak ada tugas Ringan untuk hari ini. Istirahatlah sejenak.' : 'Semua prioritas hari ini beres!'}</div>`;
+      } else {
+        dashTasksEl.innerHTML = activeTasks.slice(0, 5).map(t => `
+          <div style="display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--border-hairline);border-radius:var(--radius-sm);background:var(--bg-page);">
+            <input type="checkbox" class="task-check" ${t.completed ? 'checked' : ''} onchange="toggleTaskDone('${t.id}')" />
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:0.86rem;font-weight:500;">${escapeHtml(t.title)}</div>
+              <div style="display:flex;gap:6px;margin-top:3px;">
+                <span class="badge badge-neutral">${escapeHtml(t.category)}</span>
+                <span class="badge ${t.energy === 'Berat' ? 'badge-maroon' : t.energy === 'Ringan' ? 'badge-forest' : 'badge-neutral'}">${t.energy}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Habits (3-state: none -> done -> skip -> none)
+      let doneCount = 0;
+      const habitsEl = document.getElementById('dashHabitsList');
+      habitsEl.innerHTML = state.habits.map(h => {
+        const st = (h.logs && h.logs[today]) || 'none';
+        if (st === 'done') doneCount++;
+        const label = st === 'done' ? '✓ Selesai' : st === 'skip' ? '– Skip' : 'Belum';
+        const cls = st === 'done' ? 'done' : st === 'skip' ? 'skip' : '';
+        return `
+          <div class="habit-row">
+            <span style="font-size:0.86rem;font-weight:500;">${escapeHtml(h.name)}</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="habit-state-btn ${cls}" onclick="cycleHabit('${h.id}')">${label}</button>
+              <button class="btn btn-ghost btn-sm btn-icon" onclick="deleteHabit('${h.id}')" title="Hapus">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('habitProgressBadge').textContent = `${doneCount}/${state.habits.length}`;
+    }
+
+    function toggleLowEnergy() {
+      state.settings.lowEnergyDay = !state.settings.lowEnergyDay;
+      saveState();
+      renderDashboard();
+      showToast(state.settings.lowEnergyDay ? 'Mode Low Energy aktif: hanya tugas Ringan.' : 'Mode normal aktif.');
+    }
+
+    function savePulse(patch) {
+      const today = getTodayISO();
+      state.dailyPulses[today] = Object.assign({}, state.dailyPulses[today], patch);
+      saveState();
+      renderDashboard();
+    }
+
+    function cycleHabit(id) {
+      const today = getTodayISO();
+      const h = state.habits.find(x => x.id === id);
+      if (!h) return;
+      if (!h.logs) h.logs = {};
+      const cur = h.logs[today] || 'none';
+      const next = cur === 'none' ? 'done' : cur === 'done' ? 'skip' : 'none';
+      if (next === 'none') delete h.logs[today];
+      else h.logs[today] = next;
+      saveState();
+      renderDashboard();
+    }
+
+    function addHabit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('newHabitInput');
+      const name = inp.value.trim();
+      if (!name) return;
+      state.habits.push({ id: uid('h'), name, logs: {} });
+      inp.value = '';
+      saveState();
+      renderDashboard();
+    }
+
+    function deleteHabit(id) {
+      state.habits = state.habits.filter(h => h.id !== id);
+      saveState();
+      renderDashboard();
+    }
+
+    function endOfDaySweep() {
+      const today = getTodayISO();
+      const tomorrow = addDays(today, 1);
+      let moved = 0;
+      state.tasks.forEach(t => {
+        if (!t.archived && !t.completed && t.dueDate && t.dueDate <= today) {
+          t.dueDate = tomorrow;
+          moved++;
+        }
+      });
+      saveState();
+      renderDashboard();
+      if (currentPage === 'todos') renderTodos();
+      showToast(moved > 0 ? `${moved} tugas belum selesai dipindahkan ke besok (${tomorrow}).` : 'Tidak ada tugas tertunda untuk dipindahkan.');
+    }
+
+    // Zen Focus Timer
+    function updateTimerUI() {
+      const m = String(Math.floor(timerRemaining / 60)).padStart(2, '0');
+      const s = String(timerRemaining % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function setTimerMode(mode) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerMode = mode;
+      document.getElementById('modeFocusBtn').classList.toggle('active', mode === 'focus');
+      document.getElementById('modeBreakBtn').classList.toggle('active', mode === 'break');
+      document.getElementById('timerStartBtn').textContent = 'Mulai';
+      timerRemaining = (mode === 'focus' ? (state.settings.focusMinutes || 30) : (state.settings.breakMinutes || 10)) * 60;
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerStartBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Lanjut';
+      } else {
+        btn.textContent = 'Jeda';
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Mulai';
+            showToast(timerMode === 'focus' ? 'Sesi fokus selesai! Saatnya istirahat sejenak.' : 'Waktu istirahat selesai! Siap lanjut?');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      setTimerMode(timerMode);
+    }
+
+    /* =====================================================================
+       II · TO-DO LIST
+       ===================================================================== */
+    function parseSmartTask(rawText, fallbackCat = 'Pribadi') {
+      let text = rawText.trim();
+      let energy = 'Sedang';
+      let deadlineType = 'soft';
+      let category = fallbackCat;
+      let dueDate = getTodayISO();
+
+      const energyMatch = text.match(/#(ringan|sedang|berat)/i);
+      if (energyMatch) {
+        const v = energyMatch[1].toLowerCase();
+        energy = v.charAt(0).toUpperCase() + v.slice(1);
+        text = text.replace(energyMatch[0], '');
+      }
+      if (/!hard/i.test(text)) { deadlineType = 'hard'; text = text.replace(/!hard/gi, ''); }
+      if (/!soft/i.test(text)) { deadlineType = 'soft'; text = text.replace(/!soft/gi, ''); }
+
+      const catMatch = text.match(/@([A-Za-z0-9\-]+)/);
+      if (catMatch) {
+        category = catMatch[1];
+        text = text.replace(catMatch[0], '');
+      }
+
+      const dateMatch = text.match(/(\d{4}-\d{2}-\d{2})/);
+      if (dateMatch) {
+        dueDate = dateMatch[1];
+        text = text.replace(dateMatch[0], '');
+      }
+
+      return {
+        id: uid('t'),
+        title: text.replace(/\s+/g, ' ').trim() || rawText.trim(),
+        category,
+        dueDate,
+        deadlineType,
+        energy,
+        waitingFor: false,
+        completed: false,
+        archived: false,
+        subtasks: []
+      };
+    }
+
+    function handleSmartAdd(e) {
+      e.preventDefault();
+      const inp = document.getElementById('smartAddInput');
+      if (!inp.value.trim()) return;
+      state.tasks.unshift(parseSmartTask(inp.value));
+      inp.value = '';
+      saveState();
+      renderTodos();
+      showToast('Tugas ditambahkan.');
+    }
+
+    function setTodoFilter(f) {
+      currentTodoFilter = f;
+      document.querySelectorAll('#todoFilterBar .pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.filter === f);
+      });
+      renderTodos();
+    }
+
+    function renderTodos() {
+      const today = getTodayISO();
+      let list = state.tasks.filter(t => !t.archived);
+
+      if (currentTodoFilter === 'today') list = list.filter(t => t.dueDate === today);
+      else if (['Ringan','Sedang','Berat'].includes(currentTodoFilter)) list = list.filter(t => t.energy === currentTodoFilter);
+      else if (currentTodoFilter === 'hard' || currentTodoFilter === 'soft') list = list.filter(t => t.deadlineType === currentTodoFilter);
+      else if (currentTodoFilter === 'waiting') list = list.filter(t => t.waitingFor);
+
+      list.sort((a, b) => Number(a.completed) - Number(b.completed) || (a.dueDate || '').localeCompare(b.dueDate || ''));
+
+      const container = document.getElementById('todoListContainer');
+      if (!list.length) {
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">Belum ada tugas pada filter ini.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(t => `
+        <div class="task-card ${t.completed ? 'completed' : ''}">
+          <div class="task-top">
+            <input type="checkbox" class="task-check" ${t.completed ? 'checked' : ''} onchange="toggleTaskDone('${t.id}')" />
+            <div style="flex:1;min-width:0;">
+              <div class="task-title">${escapeHtml(t.title)}</div>
+              <div class="task-meta">
+                <span class="badge badge-neutral">${escapeHtml(t.category)}</span>
+                <span class="badge badge-neutral">📅 ${escapeHtml(t.dueDate)}</span>
+                <span class="badge ${t.deadlineType === 'hard' ? 'badge-danger' : 'badge-neutral'}">${t.deadlineType === 'hard' ? 'Hard' : 'Soft'}</span>
+                <span class="badge ${t.energy === 'Berat' ? 'badge-maroon' : t.energy === 'Ringan' ? 'badge-forest' : 'badge-neutral'}">${t.energy}</span>
+                ${t.waitingFor ? '<span class="badge badge-warn">Waiting For</span>' : ''}
+              </div>
+            </div>
+            <div style="display:flex;gap:4px;">
+              <button class="btn btn-sm btn-ghost" onclick="toggleWaiting('${t.id}')" title="Tandai Waiting For">⏳</button>
+              <button class="btn btn-sm btn-ghost" onclick="archiveTask('${t.id}')" title="Arsipkan">⌸</button>
+              <button class="btn btn-sm btn-ghost btn-danger" onclick="deleteTask('${t.id}')" title="Hapus">✕</button>
+            </div>
+          </div>
+          <div class="subtasks-box">
+            ${(t.subtasks || []).map(st => `
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.81rem;cursor:pointer;${st.done ? 'text-decoration:line-through;color:var(--text-muted);' : ''}">
+                <input type="checkbox" ${st.done ? 'checked' : ''} onchange="toggleSubtask('${t.id}','${st.id}')" />
+                <span>${escapeHtml(st.title)}</span>
+              </label>
+            `).join('')}
+            <form onsubmit="addSubtask(event,'${t.id}')" style="display:flex;gap:6px;margin-top:4px;">
+              <input type="text" placeholder="+ Sub-tugas..." style="padding:4px 8px;font-size:0.78rem;" required />
+              <button type="submit" class="btn btn-sm" style="padding:4px 8px;">+</button>
+            </form>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleTaskDone(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      const prev = t.completed;
+      t.completed = !t.completed;
+      saveState();
+      if (currentPage === 'dashboard') renderDashboard();
+      if (currentPage === 'todos') renderTodos();
+      showToast(t.completed ? 'Tugas selesai!' : 'Tugas dibuka kembali.', () => {
+        t.completed = prev;
+        saveState();
+        renderTodos();
+        renderDashboard();
+      });
+    }
+
+    function toggleWaiting(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.waitingFor = !t.waitingFor;
+      saveState();
+      renderTodos();
+    }
+
+    function archiveTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.archived = true;
+      saveState();
+      renderTodos();
+      showToast('Tugas dipindahkan ke Arsip.', () => {
+        t.archived = false;
+        saveState();
+        renderTodos();
+      });
+    }
+
+    function deleteTask(id) {
+      const idx = state.tasks.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const removed = state.tasks.splice(idx, 1)[0];
+      saveState();
+      renderTodos();
+      showToast('Tugas dihapus.', () => {
+        state.tasks.splice(idx, 0, removed);
+        saveState();
+        renderTodos();
+      });
+    }
+
+    function addSubtask(e, taskId) {
+      e.preventDefault();
+      const inp = e.target.querySelector('input');
+      const title = inp.value.trim();
+      if (!title) return;
+      const t = state.tasks.find(x => x.id === taskId);
+      if (!t) return;
+      if (!t.subtasks) t.subtasks = [];
+      t.subtasks.push({ id: uid('st'), title, done: false });
+      saveState();
+      renderTodos();
+    }
+
+    function toggleSubtask(taskId, subId) {
+      const t = state.tasks.find(x => x.id === taskId);
+      if (!t || !t.subtasks) return;
+      const st = t.subtasks.find(s => s.id === subId);
+      if (st) st.done = !st.done;
+      saveState();
+      renderTodos();
+    }
+
+    function openBulkModal() { document.getElementById('bulkModal').classList.add('open'); }
+    function closeBulkModal() { document.getElementById('bulkModal').classList.remove('open'); }
+    function submitBulkAdd() {
+      const lines = document.getElementById('bulkTextarea').value.split('\n').map(l => l.trim()).filter(Boolean);
+      if (!lines.length) return;
+      lines.forEach(line => state.tasks.unshift(parseSmartTask(line)));
+      document.getElementById('bulkTextarea').value = '';
+      closeBulkModal();
+      saveState();
+      renderTodos();
+      showToast(`${lines.length} tugas ditambahkan.`);
+    }
+
+    /* =====================================================================
+       III · RENCANA MINGGUAN
+       ===================================================================== */
+    function renderWeekly() {
+      const picker = document.getElementById('weekStartPicker');
+      if (!picker.value) picker.value = getMondayOf(getTodayISO());
+      const start = getMondayOf(picker.value);
+      picker.value = start;
+      const end = addDays(start, 6);
+      document.getElementById('weekRangeBadge').textContent = `${start} s.d. ${end}`;
+
+      const wp = state.weeklyPlans[start] || { top1:'', top2:'', top3:'', notes:'', review:'' };
+      document.getElementById('weeklyTop1').value = wp.top1 || '';
+      document.getElementById('weeklyTop2').value = wp.top2 || '';
+      document.getElementById('weeklyTop3').value = wp.top3 || '';
+      document.getElementById('weeklyNotes').value = wp.notes || '';
+      document.getElementById('weeklyReview').value = wp.review || '';
+
+      const tasks = state.tasks.filter(t => !t.archived && t.dueDate >= start && t.dueDate <= end);
+      document.getElementById('weeklyTaskCount').textContent = `${tasks.length} tugas`;
+      const el = document.getElementById('weeklyTasksList');
+      if (!tasks.length) {
+        el.innerHTML = `<div style="color:var(--text-muted);font-size:0.84rem;">Tidak ada tugas terjadwal di rentang minggu ini.</div>`;
+      } else {
+        el.innerHTML = tasks.map(t => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border:1px solid var(--border-hairline);border-radius:var(--radius-sm);">
+            <span style="${t.completed ? 'text-decoration:line-through;color:var(--text-muted);' : ''}">${escapeHtml(t.title)}</span>
+            <span class="badge badge-neutral">${t.dueDate}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function saveWeekly() {
+      const start = document.getElementById('weekStartPicker').value;
+      if (!start) return;
+      state.weeklyPlans[start] = {
+        top1: document.getElementById('weeklyTop1').value,
+        top2: document.getElementById('weeklyTop2').value,
+        top3: document.getElementById('weeklyTop3').value,
+        notes: document.getElementById('weeklyNotes').value,
+        review: document.getElementById('weeklyReview').value
+      };
+      saveState();
+    }
+
+    /* =====================================================================
+       IV · KALENDER 2027
+       ===================================================================== */
+    function changeCalMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) calMonth = 0;
+      if (calMonth > 11) calMonth = 11;
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const today = getTodayISO();
+      document.getElementById('calMonthTitle').textContent = `${MONTH_NAMES[calMonth]} ${calYear}`;
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const offset = firstDay === 0 ? 6 : firstDay - 1; // Monday start
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+      let html = '';
+      for (let i = 0; i < offset; i++) html += `<div class="cal-day empty"></div>`;
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const evs = state.events.filter(e => e.date === iso);
+        html += `
+          <div class="cal-day ${iso === today ? 'today' : ''}" onclick="openEventModal('${iso}')">
+            <div class="cal-day-num">${d}</div>
+            ${evs.map(ev => `<div class="cal-event-dot ${ev.type}">${escapeHtml(ev.title)}</div>`).join('')}
+          </div>
+        `;
+      }
+      document.getElementById('calDaysGrid').innerHTML = html;
+
+      const prefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+      const monthEvents = state.events.filter(e => e.date.startsWith(prefix)).sort((a,b) => a.date.localeCompare(b.date));
+      const listEl = document.getElementById('calEventsList');
+      if (!monthEvents.length) {
+        listEl.innerHTML = `<div style="color:var(--text-muted);font-size:0.84rem;">Belum ada agenda pada bulan ini.</div>`;
+      } else {
+        listEl.innerHTML = monthEvents.map(ev => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border-hairline);border-radius:var(--radius-sm);">
+            <div>
+              <div style="font-weight:500;">${escapeHtml(ev.title)}</div>
+              <div style="font-size:0.74rem;color:var(--text-muted);">${ev.date} ${ev.time ? '· ' + ev.time : ''} ${ev.notes ? '— ' + escapeHtml(ev.notes) : ''}</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span class="badge badge-forest">${escapeHtml(ev.type)}</span>
+              <button class="btn btn-sm btn-ghost btn-danger" onclick="deleteEvent('${ev.id}')">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function openEventModal(iso) {
+      if (iso) document.getElementById('evDate').value = iso;
+      document.getElementById('eventModal').classList.add('open');
+    }
+
+    function closeEventModal() { document.getElementById('eventModal').classList.remove('open'); }
+
+    function addEvent(e) {
+      e.preventDefault();
+      state.events.push({
+        id: uid('ev'),
+        title: document.getElementById('evTitle').value.trim(),
+        date: document.getElementById('evDate').value,
+        time: document.getElementById('evTime').value,
+        type: document.getElementById('evType').value,
+        notes: document.getElementById('evNotes').value.trim()
+      });
+      document.getElementById('evTitle').value = '';
+      document.getElementById('evNotes').value = '';
+      closeEventModal();
+      saveState();
+      renderCalendar();
+      showToast('Agenda ditambahkan.');
+    }
+
+    function deleteEvent(id) {
+      state.events = state.events.filter(e => e.id !== id);
+      saveState();
+      renderCalendar();
+    }
+
+    function exportICS() {
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Life Planner 2027//Agnes Gabriela//ID'
+      ];
+      state.events.forEach(ev => {
+        const dt = ev.date.replace(/-/g, '');
+        const tm = (ev.time || '09:00').replace(':', '') + '00';
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:${ev.id}@lifeplanner2027`);
+        lines.push(`DTSTART:${dt}T${tm}`);
+        lines.push(`SUMMARY:${ev.title.replace(/,/g, '\\,')}`);
+        if (ev.notes) lines.push(`DESCRIPTION:${ev.notes.replace(/\n/g, '\\n')}`);
+        lines.push('END:VEVENT');
+      });
+      lines.push('END:VCALENDAR');
+      downloadFile('life-planner-2027.ics', lines.join('\r\n'), 'text/calendar');
+      showToast('File .ics siap diimpor ke Google Calendar.');
+    }
+
+    /* =====================================================================
+       V · GOALS & PILAR HIDUP
+       ===================================================================== */
+    function setGoalPillar(pillar) {
+      currentGoalPillar = pillar;
+      document.querySelectorAll('#goalPillarTabs .pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.pillar === pillar);
+      });
+      renderGoals();
+    }
+
+    function renderGoals() {
+      const list = currentGoalPillar === 'Semua'
+        ? state.goals
+        : state.goals.filter(g => g.pillar === currentGoalPillar);
+      const grid = document.getElementById('goalsGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="card" style="color:var(--text-muted);">Belum ada goal pada pilar ini.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(g => {
+        const ms = g.milestones || [];
+        const done = ms.filter(m => m.done).length;
+        const pct = ms.length ? Math.round((done / ms.length) * 100) : 0;
+        return `
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="badge badge-maroon" style="margin-bottom:6px;">${escapeHtml(g.pillar)}</span>
+                <h3>${escapeHtml(g.title)}</h3>
+                <div style="font-size:0.72rem;color:var(--text-muted);">Target: ${g.targetDate || '-'}</div>
+              </div>
+              <button class="btn btn-sm btn-ghost btn-danger" onclick="deleteGoal('${g.id}')">✕</button>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--text-muted);margin-bottom:4px;">
+              <span>Progress Milestone</span><span>${pct}% (${done}/${ms.length})</span>
+            </div>
+            <div class="progress-track" style="margin-bottom:12px;">
+              <div class="progress-fill" style="width:${pct}%;"></div>
+            </div>
+            <div class="stack" style="gap:6px;margin-bottom:10px;">
+              ${ms.map(m => `
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.83rem;cursor:pointer;${m.done ? 'text-decoration:line-through;color:var(--text-muted);' : ''}">
+                  <input type="checkbox" ${m.done ? 'checked' : ''} onchange="toggleMilestone('${g.id}','${m.id}')" />
+                  <span>${escapeHtml(m.title)}</span>
+                </label>
+              `).join('')}
+            </div>
+            <form onsubmit="addMilestone(event,'${g.id}')" style="display:flex;gap:6px;">
+              <input type="text" placeholder="+ Milestone baru..." style="padding:5px 8px;font-size:0.8rem;" required />
+              <button type="submit" class="btn btn-sm">+</button>
+            </form>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addGoal(e) {
+      e.preventDefault();
+      state.goals.unshift({
+        id: uid('g'),
+        title: document.getElementById('goalTitleInput').value.trim(),
+        pillar: document.getElementById('goalPillarInput').value,
+        targetDate: document.getElementById('goalTargetInput').value,
+        milestones: []
+      });
+      document.getElementById('goalTitleInput').value = '';
+      saveState();
+      renderGoals();
+      showToast('Goal ditambahkan.');
+    }
+
+    function deleteGoal(id) {
+      state.goals = state.goals.filter(g => g.id !== id);
+      saveState();
+      renderGoals();
+    }
+
+    function addMilestone(e, goalId) {
+      e.preventDefault();
+      const inp = e.target.querySelector('input');
+      const g = state.goals.find(x => x.id === goalId);
+      if (!g || !inp.value.trim()) return;
+      g.milestones.push({ id: uid('m'), title: inp.value.trim(), done: false });
+      saveState();
+      renderGoals();
+    }
+
+    function toggleMilestone(goalId, mId) {
+      const g = state.goals.find(x => x.id === goalId);
+      if (!g) return;
+      const m = g.milestones.find(x => x.id === mId);
+      if (m) m.done = !m.done;
+      saveState();
+      renderGoals();
+    }
+
+    /* =====================================================================
+       VI · KEUANGAN
+       ===================================================================== */
+    function renderFinance() {
+      const month = document.getElementById('financeMonthPicker').value || '2027-01';
+      document.getElementById('budgetMonthBadge').textContent = month;
+
+      const monthTrx = state.transactions.filter(t => t.date.startsWith(month));
+      let income = 0, expense = 0;
+      monthTrx.forEach(t => {
+        if (t.type === 'income') income += Number(t.amount);
+        if (t.type === 'expense') expense += Number(t.amount);
+      });
+
+      const monthBudgets = state.budgets.filter(b => b.month === month);
+      const totalBudget = monthBudgets.reduce((acc, b) => acc + Number(b.limit || 0), 0);
+      const budgetLeft = totalBudget - expense;
+
+      document.getElementById('kpiIncome').textContent = formatRp(income);
+      document.getElementById('kpiExpense').textContent = formatRp(expense);
+      document.getElementById('kpiNet').textContent = formatRp(income - expense);
+      document.getElementById('kpiBudgetLeft').textContent = formatRp(budgetLeft);
+
+      // Accounts Balance Summary (cumulative across all transactions)
+      const accBalances = {};
+      ACCOUNTS.forEach(a => accBalances[a] = 0);
+      state.transactions.forEach(t => {
+        if (accBalances[t.account] === undefined) accBalances[t.account] = 0;
+        if (t.type === 'income' || t.type === 'transfer') accBalances[t.account] += Number(t.amount);
+        if (t.type === 'expense') accBalances[t.account] -= Number(t.amount);
+      });
+
+      document.getElementById('accountsSummaryGrid').innerHTML = ACCOUNTS.map(acc => `
+        <div class="card" style="padding:14px 16px;">
+          <div class="eyebrow">${escapeHtml(acc)}</div>
+          <div style="font-family:var(--font-serif);font-size:1.25rem;font-weight:700;margin-top:4px;color:var(--text-primary);">${formatRp(accBalances[acc])}</div>
+        </div>
+      `).join('');
+
+      // Monthly Budgets Progress
+      const bEl = document.getElementById('budgetsList');
+      if (!monthBudgets.length) {
+        bEl.innerHTML = `<div style="color:var(--text-muted);font-size:0.83rem;">Belum ada pos anggaran untuk ${month}.</div>`;
+      } else {
+        bEl.innerHTML = monthBudgets.map(b => {
+          const spent = monthTrx
+            .filter(t => t.type === 'expense' && t.category === b.category)
+            .reduce((acc, t) => acc + Number(t.amount), 0);
+          const pct = b.limit > 0 ? Math.min(100, Math.round((spent / b.limit) * 100)) : 0;
+          const cls = pct >= 100 ? 'danger' : pct >= 80 ? 'warn' : '';
+          return `
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px;">
+                <span style="font-weight:500;">${escapeHtml(b.category)}</span>
+                <span style="color:var(--text-muted);">${formatRp(spent)} / ${formatRp(b.limit)}</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ${cls}" style="width:${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Transactions Table
+      const fType = document.getElementById('trxFilterType').value;
+      const fAcc = document.getElementById('trxFilterAccount').value;
+      const filtered = monthTrx
+        .filter(t => fType === 'all' || t.type === fType)
+        .filter(t => fAcc === 'all' || t.account === fAcc)
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      const tbody = document.getElementById('transactionsTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:20px;">Belum ada transaksi yang sesuai filter.</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(t => {
+          const badge = t.type === 'income' ? 'badge-success' : t.type === 'expense' ? 'badge-danger' : 'badge-warn';
+          const label = t.type === 'income' ? 'Pemasukan' : t.type === 'expense' ? 'Pengeluaran' : 'Transfer';
+          const sign = t.type === 'expense' ? '-' : '+';
+          return `
+            <tr>
+              <td style="white-space:nowrap;">${t.date}</td>
+              <td style="font-weight:500;">${escapeHtml(t.description)}</td>
+              <td><span class="badge badge-neutral">${escapeHtml(t.category)}</span></td>
+              <td>${escapeHtml(t.account)}</td>
+              <td><span class="badge ${badge}">${label}</span></td>
+              <td style="text-align:right;font-weight:600;white-space:nowrap;">${sign} ${formatRp(t.amount)}</td>
+              <td style="text-align:right;"><button class="btn btn-sm btn-ghost btn-danger" onclick="deleteTransaction('${t.id}')">✕</button></td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function addTransaction(e) {
+      e.preventDefault();
+      state.transactions.unshift({
+        id: uid('trx'),
+        date: document.getElementById('trxDate').value,
+        type: document.getElementById('trxType').value,
+        category: document.getElementById('trxCategory').value,
+        account: document.getElementById('trxAccount').value,
+        amount: Number(document.getElementById('trxAmount').value),
+        description: document.getElementById('trxDesc').value.trim()
+      });
+      document.getElementById('trxAmount').value = '';
+      document.getElementById('trxDesc').value = '';
+      saveState();
+      renderFinance();
+      showToast('Transaksi disimpan.');
+    }
+
+    function deleteTransaction(id) {
+      state.transactions = state.transactions.filter(t => t.id !== id);
+      saveState();
+      renderFinance();
+      showToast('Transaksi dihapus.');
+    }
+
+    function saveBudget(e) {
+      e.preventDefault();
+      const month = document.getElementById('financeMonthPicker').value || '2027-01';
+      const category = document.getElementById('budgetCatInput').value;
+      const limit = Number(document.getElementById('budgetLimitInput').value);
+      const existing = state.budgets.find(b => b.month === month && b.category === category);
+      if (existing) existing.limit = limit;
+      else state.budgets.push({ id: uid('b'), month, category, limit });
+      document.getElementById('budgetLimitInput').value = '';
+      saveState();
+      renderFinance();
+      showToast('Anggaran bulanan diperbarui.');
+    }
+
+    /* =====================================================================
+       VII · REVIEW, ARSIP & BACKUP
+       ===================================================================== */
+    function switchSettingsTab(tab) {
+      document.querySelectorAll('#page-settings .tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.subtab === tab);
+      });
+      ['review', 'backup'].forEach(id => {
+        document.getElementById('subtab-' + id).style.display = id === tab ? 'block' : 'none';
+      });
+      renderSettings();
+    }
+
+    function renderSettings() {
+      renderReviews();
+      document.getElementById('prefOwnerName').value = state.settings.ownerName || 'Agnes Gabriela';
+      document.getElementById('prefFocusMin').value = state.settings.focusMinutes || 30;
+      document.getElementById('prefBreakMin').value = state.settings.breakMinutes || 10;
+    }
+
+    function renderReviews() {
+      const period = document.getElementById('reviewPeriodSelect').value;
+      const rev = state.reviews[period] || { wins:'', lessons:'', next:'' };
+      document.getElementById('reviewWins').value = rev.wins || '';
+      document.getElementById('reviewLessons').value = rev.lessons || '';
+      document.getElementById('reviewNext').value = rev.next || '';
+
+      const archived = state.tasks.filter(t => t.archived);
+      document.getElementById('archiveCountBadge').textContent = `${archived.length} tugas`;
+      const el = document.getElementById('archivedTasksList');
+      if (!archived.length) {
+        el.innerHTML = `<div style="color:var(--text-muted);font-size:0.84rem;">Belum ada tugas yang diarsipkan.</div>`;
+      } else {
+        el.innerHTML = archived.map(t => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--border-hairline);border-radius:var(--radius-sm);">
+            <span style="font-size:0.84rem;color:var(--text-secondary);">${escapeHtml(t.title)}</span>
+            <button class="btn btn-sm" onclick="restoreTask('${t.id}')">Pulihkan</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function saveReview() {
+      const period = document.getElementById('reviewPeriodSelect').value;
+      state.reviews[period] = {
+        wins: document.getElementById('reviewWins').value,
+        lessons: document.getElementById('reviewLessons').value,
+        next: document.getElementById('reviewNext').value
+      };
+      saveState();
+    }
+
+    function restoreTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (t) t.archived = false;
+      saveState();
+      renderReviews();
+      showToast('Tugas dipulihkan ke To-Do List.');
+    }
+
+    function savePreferences(e) {
+      e.preventDefault();
+      state.settings.ownerName = document.getElementById('prefOwnerName').value.trim() || 'Agnes Gabriela';
+      state.settings.focusMinutes = Number(document.getElementById('prefFocusMin').value) || 30;
+      state.settings.breakMinutes = Number(document.getElementById('prefBreakMin').value) || 10;
+      saveState();
+      resetTimer();
+      renderDashboard();
+      showToast('Preferensi berhasil disimpan.');
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportBackupJSON() {
+      downloadFile(`life-planner-2027-backup-${getTodayISO()}.json`, JSON.stringify(state, null, 2), 'application/json');
+      showToast('Backup .json berhasil diunduh.');
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          state = Object.assign(getSeedData(), parsed);
+          saveState();
+          applyTheme();
+          navigate(currentPage);
+          showToast('Backup .json berhasil dipulihkan.');
+        } catch (err) {
+          showToast('File JSON tidak valid.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDemoData() {
+      state = getSeedData();
+      saveState();
+      applyTheme();
+      navigate('dashboard');
+      showToast('Data contoh berhasil dikembalikan.');
+    }
+
+    /* =====================================================================
+       INIT
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      setTimerMode('focus');
+      renderDashboard();
+    });
+  </script>
+</body>
+</html>
+```
