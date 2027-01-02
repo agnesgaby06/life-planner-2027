@@ -6,21 +6,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Life Planner 2027 • Old Money Editorial</title>
 
-  <!-- Google Fonts: Playfair Display, Libre Baskerville, Source Sans 3 -->
+  <!-- Google Fonts: Playfair Display & Source Sans 3 -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400..800;1,400..700&family=Source+Sans+3:ital,wght@0,300..700;1,300..600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS & DYNAMIC THEME VARIABLES
+       1. DESIGN TOKENS & THEME VARIABLES
        ========================================================================= */
     :root {
       --font-display: 'Playfair Display', Georgia, serif;
       --font-italic: 'Libre Baskerville', Georgia, serif;
       --font-body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
 
-      --accent: #4B1E23;           /* Merlot default */
+      --accent: #4B1E23;
       --accent-rgb: 75, 30, 35;
       --accent-ink: #FFFFFF;
 
@@ -33,94 +33,82 @@
       --color-ovulation: #5B7A94;
       --color-graphite: #121212;
 
-      /* Dynamic layout tokens controlled by Settings modal */
       --radius: 14px;
       --density-pad: 16px;
       --density-gap: 14px;
 
-      /* Light mode base: Bone (#E6E0D6) */
+      /* Light Theme: Bone (#E6E0D6) */
       --bg-base: #E6E0D6;
       --bg-ambient-1: rgba(232, 129, 139, 0.22);
-      --bg-ambient-2: rgba(107, 111, 78, 0.17);
+      --bg-ambient-2: rgba(107, 111, 78, 0.16);
       --bg-ambient-3: rgba(138, 90, 43, 0.14);
 
       --ink: #221D1A;
       --ink-soft: #5B524A;
       --ink-muted: #82786E;
 
-      /* Glassmorphism Panel Tokens */
-      --panel-bg: rgba(255, 252, 247, 0.64);
-      --panel-bg-strong: rgba(255, 252, 247, 0.88);
+      --panel-bg: rgba(255, 252, 247, 0.66);
+      --panel-bg-strong: rgba(255, 252, 247, 0.90);
       --panel-border: rgba(255, 255, 255, 0.72);
       --panel-border-outer: rgba(34, 29, 26, 0.10);
-      --panel-shadow: 0 8px 26px rgba(34, 29, 26, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.75);
-      --panel-blur: blur(18px);
+      --panel-shadow: 0 8px 24px rgba(34, 29, 26, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      --panel-blur: blur(14px);
 
-      --sidebar-bg: rgba(20, 17, 16, 0.88);
+      --sidebar-bg: rgba(20, 17, 16, 0.90);
       --sidebar-ink: #F5F0E8;
-      --sidebar-ink-muted: rgba(245, 240, 232, 0.58);
+      --sidebar-ink-muted: rgba(245, 240, 232, 0.60);
       --sidebar-border: rgba(255, 255, 255, 0.10);
 
-      --input-bg: rgba(255, 255, 255, 0.68);
-      --divider-color: rgba(34, 29, 26, 0.09);
+      --input-bg: rgba(255, 255, 255, 0.72);
+      --divider-color: rgba(34, 29, 26, 0.10);
     }
 
-    /* Dark Mode Base: Graphite (#121212) */
     [data-theme="dark"] {
       --bg-base: #121212;
       --bg-ambient-1: rgba(75, 30, 35, 0.34);
       --bg-ambient-2: rgba(107, 111, 78, 0.18);
-      --bg-ambient-3: rgba(138, 90, 43, 0.15);
+      --bg-ambient-3: rgba(138, 90, 43, 0.16);
 
       --ink: #F4EFE7;
       --ink-soft: #C9C0B5;
       --ink-muted: #8E857B;
 
-      --panel-bg: rgba(28, 25, 24, 0.64);
-      --panel-bg-strong: rgba(30, 27, 26, 0.90);
-      --panel-border: rgba(255, 255, 255, 0.10);
-      --panel-border-outer: rgba(255, 255, 255, 0.08);
-      --panel-shadow: 0 12px 30px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --panel-bg: rgba(28, 25, 24, 0.68);
+      --panel-bg-strong: rgba(30, 27, 26, 0.94);
+      --panel-border: rgba(255, 255, 255, 0.11);
+      --panel-border-outer: rgba(255, 255, 255, 0.09);
+      --panel-shadow: 0 10px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
-      --sidebar-bg: rgba(12, 11, 11, 0.92);
-      --input-bg: rgba(255, 255, 255, 0.06);
-      --divider-color: rgba(255, 255, 255, 0.09);
+      --sidebar-bg: rgba(12, 11, 11, 0.94);
+      --input-bg: rgba(255, 255, 255, 0.07);
+      --divider-color: rgba(255, 255, 255, 0.10);
     }
 
-    /* Classic Solid Mode */
     [data-panel-style="solid"] {
       --panel-bg: #F9F5EE;
       --panel-bg-strong: #FFFDF9;
       --panel-blur: none;
-      --panel-border: rgba(34, 29, 26, 0.14);
-      --panel-shadow: 0 2px 10px rgba(34, 29, 26, 0.04);
+      --panel-border: rgba(34, 29, 26, 0.15);
+      --panel-shadow: 0 2px 8px rgba(34, 29, 26, 0.05);
     }
     [data-theme="dark"][data-panel-style="solid"] {
       --panel-bg: #1B1918;
-      --panel-bg-strong: #22201E;
+      --panel-bg-strong: #23201E;
       --panel-blur: none;
-      --panel-border: rgba(255, 255, 255, 0.12);
+      --panel-border: rgba(255, 255, 255, 0.13);
     }
 
-    /* High Contrast Outlines */
     [data-high-contrast="true"] {
-      --panel-border: rgba(34, 29, 26, 0.38);
-      --panel-border-outer: rgba(34, 29, 26, 0.38);
-      --divider-color: rgba(34, 29, 26, 0.30);
+      --panel-border: rgba(34, 29, 26, 0.42);
+      --panel-border-outer: rgba(34, 29, 26, 0.42);
+      --divider-color: rgba(34, 29, 26, 0.32);
     }
     [data-theme="dark"][data-high-contrast="true"] {
-      --panel-border: rgba(255, 255, 255, 0.36);
-      --panel-border-outer: rgba(255, 255, 255, 0.36);
-      --divider-color: rgba(255, 255, 255, 0.25);
+      --panel-border: rgba(255, 255, 255, 0.38);
+      --panel-border-outer: rgba(255, 255, 255, 0.38);
+      --divider-color: rgba(255, 255, 255, 0.28);
     }
 
-    /* Large Sidebar Icons */
-    [data-large-icons="true"] .nav-btn svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    /* Reduce Motion */
     [data-reduce-motion="true"] *,
     [data-reduce-motion="true"] *::before,
     [data-reduce-motion="true"] *::after {
@@ -128,7 +116,6 @@
       transition-duration: 0.001ms !important;
     }
 
-    /* Typeface overrides */
     [data-typeface="baskerville"] {
       --font-display: 'Libre Baskerville', Georgia, serif;
       --font-body: 'Source Sans 3', system-ui, sans-serif;
@@ -140,15 +127,13 @@
     }
 
     /* =========================================================================
-       2. STRICT 100% VIEWPORT SHELL (NO OUTER OVERFLOW)
+       2. STRICT 100% VIEWPORT SHELL
        ========================================================================= */
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
       width: 100%;
+      height: 100%;
       overflow: hidden;
       font-family: var(--font-body);
       color: var(--ink);
@@ -167,7 +152,7 @@
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(130, 120, 110, 0.3); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: rgba(130, 120, 110, 0.32); border-radius: 99px; }
 
     .app-shell {
       display: flex;
@@ -176,9 +161,9 @@
       overflow: hidden;
     }
 
-    /* Compact Left Sidebar */
+    /* Sidebar */
     .sidebar {
-      width: 240px;
+      width: 242px;
       height: 100vh;
       flex-shrink: 0;
       display: flex;
@@ -186,8 +171,8 @@
       justify-content: space-between;
       padding: 16px 12px 12px;
       background: var(--sidebar-bg);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       color: var(--sidebar-ink);
       border-right: 1px solid var(--sidebar-border);
       overflow-y: auto;
@@ -221,13 +206,13 @@
       gap: 6px;
       padding: 10px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.055);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       cursor: pointer;
-      transition: background 0.18s ease;
+      transition: background 0.16s ease;
       margin-bottom: 10px;
     }
-    .mini-profile:hover { background: rgba(255, 255, 255, 0.10); }
+    .mini-profile:hover { background: rgba(255, 255, 255, 0.11); }
     .mini-profile-top { display: flex; align-items: center; gap: 9px; }
     .mini-avatar {
       width: 38px;
@@ -250,12 +235,12 @@
       flex-direction: column;
       gap: 2px;
       padding-top: 5px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
       font-size: 10.5px;
-      color: rgba(245, 240, 232, 0.82);
+      color: rgba(245, 240, 232, 0.85);
     }
     .mini-badge-row { display: flex; align-items: center; gap: 6px; }
-    .dot-indicator { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .dot-indicator { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
 
     .nav-label {
       font-size: 9px;
@@ -274,23 +259,22 @@
       border: 1px solid transparent;
       border-radius: 9px;
       background: transparent;
-      color: rgba(245, 240, 232, 0.78);
+      color: rgba(245, 240, 232, 0.80);
       font-size: 12.2px;
       font-weight: 500;
       text-align: left;
       transition: all 0.15s ease;
     }
-    .nav-btn svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.85; transition: width 0.15s, height 0.15s; }
+    .nav-btn svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.85; }
     .nav-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
     .nav-btn.active {
-      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.94), rgba(var(--accent-rgb), 0.68));
+      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.94), rgba(var(--accent-rgb), 0.72));
       border-color: rgba(255, 255, 255, 0.22);
       color: #fff;
       font-weight: 600;
-      box-shadow: 0 4px 14px rgba(var(--accent-rgb), 0.35);
+      box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.35);
     }
 
-    /* Single Compact Bottom Settings Button */
     .sidebar-footer {
       padding-top: 10px;
       margin-top: 10px;
@@ -304,7 +288,7 @@
       gap: 8px;
       padding: 9px 12px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.20);
       background: rgba(255, 255, 255, 0.08);
       color: #F5F0E8;
       font-size: 12.5px;
@@ -313,24 +297,23 @@
     }
     .settings-trigger-btn:hover { background: rgba(255, 255, 255, 0.16); }
 
-    /* Main Content Area (Independent Scroll) */
+    /* Center Workspace */
     .main-area {
       flex: 1;
       min-width: 0;
       height: 100vh;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 20px 24px 40px;
+      padding: 20px 24px 44px;
     }
-
-    .section-view { display: none; animation: fadeIn 0.24s ease; }
+    .section-view { display: none; animation: fadeIn 0.22s ease; }
     .section-view.active { display: block; }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Right Vertical Month Tabs (Locked to 100vh) */
+    /* Right Month Rail */
     .month-rail {
       width: 28px;
       height: 100vh;
@@ -357,19 +340,18 @@
       letter-spacing: 0.08em;
       padding: 6px 2px;
       border-radius: 5px 0 0 5px;
-      transition: all 0.15s ease;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: all 0.14s ease;
     }
     .month-tab:hover { color: #fff; }
     .month-tab.active {
       background: var(--accent);
       color: #fff;
-      border-color: rgba(255, 255, 255, 0.45);
+      border-color: rgba(255, 255, 255, 0.48);
     }
 
-    /* Mobile Header */
     .mobile-topbar {
       display: none;
       align-items: center;
@@ -396,7 +378,7 @@
     }
     .page-title {
       font-family: var(--font-display);
-      font-size: clamp(22px, 2.5vw, 28px);
+      font-size: clamp(22px, 2.4vw, 28px);
       font-weight: 700;
       line-height: 1.15;
     }
@@ -409,7 +391,7 @@
     }
     .page-kicker {
       font-size: 10.5px;
-      letter-spacing: 0.13em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-muted);
       margin-top: 2px;
@@ -426,7 +408,7 @@
       box-shadow: var(--panel-shadow);
       padding: var(--density-pad);
     }
-    .glass-card.accent-tint { background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.13), var(--panel-bg)); }
+    .glass-card.accent-tint { background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.12), var(--panel-bg)); }
     .glass-card.olive-tint { background: linear-gradient(145deg, rgba(107, 111, 78, 0.13), var(--panel-bg)); }
     .glass-card.tobacco-tint { background: linear-gradient(145deg, rgba(138, 90, 43, 0.13), var(--panel-bg)); }
     .glass-card.midnight-tint { background: linear-gradient(145deg, rgba(28, 36, 48, 0.13), var(--panel-bg)); }
@@ -446,7 +428,7 @@
     .card-kicker {
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--ink-muted);
       margin-bottom: 5px;
@@ -468,7 +450,7 @@
       font-style: italic;
       border: 1px dashed var(--divider-color);
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.18);
     }
 
     .btn {
@@ -483,7 +465,7 @@
       color: var(--ink);
       font-size: 12px;
       font-weight: 600;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
     .btn:hover { transform: translateY(-1px); }
     .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: rgba(255,255,255,0.2); }
@@ -496,7 +478,6 @@
       border-radius: 7px;
       padding: 3px 7px;
       font-size: 11.5px;
-      transition: background 0.15s ease;
     }
     .icon-btn:hover { background: rgba(var(--accent-rgb), 0.12); }
 
@@ -539,16 +520,16 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.15);
     }
-    .textarea { resize: vertical; min-height: 62px; }
+    .textarea { resize: vertical; min-height: 60px; }
 
     .progress-track {
       width: 100%;
       height: 7px;
       border-radius: 999px;
-      background: rgba(130, 120, 110, 0.2);
+      background: rgba(130, 120, 110, 0.22);
       overflow: hidden;
     }
-    .progress-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.3s ease; }
+    .progress-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.28s ease; }
 
     .table-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12.2px; }
@@ -562,15 +543,14 @@
       color: var(--ink-muted);
       border-bottom: 1px solid var(--divider-color);
     }
-    td { padding: 8px 9px; border-bottom: 1px solid transparent; vertical-align: middle; }
-    [data-row-dividers="true"] td { border-bottom-color: var(--divider-color); }
+    td { padding: 8px 9px; border-bottom: 1px solid var(--divider-color); vertical-align: middle; }
 
-    /* Toggle Switch */
+    /* Switch */
     .switch { position: relative; display: inline-block; width: 38px; height: 20px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider-round {
       position: absolute; inset: 0; cursor: pointer;
-      background: rgba(130, 120, 110, 0.35); border-radius: 999px; transition: 0.2s;
+      background: rgba(130, 120, 110, 0.36); border-radius: 999px; transition: 0.2s;
     }
     .slider-round::before {
       content: ""; position: absolute; height: 14px; width: 14px; left: 3px; bottom: 3px;
@@ -591,7 +571,7 @@
     }
     .chip.selected { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
 
-    /* Calendar Grid */
+    /* Full-height 6-Week Calendar */
     #sec-calendar.active {
       display: flex;
       flex-direction: column;
@@ -656,58 +636,24 @@
       flex-direction: column;
       gap: 3px;
       cursor: pointer;
-      transition: filter 0.14s ease;
-    }
-    .cal-head {
-      padding: 7px 4px;
-      text-align: center;
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      border-bottom: 1px solid var(--divider-color);
-      border-right: 1px solid var(--divider-color);
-      background: rgba(var(--accent-rgb), 0.06);
-    }
-    .cal-week-label {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 9px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      border-bottom: 1px solid var(--divider-color);
-      border-right: 1px solid var(--divider-color);
-    }
-    .cal-cell {
-      min-height: 78px;
-      padding: 5px;
-      border-bottom: 1px solid var(--divider-color);
-      border-right: 1px solid var(--divider-color);
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      cursor: pointer;
     }
     .cal-cell:hover { filter: brightness(0.96); }
-    .cal-cell.muted { opacity: 0.34; }
+    .cal-cell.muted { opacity: 0.36; }
     .cal-cell.today { box-shadow: inset 0 0 0 2px var(--accent); }
     .cal-cell.phase-menstruasi { background: rgba(232, 129, 139, 0.22); }
     .cal-cell.phase-folikular { background: rgba(107, 111, 78, 0.14); }
     .cal-cell.phase-ovulasi { background: rgba(91, 122, 148, 0.17); }
-    .cal-cell.holiday-bg { background: rgba(217, 51, 79, 0.12); }
+    .cal-cell.holiday-bg { background: rgba(217, 51, 79, 0.13); }
     .cal-date-num { font-size: 11px; font-weight: 700; }
     .cal-event-chip {
       font-size: 10px;
       line-height: 1.2;
       padding: 2px 4px;
       border-radius: 4px;
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.7);
       color: #221D1A;
     }
-    [data-theme="dark"] .cal-event-chip { background: rgba(255,255,255,0.12); color: #F4EFE7; }
+    [data-theme="dark"] .cal-event-chip { background: rgba(255,255,255,0.14); color: #F4EFE7; }
 
     /* Weekly 7-Day */
     .week-grid { display: grid; grid-template-columns: repeat(7, minmax(115px, 1fr)); gap: 8px; overflow-x: auto; }
@@ -721,23 +667,15 @@
       flex-direction: column;
       gap: 5px;
     }
-    .habit-dots { display: flex; gap: 3px; }
-    .habit-dot {
-      width: 19px; height: 19px; border-radius: 50%;
-      border: 1px solid var(--divider-color); background: transparent;
-      font-size: 9px; font-weight: 700; color: var(--ink-muted);
-      display: grid; place-items: center;
-    }
-    .habit-dot.done { background: var(--accent); color: #fff; border-color: var(--accent); }
 
     /* Cashflow Bars */
     .chart-bars {
       display: flex; align-items: flex-end; justify-content: space-around;
-      height: 150px; padding: 12px 8px 6px; border-bottom: 1px solid var(--divider-color); gap: 10px;
+      height: 140px; padding: 12px 8px 6px; border-bottom: 1px solid var(--divider-color); gap: 10px;
     }
     .bar-group { display: flex; flex-direction: column; align-items: center; gap: 5px; flex: 1; }
-    .bar-pair { display: flex; align-items: flex-end; gap: 5px; height: 112px; }
-    .bar { width: 16px; border-radius: 5px 5px 0 0; min-height: 3px; transition: height 0.3s ease; }
+    .bar-pair { display: flex; align-items: flex-end; gap: 8px; height: 104px; }
+    .bar { width: 22px; border-radius: 5px 5px 0 0; min-height: 4px; transition: height 0.25s ease; }
     .bar.in { background: var(--color-olive); }
     .bar.out { background: var(--color-merlot); }
 
@@ -749,23 +687,23 @@
       background: var(--panel-bg-strong);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
     .bill-item.paid { opacity: 0.65; }
 
     /* Quote Card in Goals */
     .quote-card {
-      background: linear-gradient(135deg, rgba(245, 238, 226, 0.85), rgba(232, 129, 139, 0.14));
+      background: linear-gradient(135deg, rgba(245, 238, 226, 0.85), rgba(232, 129, 139, 0.15));
       border: 1px dashed rgba(var(--accent-rgb), 0.35);
       border-radius: 12px;
       padding: 12px;
       text-align: center;
     }
     [data-theme="dark"] .quote-card {
-      background: linear-gradient(135deg, rgba(40, 35, 34, 0.85), rgba(75, 30, 35, 0.25));
+      background: linear-gradient(135deg, rgba(40, 35, 34, 0.85), rgba(75, 30, 35, 0.28));
     }
 
-    /* Pomodoro Display */
+    /* Pomodoro */
     .pomo-display {
       font-family: var(--font-display);
       font-size: 40px;
@@ -774,7 +712,6 @@
       line-height: 1;
       text-align: center;
       margin: 10px 0 6px;
-      color: var(--ink);
       font-variant-numeric: tabular-nums;
     }
 
@@ -790,10 +727,9 @@
       border-radius: 999px;
       background: var(--sidebar-bg);
       color: #F5F0E8;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
       z-index: 90;
       font-size: 12px;
       font-weight: 600;
@@ -801,7 +737,7 @@
     .pomo-floating-pill.show { display: flex; }
 
     /* =========================================================================
-       4. FLOATING GLASSMORPHIC MODALS & SETTINGS
+       4. MODALS (SAFE POINTER-EVENTS & DISPLAY CONTROL)
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
@@ -810,12 +746,16 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       display: none;
+      pointer-events: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
+      z-index: 120;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      display: flex;
+      pointer-events: auto;
+    }
 
     .modal-box {
       width: 100%;
@@ -823,10 +763,10 @@
       max-height: 90vh;
       overflow-y: auto;
       background: var(--panel-bg-strong);
-      backdrop-filter: blur(26px);
+      backdrop-filter: blur(22px);
       border: 1px solid var(--panel-border);
       border-radius: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.26);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
       padding: 20px;
     }
 
@@ -836,7 +776,7 @@
       overflow: hidden;
       display: grid;
       grid-template-columns: 190px 1fr;
-      min-height: 480px;
+      min-height: 460px;
     }
     .settings-nav {
       background: rgba(var(--accent-rgb), 0.08);
@@ -871,7 +811,7 @@
     }
     .swatch-rainbow input[type="color"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
 
-    /* Profile Card (STRICTLY Banner, Avatar, Full Name, Username, Campus, Age) */
+    /* Minimalist Profile Card */
     .profile-card {
       border-radius: 16px;
       overflow: hidden;
@@ -887,7 +827,7 @@
     }
     .banner-upload-btn {
       position: absolute; top: 10px; right: 10px;
-      background: rgba(255,255,255,0.88); color: #221D1A;
+      background: rgba(255,255,255,0.9); color: #221D1A;
       border: 1px solid rgba(0,0,0,0.1); padding: 4px 10px;
       border-radius: 999px; font-size: 11px; font-weight: 600;
     }
@@ -915,7 +855,6 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Responsive */
     @media (max-width: 1120px) {
       .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .layout-aside { grid-template-columns: 1fr; }
@@ -934,10 +873,10 @@
     }
   </style>
 </head>
-<body data-theme="light" data-panel-style="glass" data-row-dividers="true" data-typeface="playfair" data-reduce-motion="false" data-high-contrast="false" data-large-icons="false">
+<body data-theme="light" data-panel-style="glass" data-typeface="playfair" data-reduce-motion="false" data-high-contrast="false">
 
   <div class="app-shell">
-    <!-- ================= LEFT COMPACT SIDEBAR (NO THEME BUTTONS) ================= -->
+    <!-- ================= LEFT SIDEBAR ================= -->
     <aside class="sidebar" id="sidebar">
       <div>
         <div class="brand">
@@ -945,7 +884,7 @@
           <div class="brand-sub">LIFE PLANNER</div>
         </div>
 
-        <div class="mini-profile" onclick="openSettings('profil')" title="Klik untuk membuka Pengaturan Profil">
+        <div class="mini-profile" onclick="openSettings('profil')" title="Buka Pengaturan Profil">
           <div class="mini-profile-top">
             <img id="sbAvatar" class="mini-avatar" alt="Avatar" />
             <div>
@@ -954,7 +893,7 @@
             </div>
           </div>
           <div class="mini-badges">
-            <div class="mini-badge-row"><span class="dot-indicator" style="background:#D9C5A0;"></span><span id="sbDayCounter">H-363</span></div>
+            <div class="mini-badge-row"><span class="dot-indicator" style="background:#D9C5A0;"></span><span>H-363</span></div>
             <div class="mini-badge-row"><span class="dot-indicator" style="background:#E8B356;"></span><span id="sbMood">Mood: Belum dipilih</span></div>
             <div class="mini-badge-row"><span class="dot-indicator" id="sbPhaseDot" style="background:#E8818B;"></span><span id="sbPhase">Siklus: Belum diatur</span></div>
           </div>
@@ -997,7 +936,6 @@
         </nav>
       </div>
 
-      <!-- Single Compact Settings Button -->
       <div class="sidebar-footer">
         <button class="settings-trigger-btn" onclick="openSettings('tampilan')">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
@@ -1006,12 +944,12 @@
       </div>
     </aside>
 
-    <!-- ================= MAIN SCROLLABLE CONTENT ================= -->
+    <!-- ================= MAIN WORKSPACE ================= -->
     <main class="main-area">
       <div class="mobile-topbar">
-        <button class="icon-btn" style="color:#F5F0E8; background:rgba(255,255,255,0.1);" onclick="toggleMobileSidebar()">☰</button>
+        <button class="icon-btn" style="color:#F5F0E8; background:rgba(255,255,255,0.12);" onclick="toggleMobileSidebar()">☰</button>
         <strong style="font-family:var(--font-display); color:#F5E6CC;">LP 2027</strong>
-        <button class="icon-btn" style="color:#F5F0E8; background:rgba(255,255,255,0.1);" onclick="openSettings('tampilan')">⚙</button>
+        <button class="icon-btn" style="color:#F5F0E8; background:rgba(255,255,255,0.12);" onclick="openSettings('tampilan')">⚙</button>
       </div>
 
       <!-- I. DASBOR HARI INI -->
@@ -1019,15 +957,14 @@
         <div class="page-header">
           <div>
             <h1 class="page-title" id="dashGreeting">Selamat Datang, Agnes ✦</h1>
-            <div class="page-subtitle" id="dashClock">Sabtu, 2 Januari 2027</div>
+            <div class="page-subtitle">Sabtu, 2 Januari 2027</div>
           </div>
           <div class="header-actions">
-            <span class="pill" id="dashDayPill">H-363 menuju 2028</span>
+            <span class="pill">H-363 menuju 2028</span>
             <button class="btn btn-primary btn-sm" onclick="switchSection('calendar')">Buka Kalender</button>
           </div>
         </div>
 
-        <!-- RESTORED: Focus + Ringkasan Keuangan + Status Period Tracker -->
         <div class="grid-3" style="margin-bottom:var(--density-gap);">
           <div class="glass-card accent-tint">
             <div class="card-kicker">Fokus Utama Hari Ini</div>
@@ -1035,7 +972,7 @@
           </div>
           <div class="glass-card olive-tint">
             <div class="card-kicker">Ringkasan Keuangan</div>
-            <div class="between" style="margin-bottom:5px;">
+            <div class="between" style="margin-bottom:4px;">
               <span style="font-size:12px; color:var(--ink-soft);">Total Saldo</span>
               <strong style="font-family:var(--font-display); font-size:19px;" id="dashTotalSaldo">Rp 0</strong>
             </div>
@@ -1049,7 +986,7 @@
             <div class="card-kicker">Status Period Tracker</div>
             <div style="font-family:var(--font-display); font-size:18px; font-weight:700;" id="dashPhaseTitle">Belum Diatur</div>
             <div style="font-size:12px; color:var(--ink-soft); margin-top:4px;" id="dashPhaseTip">Atur tanggal mulai haid di Period Tracker untuk mulai memantau.</div>
-            <div style="font-size:11px; color:var(--ink-muted); margin-top:4px;" id="dashNextCycle"></div>
+            <div style="font-size:11px; color:var(--ink-muted); margin-top:3px;" id="dashNextCycle"></div>
             <button class="btn btn-sm" style="margin-top:8px;" onclick="switchSection('period')">Buka Period Tracker →</button>
           </div>
         </div>
@@ -1063,7 +1000,6 @@
             <div id="dashTodoList" class="stack" style="gap:7px;"></div>
           </div>
 
-          <!-- EDITABLE POMODORO TIMER WIDGET (30m Fokus / 10m Istirahat) -->
           <div class="glass-card accent-tint">
             <div class="card-title" style="margin-bottom:6px;">
               <span>Pomodoro Fokus</span>
@@ -1096,7 +1032,7 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">II · To-Do List ✦</h1>
-            <div class="page-kicker">Manajemen tugas harian, prioritas, kategori &amp; Pomodoro per tugas • Tersinkron ke Arsip</div>
+            <div class="page-kicker">Manajemen tugas harian, prioritas, kategori &amp; Pomodoro per tugas</div>
           </div>
           <div class="header-actions">
             <button class="btn btn-primary btn-sm" onclick="openTodoModal()">+ Tugas Baru</button>
@@ -1132,7 +1068,7 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">III · Rencana Mingguan ✦</h1>
-            <div class="page-kicker" id="weeklySubLabel">Fokus mingguan, jadwal 7 hari, dan habits tracker • Minggu ke-1</div>
+            <div class="page-kicker" id="weeklySubLabel">Jadwal 7 hari • Minggu ke-1</div>
           </div>
           <div class="header-actions">
             <button class="btn btn-sm" onclick="changeWeek(-1)">‹</button>
@@ -1149,7 +1085,7 @@
           </div>
           <div class="glass-card tobacco-tint">
             <div class="card-title">Intention &amp; Tema Minggu Ini</div>
-            <textarea class="textarea" id="weeklyIntention" placeholder="Tulis tema atau intensi minggu ini..." oninput="saveWeeklyIntention(this.value)"></textarea>
+            <textarea class="textarea" id="weeklyIntention" placeholder="Tulis tema minggu ini..." oninput="saveWeeklyIntention(this.value)"></textarea>
           </div>
         </div>
 
@@ -1158,22 +1094,13 @@
           <div class="week-grid" id="weeklyGrid"></div>
         </div>
 
-        <div class="grid-2">
-          <div class="glass-card">
-            <div class="card-title">
-              <span>Weekly Habits Tracker</span>
-              <button class="btn btn-sm" onclick="openHabitModal()">+ Habit</button>
-            </div>
-            <div id="habitsContainer" class="stack" style="gap:10px;"></div>
-          </div>
-          <div class="glass-card">
-            <div class="card-title">Refleksi &amp; Evaluasi Mingguan</div>
-            <textarea class="textarea" id="weeklyReflection" style="min-height:110px;" placeholder="Catatan pencapaian & evaluasi minggu ini..." oninput="saveWeeklyReflection(this.value)"></textarea>
-          </div>
+        <div class="glass-card">
+          <div class="card-title">Refleksi Mingguan</div>
+          <textarea class="textarea" id="weeklyReflection" style="min-height:90px;" placeholder="Catatan evaluasi minggu ini..." oninput="saveWeeklyReflection(this.value)"></textarea>
         </div>
       </section>
 
-      <!-- IV. KALENDER 2027 -->
+      <!-- IV. KALENDER 2027 (FULL 6-WEEK GRID) -->
       <section class="section-view" id="sec-calendar">
         <div class="page-header">
           <div>
@@ -1206,15 +1133,7 @@
             <div class="calendar-sheet" id="calendarGrid"></div>
           </div>
 
-          <aside class="stack" style="height:100%;">
-            <div class="glass-card">
-              <div class="card-kicker">Fokus Bulan Ini</div>
-              <textarea class="textarea" id="calMonthFocus" style="min-height:54px; font-style:italic;" placeholder="Tulis fokus bulan ini..." oninput="saveMonthMeta('focus', this.value)"></textarea>
-            </div>
-            <div class="glass-card">
-              <div class="card-kicker">Prioritas Utama</div>
-              <div class="stack" style="gap:6px;" id="calMonthPriorities"></div>
-            </div>
+          <aside class="stack">
             <div class="glass-card">
               <div class="card-kicker">Agenda &amp; Reminder Utama</div>
               <div id="calKeyReminders" class="stack" style="gap:5px; font-size:12px;"></div>
@@ -1238,7 +1157,7 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">V · Goals &amp; Pilar Hidup ✦</h1>
-            <div class="page-kicker">Visi tahunan, 4 pilar kehidupan, dan pencapaian milestones • 2027</div>
+            <div class="page-kicker">Visi tahunan, 4 pilar kehidupan, dan catatan inspirasi</div>
           </div>
           <div class="header-actions">
             <button class="btn btn-primary btn-sm" onclick="openGoalModal()">+ Tambah Milestone</button>
@@ -1254,9 +1173,7 @@
               </div>
               <div class="progress-track"><div class="progress-fill" id="goalsOverallBar" style="width:0%;"></div></div>
             </div>
-
             <div class="grid-2" id="pillarsGrid"></div>
-
             <div class="glass-card">
               <div class="card-title">Visi &amp; Afirmasi 2027</div>
               <textarea class="textarea" id="goalsVision" placeholder="Tuliskan visi atau afirmasimu untuk tahun 2027..." oninput="saveVision(this.value)"></textarea>
@@ -1264,17 +1181,11 @@
           </div>
 
           <aside class="stack">
-            <div class="glass-card">
-              <div class="card-kicker">Milestones Terdekat</div>
-              <div id="upcomingMilestones" class="stack" style="gap:7px; font-size:12px;"></div>
-            </div>
-
             <div class="quote-card">
               <div class="card-kicker" style="margin-bottom:4px;">Catatan &amp; Inspirasi ✦</div>
               <input class="input" id="goalsQuoteTitle" placeholder="Kutipan atau judul..." style="text-align:center; font-family:var(--font-italic); font-style:italic; font-weight:700; margin-bottom:5px; background:transparent;" oninput="saveQuote()" />
-              <textarea class="textarea" id="goalsQuoteSub" placeholder="Catatan pengingat..." style="text-align:center; min-height:44px; background:transparent; font-size:12px;" oninput="saveQuote()"></textarea>
+              <textarea class="textarea" id="goalsQuoteSub" placeholder="Catatan pengingat..." style="text-align:center; min-height:56px; background:transparent; font-size:12px;" oninput="saveQuote()"></textarea>
             </div>
-
             <div class="glass-card">
               <div class="card-kicker">Statistik Pilar</div>
               <div id="pillarStats" class="stack" style="gap:6px; font-size:12px;"></div>
@@ -1291,13 +1202,12 @@
             <div class="page-kicker" id="financeMonthLabel">Ikhtisar saldo, anggaran, tagihan rutin, dan transaksi • Januari 2027</div>
           </div>
           <div class="header-actions">
-            <button class="btn btn-primary btn-sm" onclick="openTxModal()">+ Transaksi</button>
+            <button class="btn btn-primary btn-sm" onclick="openTxModal()">+ Tambah Transaksi</button>
             <button class="btn btn-sm" onclick="openBillModal()">+ Tagihan</button>
             <button class="btn btn-sm" onclick="openAccountModal()">+ Akun</button>
           </div>
         </div>
 
-        <!-- 5 Top Summary Cards -->
         <div class="grid-5" style="margin-bottom:var(--density-gap);" id="financeSummaryCards"></div>
 
         <div class="layout-aside">
@@ -1311,7 +1221,6 @@
                   <span class="row" style="gap:4px;"><span class="dot-indicator" style="background:var(--color-merlot);"></span> Pengeluaran</span>
                 </div>
               </div>
-
               <div class="glass-card">
                 <div class="card-title">
                   <span>Alokasi Anggaran</span>
@@ -1336,22 +1245,13 @@
           </div>
 
           <aside class="stack">
-            <!-- EDITABLE RECURRING MONTHLY BILLS -->
             <div class="glass-card blush-tint">
               <div class="card-title">
-                <span>Tagihan &amp; Rutinitas Bulanan</span>
+                <span>Tagihan Bulanan Rutin</span>
                 <button class="btn btn-primary btn-sm" onclick="openBillModal()">+ Tagihan</button>
               </div>
               <div id="billsSummary" style="font-size:11.5px; color:var(--ink-soft); margin-bottom:8px;"></div>
               <div id="recurringBillsList" class="stack" style="gap:8px;"></div>
-            </div>
-
-            <div class="glass-card">
-              <div class="card-title">
-                <span>Target Tabungan 2027</span>
-                <button class="btn btn-sm" onclick="openSavingModal()">+ Target</button>
-              </div>
-              <div id="savingsGoalsList" class="stack" style="gap:8px;"></div>
             </div>
 
             <div class="glass-card">
@@ -1367,7 +1267,7 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">VII · Period Tracker ✦</h1>
-            <div class="page-kicker">Pantau siklus, fase tubuh, dan rekomendasi harian • Terintegrasi Kalender 2027</div>
+            <div class="page-kicker">Pantau siklus, fase tubuh, dan rekomendasi harian</div>
           </div>
           <div class="header-actions">
             <button class="btn btn-primary btn-sm" onclick="startPeriodToday()">+ Mulai Haid Hari Ini</button>
@@ -1381,7 +1281,7 @@
             <svg viewBox="0 0 600 130" style="width:100%; height:auto; display:block;">
               <rect x="0" y="16" width="107" height="86" rx="6" fill="rgba(232,129,139,0.22)" />
               <rect x="107" y="16" width="171" height="86" rx="6" fill="rgba(107,111,78,0.16)" />
-              <rect x="278" y="16" width="64" height="86" rx="6" fill="rgba(91,122,148,0.2)" />
+              <rect x="278" y="16" width="64" height="86" rx="6" fill="rgba(91,122,148,0.20)" />
               <rect x="342" y="16" width="258" height="86" rx="6" fill="rgba(138,90,43,0.14)" />
               <text x="53" y="32" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">Menstruasi</text>
               <text x="192" y="32" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">Folikular</text>
@@ -1400,7 +1300,7 @@
 
           <div class="grid-3" style="grid-template-columns: repeat(3, 1fr); gap:8px;">
             <div class="glass-card" style="padding:12px;"><div class="card-kicker">Berikutnya</div><strong style="font-family:var(--font-display); font-size:15px;" id="nextCycleDate">-</strong></div>
-            <div class="glass-card" style="padding:12px;"><div class="card-kicker">Siklus</div><strong style="font-family:var(--font-display); font-size:15px;" id="metricCycleLen">28 Hari</strong></div>
+            <div class="glass-card" style="padding:12px;"><div class="card-kicker">Panjang</div><strong style="font-family:var(--font-display); font-size:15px;" id="metricCycleLen">28 Hari</strong></div>
             <div class="glass-card" style="padding:12px;"><div class="card-kicker">Durasi</div><strong style="font-family:var(--font-display); font-size:15px;" id="metricPeriodLen">5 Hari</strong></div>
           </div>
         </div>
@@ -1421,24 +1321,19 @@
               <span>Log Harian</span>
               <button class="btn btn-primary btn-sm" onclick="savePeriodLog()">Simpan Log</button>
             </div>
-            <div class="card-kicker">Flow Intensity (Debit)</div>
-            <div class="chip-group" style="margin-bottom:9px;" id="logFlowChips"></div>
-
-            <div class="card-kicker">Mood &amp; Emosi</div>
-            <div class="chip-group" style="margin-bottom:9px;" id="logMoodChips"></div>
-
-            <div class="card-kicker">Gejala Fisik &amp; Tubuh</div>
-            <div style="font-size:11px; color:var(--ink-soft); margin:3px 0;">Nyeri &amp; Kram:</div>
-            <div class="chip-group" style="margin-bottom:6px;" id="symPainChips"></div>
-            <div style="font-size:11px; color:var(--ink-soft); margin:3px 0;">Pencernaan &amp; Tubuh:</div>
-            <div class="chip-group" style="margin-bottom:6px;" id="symDigestChips"></div>
-            <div style="font-size:11px; color:var(--ink-soft); margin:3px 0;">Energi &amp; Tidur:</div>
-            <div class="chip-group" style="margin-bottom:6px;" id="symEnergyChips"></div>
-            <div style="font-size:11px; color:var(--ink-soft); margin:3px 0;">Lainnya:</div>
-            <div class="chip-group" style="margin-bottom:8px;" id="symOtherChips"></div>
-
+            <div class="card-kicker">Flow (Debit)</div>
+            <div class="chip-group" style="margin-bottom:8px;" id="logFlowChips"></div>
+            <div class="card-kicker">Mood</div>
+            <div class="chip-group" style="margin-bottom:8px;" id="logMoodChips"></div>
+            <div class="card-kicker">Gejala</div>
+            <div style="font-size:11px; color:var(--ink-soft); margin:2px 0;">Nyeri &amp; Kram:</div>
+            <div class="chip-group" style="margin-bottom:5px;" id="symPainChips"></div>
+            <div style="font-size:11px; color:var(--ink-soft); margin:2px 0;">Pencernaan &amp; Tubuh:</div>
+            <div class="chip-group" style="margin-bottom:5px;" id="symDigestChips"></div>
+            <div style="font-size:11px; color:var(--ink-soft); margin:2px 0;">Energi &amp; Tidur:</div>
+            <div class="chip-group" style="margin-bottom:8px;" id="symEnergyChips"></div>
             <div class="card-kicker">Catatan Detail</div>
-            <textarea class="textarea" id="logNotes" style="min-height:50px;" placeholder="Catatan tambahan hari ini..."></textarea>
+            <textarea class="textarea" id="logNotes" style="min-height:48px;" placeholder="Catatan tambahan hari ini..."></textarea>
           </div>
         </div>
 
@@ -1453,7 +1348,7 @@
             </div>
           </div>
           <div class="glass-card">
-            <div class="card-title">Warna Fase &amp; Sinkronisasi Kalender</div>
+            <div class="card-title">Sinkronisasi Kalender</div>
             <div class="grid-2" style="gap:8px; margin-bottom:12px; font-size:12px;">
               <div class="row"><span class="hex-badge" style="background:#E8818B;">#E8818B</span> Menstruasi</div>
               <div class="row"><span class="hex-badge" style="background:#6B6F4E;">#6B6F4E</span> Folikular</div>
@@ -1468,12 +1363,12 @@
         </div>
       </section>
 
-      <!-- VIII. REVIEW & BACKUP (CLEAN 2-COLUMN, NO RIGHT COLUMN) -->
+      <!-- VIII. REVIEW & BACKUP (CLEAN 2-COLUMN) -->
       <section class="section-view" id="sec-review">
         <div class="page-header">
           <div>
             <h1 class="page-title">VIII · Review &amp; Backup ✦</h1>
-            <div class="page-kicker">Evaluasi bulanan, pencapaian target, dan pengelolaan data lokal • 2027</div>
+            <div class="page-kicker">Evaluasi bulanan, pencapaian target, dan pengelolaan data lokal</div>
           </div>
           <div class="header-actions">
             <button class="btn btn-primary btn-sm" onclick="exportDataJSON()">↓ Ekspor Data (JSON)</button>
@@ -1534,12 +1429,12 @@
       </section>
     </main>
 
-    <!-- ================= RIGHT SLIM VERTICAL MONTH TABS ================= -->
+    <!-- ================= RIGHT MONTH RAIL ================= -->
     <aside class="month-rail" id="monthRail"></aside>
   </div>
 
-  <!-- ================= FLOATING GLASSMORPHIC SETTINGS MODAL ================= -->
-  <div class="modal-backdrop" id="settingsModal">
+  <!-- ================= GLASSMORPHIC SETTINGS MODAL ================= -->
+  <div class="modal-backdrop" id="settingsModal" onclick="if(event.target===this)closeSettings()">
     <div class="modal-box settings-modal">
       <div class="settings-nav">
         <div style="font-family:var(--font-display); font-size:17px; font-weight:700; padding:0 8px 8px;">Pengaturan</div>
@@ -1561,7 +1456,7 @@
 
         <div class="settings-pane active" id="spane-tampilan">
           <h2 style="font-family:var(--font-display); font-size:20px; margin-bottom:3px;">Pengaturan Tampilan</h2>
-          <p style="font-size:12px; color:var(--ink-muted); margin-bottom:14px;">Semua pengaturan tema, warna, dan gaya panel ada di sini.</p>
+          <p style="font-size:12px; color:var(--ink-muted); margin-bottom:14px;">Atur tema, warna aksen, gaya panel, dan efek suara.</p>
 
           <div class="card-kicker">Mode Tema</div>
           <div class="row" style="margin-bottom:12px;">
@@ -1570,7 +1465,7 @@
             <button class="pill" data-thememode="dark" onclick="setThemeMode('dark')">Gelap</button>
           </div>
 
-          <div class="card-kicker">Warna Aksen (Swatch)</div>
+          <div class="card-kicker">Warna Aksen</div>
           <div class="swatch-row" style="margin-bottom:12px;">
             <label class="swatch swatch-rainbow" title="Custom Hex"><input type="color" onchange="setAccent(this.value)" /></label>
             <div class="swatch" style="background:#4B1E23;" data-sw="#4B1E23" title="Merlot" onclick="setAccent('#4B1E23')"></div>
@@ -1583,7 +1478,7 @@
 
           <div class="grid-2" style="margin-bottom:12px;">
             <div>
-              <div class="between"><div class="card-kicker">Kepadatan Tata Letak</div><span class="pill" id="densityValPill" style="padding:1px 6px; font-size:10px;">16px</span></div>
+              <div class="between"><div class="card-kicker">Kepadatan</div><span class="pill" id="densityValPill" style="padding:1px 6px; font-size:10px;">16px</span></div>
               <input type="range" min="10" max="22" value="16" id="densitySlider" style="width:100%;" oninput="setDensity(this.value)" />
             </div>
             <div>
@@ -1614,9 +1509,7 @@
             <div class="stack" style="gap:7px; font-size:12px;">
               <label class="between"><span>Kurangi Animasi</span><span class="switch"><input type="checkbox" id="optReduceMotion" onchange="toggleSettingFlag('reduceMotion', this.checked)"><span class="slider-round"></span></span></label>
               <label class="between"><span>Garis Tepi Tegas</span><span class="switch"><input type="checkbox" id="optHighContrast" onchange="toggleSettingFlag('highContrast', this.checked)"><span class="slider-round"></span></span></label>
-              <label class="between"><span>Tampilkan Pembatas Baris</span><span class="switch"><input type="checkbox" id="optRowDividers" checked onchange="toggleSettingFlag('rowDividers', this.checked)"><span class="slider-round"></span></span></label>
-              <label class="between"><span>Ikon Sidebar Besar</span><span class="switch"><input type="checkbox" id="optLargeIcons" onchange="toggleSettingFlag('largeIcons', this.checked)"><span class="slider-round"></span></span></label>
-              <label class="between"><span>Efek Suara (Sound Effects)</span><span class="switch"><input type="checkbox" id="optSoundEffects" checked onchange="toggleSettingFlag('soundEffects', this.checked)"><span class="slider-round"></span></span></label>
+              <label class="between"><span>Efek Suara</span><span class="switch"><input type="checkbox" id="optSoundEffects" checked onchange="toggleSettingFlag('soundEffects', this.checked)"><span class="slider-round"></span></span></label>
             </div>
             <div class="glass-card" style="padding:10px; display:flex; flex-direction:column; justify-content:space-between;">
               <div class="card-kicker">Live Preview</div>
@@ -1626,7 +1519,6 @@
           </div>
         </div>
 
-        <!-- PROFIL TAB (STRICTLY Banner, Avatar, Nama Lengkap, Username, Nama Kampus, Umur) -->
         <div class="settings-pane" id="spane-profil">
           <h2 style="font-family:var(--font-display); font-size:20px; margin-bottom:10px;">Pengaturan Profil</h2>
           <div class="profile-card">
@@ -1673,7 +1565,6 @@
 
         <div class="settings-pane" id="spane-backup">
           <h2 style="font-family:var(--font-display); font-size:20px; margin-bottom:8px;">Data &amp; Backup</h2>
-          <p style="font-size:12.5px; color:var(--ink-soft); margin-bottom:14px;">Ekspor atau pulihkan data Life Planner 2027 Anda.</p>
           <div class="row">
             <button class="btn btn-primary btn-sm" onclick="exportDataJSON()">↓ Ekspor .JSON</button>
             <label class="btn btn-sm" style="cursor:pointer;">↑ Impor .JSON<input type="file" accept=".json" style="display:none;" onchange="importDataJSON(event)" /></label>
@@ -1684,7 +1575,7 @@
   </div>
 
   <!-- GENERIC ACTION MODAL -->
-  <div class="modal-backdrop" id="actionModal">
+  <div class="modal-backdrop" id="actionModal" onclick="if(event.target===this)closeActionModal()">
     <div class="modal-box">
       <div class="between" style="margin-bottom:12px;">
         <h3 id="actionModalTitle" style="font-family:var(--font-display); font-size:18px;">Form</h3>
@@ -1694,30 +1585,28 @@
     </div>
   </div>
 
-  <div class="toast" id="toast">Tersimpan</div>
-
-  <!-- FLOATING MINI POMODORO PILL (shown when running on tabs II-VIII) -->
+  <!-- FLOATING MINI POMODORO PILL -->
   <div class="pomo-floating-pill" id="pomoFloatingPill">
     <span id="pomoFloatIcon">🍅</span>
     <span id="pomoFloatText" style="font-variant-numeric:tabular-nums;">30:00</span>
-    <span id="pomoFloatTask" style="max-width:130px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; opacity:0.85;"></span>
-    <button class="icon-btn" style="color:#F5F0E8; background:rgba(255,255,255,0.14); border-color:transparent;" id="pomoFloatToggle" title="Pause/Resume" onclick="togglePomoTimer()">⏸</button>
-    <button class="icon-btn" style="color:#F5F0E8; background:rgba(255,255,255,0.14); border-color:transparent;" title="Reset" onclick="resetPomoTimer()">↺</button>
-    <button class="icon-btn" style="color:#F5F0E8; background:rgba(255,255,255,0.14); border-color:transparent;" title="Buka Dasbor" onclick="switchSection('dashboard')">↗</button>
+    <span id="pomoFloatTask" style="max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; opacity:0.85;"></span>
+    <button class="icon-btn" style="color:#F5F0E8; background:rgba(255,255,255,0.14); border-color:transparent;" id="pomoFloatToggle" onclick="togglePomoTimer()">⏸</button>
+    <button class="icon-btn" style="color:#F5F0E8; background:rgba(255,255,255,0.14); border-color:transparent;" onclick="resetPomoTimer()">↺</button>
+    <button class="icon-btn" style="color:#F5F0E8; background:rgba(255,255,255,0.14); border-color:transparent;" onclick="switchSection('dashboard')">↗</button>
   </div>
 
+  <div class="toast" id="toast">Tersimpan</div>
+
   <script>
-    const STORAGE_KEY = 'life_planner_2027_final_v3';
+    const STORAGE_KEY = 'life_planner_2027_clean_v4';
     const MONTHS = ['JANUARI','FEBRUARI','MARET','APRIL','MEI','JUNI','JULI','AGUSTUS','SEPTEMBER','OKTOBER','NOVEMBER','DESEMBER'];
     const MONTHS_SHORT = ['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGU','SEP','OKT','NOV','DES'];
-    const MOOD_LIST = ['Pretty Good','Tenang','Low Energy','Sensitif/Irritable','Cemas','Mood Swing','Lelah','Sedih'];
+    const MOOD_LIST = ['Pretty Good','Tenang','Low Energy','Sensitif','Cemas','Mood Swing','Lelah','Sedih'];
     const FLOW_LIST = ['Ringan','Sedang','Deras','Sangat Deras'];
-    const SYM_PAIN = ['Kram Perut Ringan','Kram Punggung','Sakit Pinggang','Sakit Kepala/Migrain','Nyeri Payudara'];
+    const SYM_PAIN = ['Kram Perut','Kram Punggung','Sakit Pinggang','Sakit Kepala','Nyeri Payudara'];
     const SYM_DIGEST = ['Kembung','Mual Ringan','Sembelit','Diare'];
-    const SYM_ENERGY = ['Lelah/Fatigue','Mengantuk','Insomnia','Lemas','Pusing/Kliyengan'];
-    const SYM_OTHER = ['Jerawat','Nafsu Makan Naik','Kedinginan','Pegel Otot','Kulit Kering'];
+    const SYM_ENERGY = ['Lelah','Mengantuk','Insomnia','Lemas','Pusing'];
 
-    // Indonesian 2027 National Holidays (toggleable)
     const ID_HOLIDAYS_2027 = [
       { date: '2027-01-01', title: 'Tahun Baru Masehi', emoji: '🎉', type: 'holiday' },
       { date: '2027-01-23', title: 'Isra Mikraj', emoji: '🕌', type: 'holiday' },
@@ -1761,7 +1650,6 @@
       }
     };
 
-    // CLEAN BLANK-SLATE DEFAULT STATE
     const defaultState = {
       activeSection: 'dashboard',
       activeMonth: 0,
@@ -1777,8 +1665,6 @@
         typeface: 'playfair',
         reduceMotion: false,
         highContrast: false,
-        rowDividers: true,
-        largeIcons: false,
         soundEffects: true
       },
       profile: {
@@ -1803,10 +1689,8 @@
         top3: [{ text: '', done: false }, { text: '', done: false }, { text: '', done: false }],
         intention: '',
         reflection: '',
-        days: { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] },
-        habits: []
+        days: { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] }
       },
-      monthMeta: {},
       events: [],
       goals: {
         vision: '',
@@ -1829,8 +1713,7 @@
         ],
         budgets: [],
         transactions: [],
-        recurringBills: [],
-        savings: []
+        recurringBills: []
       },
       period: {
         lastStart: '',
@@ -1844,6 +1727,32 @@
       lastSaved: ''
     };
 
+    function cloneObj(o) { return JSON.parse(JSON.stringify(o)); }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneObj(defaultState);
+        const parsed = JSON.parse(raw);
+        const base = cloneObj(defaultState);
+        return {
+          ...base,
+          ...parsed,
+          settings: { ...base.settings, ...(parsed.settings || {}) },
+          profile: { ...base.profile, ...(parsed.profile || {}) },
+          dashboard: { ...base.dashboard, ...(parsed.dashboard || {}) },
+          pomodoro: { ...base.pomodoro, ...(parsed.pomodoro || {}) },
+          weekly: { ...base.weekly, ...(parsed.weekly || {}) },
+          goals: { ...base.goals, ...(parsed.goals || {}) },
+          finance: { ...base.finance, ...(parsed.finance || {}) },
+          period: { ...base.period, ...(parsed.period || {}) },
+          review: { ...base.review, ...(parsed.review || {}) }
+        };
+      } catch (e) {
+        return cloneObj(defaultState);
+      }
+    }
+
     let state = loadState();
     let currentPhaseRecTab = 'food';
     let todoFilter = 'Semua';
@@ -1854,19 +1763,35 @@
     let pomoPauseCheckInterval = null;
     let sharedAudioCtx = null;
 
+    function saveState() {
+      try {
+        state.lastSaved = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Gagal menyimpan ke localStorage');
+      }
+    }
+
+    /* =========================================================================
+       SAFE WEB AUDIO API SOUND EFFECTS
+       ========================================================================= */
     function getAudioCtx() {
-      if (!sharedAudioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) sharedAudioCtx = new AC();
+      try {
+        if (!sharedAudioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) sharedAudioCtx = new AC();
+        }
+        if (sharedAudioCtx && sharedAudioCtx.state === 'suspended') {
+          sharedAudioCtx.resume().catch(() => {});
+        }
+        return sharedAudioCtx;
+      } catch (e) {
+        return null;
       }
-      if (sharedAudioCtx && sharedAudioCtx.state === 'suspended') {
-        sharedAudioCtx.resume().catch(() => {});
-      }
-      return sharedAudioCtx;
     }
 
     function playClickSound() {
-      if (!state?.settings?.soundEffects) return;
+      if (!state.settings.soundEffects) return;
       try {
         const ctx = getAudioCtx();
         if (!ctx) return;
@@ -1875,13 +1800,13 @@
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(640, ctx.currentTime);
         osc.frequency.exponentialRampToValueAtTime(380, ctx.currentTime + 0.045);
-        gain.gain.setValueAtTime(0.05, ctx.currentTime);
+        gain.gain.setValueAtTime(0.045, ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
         osc.stop(ctx.currentTime + 0.055);
-      } catch { /* ignore */ }
+      } catch (e) {}
     }
 
     function playSuccessChime() {
@@ -1901,7 +1826,7 @@
           osc.start(t);
           osc.stop(t + 0.58);
         });
-      } catch { /* ignore */ }
+      } catch (e) {}
     }
 
     function playPauseWarningSound() {
@@ -1919,23 +1844,14 @@
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(t);
-          osc.stop(t + 0.3);
+          osc.stop(t + 0.30);
         });
-      } catch { /* ignore */ }
-    }
-    }
-
-    function saveState() {
-      try {
-        state.lastSaved = new Date().toISOString();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {
-        showToast('Gagal menyimpan ke localStorage');
-      }
+      } catch (e) {}
     }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
+      if (!t) return;
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(window.__tTimer);
@@ -1944,7 +1860,7 @@
 
     function formatRp(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
     function hexToRgb(hex) {
-      const h = hex.replace('#', '');
+      const h = (hex || '#4B1E23').replace('#', '');
       const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
       const num = parseInt(full, 16);
       return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
@@ -1961,10 +1877,8 @@
       document.body.setAttribute('data-theme', eff);
       document.body.setAttribute('data-panel-style', s.panelStyle);
       document.body.setAttribute('data-typeface', s.typeface);
-      document.body.setAttribute('data-reduce-motion', String(s.reduceMotion));
-      document.body.setAttribute('data-high-contrast', String(s.highContrast));
-      document.body.setAttribute('data-row-dividers', String(s.rowDividers));
-      document.body.setAttribute('data-large-icons', String(!!s.largeIcons));
+      document.body.setAttribute('data-reduce-motion', String(!!s.reduceMotion));
+      document.body.setAttribute('data-high-contrast', String(!!s.highContrast));
 
       document.documentElement.style.setProperty('--accent', s.accent);
       document.documentElement.style.setProperty('--accent-rgb', hexToRgb(s.accent));
@@ -1979,12 +1893,9 @@
       document.getElementById('densitySlider').value = s.density;
       document.getElementById('densityValPill').textContent = s.density + 'px';
       document.getElementById('typefaceSelect').value = s.typeface;
-      document.getElementById('optReduceMotion').checked = s.reduceMotion;
-      document.getElementById('optHighContrast').checked = s.highContrast;
-      document.getElementById('optRowDividers').checked = s.rowDividers;
-      document.getElementById('optLargeIcons').checked = !!s.largeIcons;
-      const se = document.getElementById('optSoundEffects');
-      if (se) se.checked = s.soundEffects !== false;
+      document.getElementById('optReduceMotion').checked = !!s.reduceMotion;
+      document.getElementById('optHighContrast').checked = !!s.highContrast;
+      document.getElementById('optSoundEffects').checked = s.soundEffects !== false;
     }
 
     function setThemeMode(m) { state.settings.themeMode = m; saveState(); applySettings(); }
@@ -2021,7 +1932,7 @@
     function changeMonth(d) { setActiveMonth(state.activeMonth + d); }
 
     /* =========================================================================
-       PROFILE
+       PROFILE (STRICTLY Banner, Avatar, Name, Username, Campus, Age)
        ========================================================================= */
     function renderProfile() {
       const p = state.profile;
@@ -2061,7 +1972,7 @@
       state.profile.username = document.getElementById('profUsernameInput').value.trim() || '@agnesgabriela';
       state.profile.campus = document.getElementById('profCampusInput').value.trim() || 'STMIK LIKMI';
       state.profile.age = document.getElementById('profAgeInput').value.trim() || '20 tahun';
-      saveState(); renderProfile(); toggleProfileEdit(false); showToast('Profil diperbarui');
+      saveState(); renderProfile(); renderDashboard(); toggleProfileEdit(false); showToast('Profil diperbarui');
     }
     function handleProfileImageUpload(e, key) {
       const f = e.target.files[0];
@@ -2072,20 +1983,18 @@
     }
 
     /* =========================================================================
-       I. DASBOR HARI INI (RESTORED KEUANGAN + PERIOD + POMODORO)
+       I. DASBOR HARI INI
        ========================================================================= */
     function renderDashboard() {
       const first = (state.profile.fullName || 'Agnes').split(' ')[0];
       document.getElementById('dashGreeting').textContent = `Selamat Datang, ${first} ✦`;
       document.getElementById('dashFocusInput').value = state.dashboard.focus;
 
-      // Restored Ringkasan Keuangan card
       const totalSaldo = state.finance.accounts.reduce((a, b) => a + Number(b.balance || 0), 0);
       const totalExp = state.finance.transactions.filter(t => t.type === 'out').reduce((a, b) => a + Number(b.amount || 0), 0);
       document.getElementById('dashTotalSaldo').textContent = formatRp(totalSaldo);
       document.getElementById('dashTotalExpense').textContent = formatRp(totalExp);
 
-      // Restored Status Period Tracker card
       const cInfo = getCycleInfoForDate('2027-01-02');
       if (cInfo) {
         document.getElementById('dashPhaseTitle').textContent = `${cInfo.phase} • Hari ${cInfo.dayInCycle}`;
@@ -2117,7 +2026,7 @@
     function setDashMood(m) { state.dashboard.mood = m; saveState(); renderDashboard(); renderProfile(); }
 
     /* =========================================================================
-       POMODORO TIMER ENGINE (GLOBAL + PER-TASK + WEB AUDIO CHIME)
+       POMODORO ENGINE (30m/10m DEFAULT + COMPLETION & 10m PAUSE ALERTS)
        ========================================================================= */
     function formatMMSS(sec) {
       const m = Math.floor(Math.max(0, sec) / 60);
@@ -2125,29 +2034,46 @@
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
-    function playGentleChime() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.18);
-        gain.gain.setValueAtTime(0.18, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.95);
-      } catch { /* ignore audio errors */ }
-    }
-
     function getActivePomoDurations() {
       const t = state.pomodoro.linkedTaskId ? state.todos.find(x => x.id === state.pomodoro.linkedTaskId) : null;
       return {
-        focusMin: Number(t?.pomoFocus || state.pomodoro.focusMin || 30),
-        breakMin: Number(t?.pomoBreak || state.pomodoro.breakMin || 10),
+        focusMin: Number(t && t.pomoFocus ? t.pomoFocus : (state.pomodoro.focusMin || 30)),
+        breakMin: Number(t && t.pomoBreak ? t.pomoBreak : (state.pomodoro.breakMin || 10)),
         task: t
+      };
+    }
+
+    function updatePomoUI() {
+      const { focusMin, breakMin, task } = getActivePomoDurations();
+      const timeStr = formatMMSS(state.pomodoro.secondsLeft);
+      document.getElementById('pomoFocusLbl').textContent = focusMin;
+      document.getElementById('pomoBreakLbl').textContent = breakMin;
+      document.getElementById('pomoTimeDisplay').textContent = timeStr;
+      document.getElementById('pomoTabFocus').classList.toggle('active', state.pomodoro.mode === 'focus');
+      document.getElementById('pomoTabBreak').classList.toggle('active', state.pomodoro.mode === 'break');
+      document.getElementById('pomoStartBtn').textContent = pomoRunning ? '⏸ Jeda' : '▶ Mulai';
+      document.getElementById('pomoClearTaskBtn').style.display = task ? 'inline-flex' : 'none';
+      document.getElementById('pomoLinkedTaskLabel').innerHTML = task
+        ? `Tugas: <strong>${task.title}</strong> • Sesi hari ini: <strong>${state.pomodoro.sessionsToday || 0}</strong>`
+        : `Tidak ada tugas tertaut • Sesi hari ini: <strong>${state.pomodoro.sessionsToday || 0}</strong>`;
+
+      const pill = document.getElementById('pomoFloatingPill');
+      const isPaused = !pomoRunning && pomoPausedAt !== null;
+      const showPill = (pomoRunning || isPaused) && state.activeSection !== 'dashboard';
+      pill.classList.toggle('show', showPill);
+      if (showPill) {
+        document.getElementById('pomoFloatIcon').textContent = state.pomodoro.mode === 'focus' ? '🍅' : '☕';
+        document.getElementById('pomoFloatText').textContent = timeStr;
+        document.getElementById('pomoFloatTask').textContent = task ? `• ${task.title}` : '';
+        document.getElementById('pomoFloatToggle').textContent = pomoRunning ? '⏸' : '▶';
+      }
+
+      if (task) {
+        const rowBadge = document.getElementById(`todo-pomo-${task.id}`);
+        if (rowBadge) rowBadge.textContent = pomoRunning ? timeStr : `${task.pomoDone || 0}/${task.pomoTarget || 1}`;
+      }
+    }
+
     function startPauseMonitor() {
       clearInterval(pomoPauseCheckInterval);
       pomoPauseCheckInterval = setInterval(() => {
@@ -2157,9 +2083,9 @@
             playPauseWarningSound();
             openActionModal('Pengingat Fokus ⏰', `
               <div class="stack" style="text-align:center; padding:8px 0;">
-                <div style="font-size:36px;">📱⏳</div>
+                <div style="font-size:34px;">📱⏳</div>
                 <p style="font-family:var(--font-display); font-size:19px; font-weight:700; line-height:1.35;">hey, ayo kembali, jangan scroll TikTok terus</p>
-                <p style="font-size:12.5px; color:var(--ink-soft);">Sesi Pomodoro kamu sudah dijeda lebih dari 10 menit.</p>
+                <p style="font-size:12.5px; color:var(--ink-soft);">Timer Pomodoro kamu sudah dijeda lebih dari 10 menit.</p>
                 <div class="row" style="justify-content:center; margin-top:8px;">
                   <button class="btn btn-primary" onclick="closeActionModal(); togglePomoTimer();">▶ Lanjut Fokus</button>
                   <button class="btn" onclick="resetPomoTimer(); closeActionModal();">↺ Reset</button>
@@ -2190,10 +2116,10 @@
         state.pomodoro.secondsLeft -= 1;
         if (state.pomodoro.secondsLeft <= 0) {
           clearInterval(pomoInterval);
+          clearInterval(pomoPauseCheckInterval);
           pomoRunning = false;
           pomoPausedAt = null;
           pomoPauseWarned = false;
-          clearInterval(pomoPauseCheckInterval);
           const { focusMin, breakMin, task } = getActivePomoDurations();
           if (state.pomodoro.mode === 'focus') {
             state.pomodoro.sessionsToday = (state.pomodoro.sessionsToday || 0) + 1;
@@ -2203,7 +2129,7 @@
             playSuccessChime();
             openActionModal('Sesi Fokus Selesai ✦', `
               <div class="stack" style="text-align:center; padding:8px 0;">
-                <div style="font-size:36px;">🎉☕</div>
+                <div style="font-size:34px;">🎉☕</div>
                 <p style="font-family:var(--font-display); font-size:19px; font-weight:700; line-height:1.35;">kamu berhasil, ayo saat ya istirahat</p>
                 <p style="font-size:12.5px; color:var(--ink-soft);">Waktu istirahat ${breakMin} menit sudah siap.</p>
                 <div class="row" style="justify-content:center; margin-top:8px;">
@@ -2215,7 +2141,7 @@
           } else {
             state.pomodoro.mode = 'focus';
             state.pomodoro.secondsLeft = focusMin * 60;
-            playGentleChime();
+            playSuccessChime();
             showToast('Istirahat selesai! Siap fokus lagi 🍅');
           }
           saveState();
@@ -2242,7 +2168,10 @@
 
     function switchPomoMode(mode) {
       clearInterval(pomoInterval);
+      clearInterval(pomoPauseCheckInterval);
       pomoRunning = false;
+      pomoPausedAt = null;
+      pomoPauseWarned = false;
       state.pomodoro.mode = mode;
       const { focusMin, breakMin } = getActivePomoDurations();
       state.pomodoro.secondsLeft = (mode === 'focus' ? focusMin : breakMin) * 60;
@@ -2271,7 +2200,9 @@
 
     function clearPomoLinkedTask() {
       clearInterval(pomoInterval);
+      clearInterval(pomoPauseCheckInterval);
       pomoRunning = false;
+      pomoPausedAt = null;
       state.pomodoro.linkedTaskId = null;
       state.pomodoro.secondsLeft = Number(state.pomodoro.focusMin || 30) * 60;
       saveState();
@@ -2288,18 +2219,24 @@
           </div>
           <div class="row" style="font-size:11.5px; color:var(--ink-soft);">
             <span>Preset cepat:</span>
-            <button class="pill" onclick="mPomoFocus.value=25;mPomoBreak.value=5;">25/5</button>
-            <button class="pill" onclick="mPomoFocus.value=30;mPomoBreak.value=10;">30/10</button>
-            <button class="pill" onclick="mPomoFocus.value=45;mPomoBreak.value=15;">45/15</button>
-            <button class="pill" onclick="mPomoFocus.value=50;mPomoBreak.value=10;">50/10</button>
+            <button class="pill" onclick="document.getElementById('mPomoFocus').value=25;document.getElementById('mPomoBreak').value=5;">25/5</button>
+            <button class="pill" onclick="document.getElementById('mPomoFocus').value=30;document.getElementById('mPomoBreak').value=10;">30/10</button>
+            <button class="pill" onclick="document.getElementById('mPomoFocus').value=45;document.getElementById('mPomoBreak').value=15;">45/15</button>
+            <button class="pill" onclick="document.getElementById('mPomoFocus').value=50;document.getElementById('mPomoBreak').value=10;">50/10</button>
           </div>
-          <button class="btn btn-primary" onclick="state.pomodoro.focusMin=Math.max(1,Number(mPomoFocus.value)||30);state.pomodoro.breakMin=Math.max(1,Number(mPomoBreak.value)||10);if(!state.pomodoro.linkedTaskId)resetPomoTimer();saveState();closeActionModal();updatePomoUI();showToast('Durasi Pomodoro diperbarui');">Simpan Durasi</button>
+          <button class="btn btn-primary" onclick="applyPomoDurations()">Simpan Durasi</button>
         </div>
       `);
     }
+    function applyPomoDurations() {
+      state.pomodoro.focusMin = Math.max(1, Number(document.getElementById('mPomoFocus').value) || 30);
+      state.pomodoro.breakMin = Math.max(1, Number(document.getElementById('mPomoBreak').value) || 10);
+      if (!state.pomodoro.linkedTaskId) resetPomoTimer();
+      saveState(); closeActionModal(); updatePomoUI(); showToast('Durasi Pomodoro diperbarui');
+    }
 
     /* =========================================================================
-       II. TO-DO LIST (WITH PER-TASK POMODORO)
+       II. TO-DO LIST
        ========================================================================= */
     function renderTodo() {
       const filters = ['Semua', 'Belum Selesai', 'Selesai', 'Kuliah & Akademik', 'UKM & Organisasi', 'Keuangan & Belanja', 'Personal'];
@@ -2353,21 +2290,21 @@
           <div class="grid-2">
             <input class="input" type="date" id="mTodoDue" value="${t ? t.due : ''}" />
             <select class="select" id="mTodoPriority">
-              <option ${t?.priority==='Tinggi'?'selected':''}>Tinggi</option>
-              <option ${(!t||t.priority==='Sedang')?'selected':''}>Sedang</option>
-              <option ${t?.priority==='Rendah'?'selected':''}>Rendah</option>
+              <option ${t && t.priority==='Tinggi'?'selected':''}>Tinggi</option>
+              <option ${!t || t.priority==='Sedang'?'selected':''}>Sedang</option>
+              <option ${t && t.priority==='Rendah'?'selected':''}>Rendah</option>
             </select>
           </div>
           <select class="select" id="mTodoCat">
-            <option ${t?.category==='Kuliah & Akademik'?'selected':''}>Kuliah & Akademik</option>
-            <option ${t?.category==='UKM & Organisasi'?'selected':''}>UKM & Organisasi</option>
-            <option ${t?.category==='Keuangan & Belanja'?'selected':''}>Keuangan & Belanja</option>
-            <option ${t?.category==='Personal'?'selected':''}>Personal</option>
+            <option ${t && t.category==='Kuliah & Akademik'?'selected':''}>Kuliah & Akademik</option>
+            <option ${t && t.category==='UKM & Organisasi'?'selected':''}>UKM & Organisasi</option>
+            <option ${t && t.category==='Keuangan & Belanja'?'selected':''}>Keuangan & Belanja</option>
+            <option ${t && t.category==='Personal'?'selected':''}>Personal</option>
           </select>
           <div class="grid-3" style="gap:8px;">
-            <div><div class="card-kicker">Fokus (m)</div><input class="input" type="number" min="1" id="mTodoPomoFocus" value="${t?.pomoFocus || state.pomodoro.focusMin || 30}" /></div>
-            <div><div class="card-kicker">Istirahat (m)</div><input class="input" type="number" min="1" id="mTodoPomoBreak" value="${t?.pomoBreak || state.pomodoro.breakMin || 10}" /></div>
-            <div><div class="card-kicker">Target Sesi</div><input class="input" type="number" min="1" id="mTodoPomoTarget" value="${t?.pomoTarget || 2}" /></div>
+            <div><div class="card-kicker">Fokus (m)</div><input class="input" type="number" min="1" id="mTodoPomoFocus" value="${t && t.pomoFocus ? t.pomoFocus : (state.pomodoro.focusMin || 30)}" /></div>
+            <div><div class="card-kicker">Istirahat (m)</div><input class="input" type="number" min="1" id="mTodoPomoBreak" value="${t && t.pomoBreak ? t.pomoBreak : (state.pomodoro.breakMin || 10)}" /></div>
+            <div><div class="card-kicker">Target Sesi</div><input class="input" type="number" min="1" id="mTodoPomoTarget" value="${t && t.pomoTarget ? t.pomoTarget : 2}" /></div>
           </div>
           <button class="btn btn-primary" onclick="submitTodoModal('${editId || ''}')">Simpan Tugas</button>
         </div>
@@ -2401,9 +2338,9 @@
        ========================================================================= */
     function renderWeekly() {
       document.getElementById('weekPill').textContent = 'W' + state.activeWeek;
-      document.getElementById('weeklySubLabel').textContent = `Fokus mingguan, jadwal 7 hari, dan habits tracker • Minggu ke-${state.activeWeek}`;
-      document.getElementById('weeklyIntention').value = state.weekly.intention;
-      document.getElementById('weeklyReflection').value = state.weekly.reflection;
+      document.getElementById('weeklySubLabel').textContent = `Jadwal 7 hari • Minggu ke-${state.activeWeek}`;
+      document.getElementById('weeklyIntention').value = state.weekly.intention || '';
+      document.getElementById('weeklyReflection').value = state.weekly.reflection || '';
 
       document.getElementById('weeklyTop3').innerHTML = state.weekly.top3.map((it, i) => `
         <label class="row" style="gap:7px;">
@@ -2426,24 +2363,6 @@
           </div>
         </div>
       `).join('');
-
-      const dL = ['S','S','R','K','J','S','M'];
-      document.getElementById('habitsContainer').innerHTML = state.weekly.habits.length
-        ? state.weekly.habits.map((h, hi) => {
-            const done = h.days.reduce((a, b) => a + b, 0);
-            const pct = Math.round((done / 7) * 100);
-            return `<div>
-              <div class="between" style="font-size:12px; margin-bottom:4px;">
-                <strong>${h.name}</strong>
-                <span>${done}/7 (${pct}%) <button class="icon-btn" onclick="state.weekly.habits.splice(${hi},1);saveState();renderWeekly();">🗑</button></span>
-              </div>
-              <div class="between">
-                <div class="habit-dots">${h.days.map((d, di) => `<button class="habit-dot ${d?'done':''}" onclick="state.weekly.habits[${hi}].days[${di}]=state.weekly.habits[${hi}].days[${di}]?0:1;saveState();renderWeekly();">${dL[di]}</button>`).join('')}</div>
-                <div class="progress-track" style="max-width:100px;"><div class="progress-fill" style="width:${pct}%;"></div></div>
-              </div>
-            </div>`;
-          }).join('')
-        : `<div class="empty-state">Belum ada habit. Klik <strong>+ Habit</strong> untuk menambahkan.</div>`;
     }
     function changeWeek(d) { state.activeWeek = Math.max(1, Math.min(53, state.activeWeek + d)); renderWeekly(); }
     function saveWeeklyIntention(v) { state.weekly.intention = v; saveState(); }
@@ -2453,21 +2372,20 @@
         <div class="stack">
           <select class="select" id="mWeekDay"><option value="0">Senin</option><option value="1">Selasa</option><option value="2">Rabu</option><option value="3">Kamis</option><option value="4">Jumat</option><option value="5">Sabtu</option><option value="6">Minggu</option></select>
           <input class="input" id="mWeekText" placeholder="Contoh: 09:00 • Kuliah" />
-          <button class="btn btn-primary" onclick="const d=Number(mWeekDay.value),t=mWeekText.value.trim();if(t){state.weekly.days[d].push(t);saveState();closeActionModal();renderWeekly();}">Simpan</button>
+          <button class="btn btn-primary" onclick="submitWeeklyItem()">Simpan</button>
         </div>
       `);
     }
-    function openHabitModal() {
-      openActionModal('Tambah Habit Baru', `
-        <div class="stack">
-          <input class="input" id="mHabitName" placeholder="Nama habit..." />
-          <button class="btn btn-primary" onclick="const n=mHabitName.value.trim();if(n){state.weekly.habits.push({name:n,days:[0,0,0,0,0,0,0]});saveState();closeActionModal();renderWeekly();}">Simpan</button>
-        </div>
-      `);
+    function submitWeeklyItem() {
+      const d = Number(document.getElementById('mWeekDay').value);
+      const t = document.getElementById('mWeekText').value.trim();
+      if (!t) return;
+      state.weekly.days[d].push(t);
+      saveState(); closeActionModal(); renderWeekly();
     }
 
     /* =========================================================================
-       IV. KALENDER 2027
+       IV. KALENDER 2027 (FULL 6-WEEK GRID)
        ========================================================================= */
     function getCycleInfoForDate(dateStr) {
       if (!state.period.lastStart) return null;
@@ -2487,14 +2405,6 @@
       const m = state.activeMonth;
       document.getElementById('calMonthTitle').textContent = `${MONTHS[m]} 2027`;
       document.getElementById('toggleHolidays').checked = state.showHolidays;
-
-      const meta = state.monthMeta[m] || { focus: '', priorities: ['', '', ''] };
-      document.getElementById('calMonthFocus').value = meta.focus || '';
-      document.getElementById('calMonthPriorities').innerHTML = [0,1,2].map(i => `
-        <div class="row" style="gap:5px;"><strong style="font-size:11.5px;">${i+1}.</strong>
-        <input class="input" placeholder="Prioritas..." style="padding:4px 7px; font-size:11.5px;" value="${meta.priorities?.[i] || ''}" onchange="saveMonthPriority(${i}, this.value)" /></div>
-      `).join('');
-
       const allEvents = state.showHolidays ? [...ID_HOLIDAYS_2027, ...state.events] : [...state.events];
 
       const first = new Date(2027, m, 1);
@@ -2505,7 +2415,7 @@
       let html = `<div class="cal-head"></div>` + ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'].map(d => `<div class="cal-head">${d}</div>`).join('');
       let dC = 1, nC = 1;
       for (let r = 0; r < 6; r++) {
-        html += `<div class="cal-week-label">${m === 0 && r === 0 ? 'W53' : 'W' + (m * 4 + r)}</div>`;
+        html += `<div class="cal-week-label">W${r + 1}</div>`;
         for (let c = 0; c < 7; c++) {
           const idx = r * 7 + c;
           let num, muted = false, dateStr = '';
@@ -2536,13 +2446,11 @@
       const mStr = `2027-${String(m + 1).padStart(2, '0')}`;
       const mEvs = allEvents.filter(e => e.date.startsWith(mStr)).sort((a,b) => a.date.localeCompare(b.date));
       document.getElementById('calKeyReminders').innerHTML = mEvs.length
-        ? mEvs.slice(0, 7).map(e => `<div>${e.emoji || '•'} <strong>${e.date.slice(8)} ${MONTHS_SHORT[m]}</strong> • ${e.title}</div>`).join('')
+        ? mEvs.slice(0, 8).map(e => `<div>${e.emoji || '•'} <strong>${e.date.slice(8)} ${MONTHS_SHORT[m]}</strong> • ${e.title}</div>`).join('')
         : `<div class="empty-state" style="padding:10px;">Belum ada agenda bulan ini.</div>`;
     }
     function setCalFilter(f) { state.calFilter = f; document.querySelectorAll('#calFilters .pill').forEach(p => p.classList.toggle('active', p.dataset.calfilter === f)); renderCalendar(); }
     function toggleHolidaysOpt(v) { state.showHolidays = v; saveState(); renderCalendar(); }
-    function saveMonthMeta(k, v) { state.monthMeta[state.activeMonth] = state.monthMeta[state.activeMonth] || { focus: '', priorities: ['','',''] }; state.monthMeta[state.activeMonth][k] = v; saveState(); }
-    function saveMonthPriority(i, v) { state.monthMeta[state.activeMonth] = state.monthMeta[state.activeMonth] || { focus: '', priorities: ['','',''] }; state.monthMeta[state.activeMonth].priorities[i] = v; saveState(); }
     function openAgendaModal(dateStr) {
       const dt = dateStr || `2027-${String(state.activeMonth+1).padStart(2,'0')}-02`;
       openActionModal('Tambah Agenda', `
@@ -2553,25 +2461,37 @@
             <select class="select" id="mEvEmoji"><option value="📚">📚 Kuliah</option><option value="💻">💻 UKM</option><option value="📝">📝 Deadline</option><option value="✨">✨ Spesial</option><option value="🎀">🎀 Personal</option></select>
             <select class="select" id="mEvType"><option value="kuliah">Kuliah &amp; Akademik</option><option value="ukm">UKM &amp; Organisasi</option><option value="special">Hari Spesial</option><option value="holiday">Libur</option></select>
           </div>
-          <button class="btn btn-primary" onclick="const t=mEvTitle.value.trim();if(t){state.events.push({id:'e'+Date.now(),date:mEvDate.value,title:t,emoji:mEvEmoji.value,type:mEvType.value});saveState();closeActionModal();renderCalendar();showToast('Agenda ditambahkan');}">Simpan</button>
+          <button class="btn btn-primary" onclick="submitAgenda()">Simpan</button>
         </div>
       `);
+    }
+    function submitAgenda() {
+      const t = document.getElementById('mEvTitle').value.trim();
+      if (!t) return;
+      state.events.push({
+        id: 'e' + Date.now(),
+        date: document.getElementById('mEvDate').value,
+        title: t,
+        emoji: document.getElementById('mEvEmoji').value,
+        type: document.getElementById('mEvType').value
+      });
+      saveState(); closeActionModal(); renderCalendar(); showToast('Agenda ditambahkan');
     }
 
     /* =========================================================================
        V. GOALS & PILAR HIDUP
        ========================================================================= */
     function renderGoals() {
-      document.getElementById('goalsVision').value = state.goals.vision;
-      document.getElementById('goalsQuoteTitle').value = state.goals.quoteTitle;
-      document.getElementById('goalsQuoteSub').value = state.goals.quoteSub;
+      document.getElementById('goalsVision').value = state.goals.vision || '';
+      document.getElementById('goalsQuoteTitle').value = state.goals.quoteTitle || '';
+      document.getElementById('goalsQuoteSub').value = state.goals.quoteSub || '';
 
       let sum = 0, cnt = 0;
-      const stats = [], upcoming = [];
+      const stats = [];
       document.getElementById('pillarsGrid').innerHTML = state.goals.pillars.map((p, pi) => {
         const avg = p.items.length ? Math.round(p.items.reduce((a, b) => a + b.progress, 0) / p.items.length) : 0;
         stats.push(`<div class="between"><span>${p.name}</span><strong>${avg}%</strong></div>`);
-        p.items.forEach(it => { sum += it.progress; cnt++; if (it.progress < 100 && upcoming.length < 4) upcoming.push(it.title); });
+        p.items.forEach(it => { sum += it.progress; cnt++; });
         return `<div class="glass-card" style="border-top:4px solid ${p.color};">
           <div class="card-title" style="font-size:14.5px;"><span>${p.name}</span><span class="pill" style="font-size:10px;">${avg}%</span></div>
           <div class="stack" style="gap:8px;">
@@ -2587,24 +2507,31 @@
       document.getElementById('goalsOverallPct').textContent = overall + '%';
       document.getElementById('goalsOverallBar').style.width = overall + '%';
       document.getElementById('pillarStats').innerHTML = stats.join('');
-      document.getElementById('upcomingMilestones').innerHTML = upcoming.length
-        ? upcoming.map(u => `<div style="padding:6px 8px; border-radius:8px; background:var(--panel-bg-strong);">${u}</div>`).join('')
-        : `<div class="empty-state" style="padding:10px;">Belum ada milestone aktif.</div>`;
     }
     function saveVision(v) { state.goals.vision = v; saveState(); }
-    function saveQuote() { state.goals.quoteTitle = goalsQuoteTitle.value; state.goals.quoteSub = goalsQuoteSub.value; saveState(); }
+    function saveQuote() {
+      state.goals.quoteTitle = document.getElementById('goalsQuoteTitle').value;
+      state.goals.quoteSub = document.getElementById('goalsQuoteSub').value;
+      saveState();
+    }
     function openGoalModal() {
       openActionModal('Tambah Milestone Goal', `
         <div class="stack">
           <select class="select" id="mGoalPillar">${state.goals.pillars.map((p,i)=>`<option value="${i}">${p.name}</option>`).join('')}</select>
           <input class="input" id="mGoalTitle" placeholder="Judul milestone..." />
-          <button class="btn btn-primary" onclick="const t=mGoalTitle.value.trim();if(t){state.goals.pillars[Number(mGoalPillar.value)].items.push({title:t,progress:0});saveState();closeActionModal();renderGoals();showToast('Milestone ditambahkan');}">Simpan</button>
+          <button class="btn btn-primary" onclick="submitGoal()">Simpan</button>
         </div>
       `);
     }
+    function submitGoal() {
+      const t = document.getElementById('mGoalTitle').value.trim();
+      if (!t) return;
+      state.goals.pillars[Number(document.getElementById('mGoalPillar').value)].items.push({ title: t, progress: 0 });
+      saveState(); closeActionModal(); renderGoals(); showToast('Milestone ditambahkan');
+    }
 
     /* =========================================================================
-       VI. KEUANGAN + EDITABLE MONTHLY RECURRING BILLS
+       VI. KEUANGAN
        ========================================================================= */
     function renderFinance() {
       document.getElementById('financeMonthLabel').textContent = `Ikhtisar saldo, anggaran, tagihan rutin, dan transaksi • ${MONTHS[state.activeMonth]} 2027`;
@@ -2623,27 +2550,24 @@
       `;
 
       document.getElementById('accountsMiniList').innerHTML = state.finance.accounts.map((a, i) => `
-        <div class="between">
-          <span>${a.name}</span>
-          <span><strong>${formatRp(a.balance)}</strong> <button class="icon-btn" onclick="openAccountModal(${i})">✎</button></span>
-        </div>
+        <div class="between"><span>${a.name}</span><span><strong>${formatRp(a.balance)}</strong> <button class="icon-btn" onclick="openAccountModal(${i})">✎</button></span></div>
       `).join('');
 
-      const inTotal = state.finance.transactions.filter(t => t.type === 'in').reduce((s, t) => s + t.amount, 0);
+      const inTotal = state.finance.transactions.filter(t => t.type === 'in').reduce((s, t) => s + Number(t.amount || 0), 0);
       const maxV = Math.max(inTotal, totalExp, 1);
-      document.getElementById('cashflowBars').innerHTML = ['Bulan Ini'].map(lbl => `
+      document.getElementById('cashflowBars').innerHTML = `
         <div class="bar-group">
           <div class="bar-pair">
-            <div class="bar in" style="height:${inTotal ? Math.max(8, Math.round((inTotal / maxV) * 105)) : 3}px;" title="Masuk: ${formatRp(inTotal)}"></div>
-            <div class="bar out" style="height:${totalExp ? Math.max(8, Math.round((totalExp / maxV) * 105)) : 3}px;" title="Keluar: ${formatRp(totalExp)}"></div>
+            <div class="bar in" style="height:${inTotal ? Math.max(10, Math.round((inTotal / maxV) * 96)) : 4}px;" title="Masuk: ${formatRp(inTotal)}"></div>
+            <div class="bar out" style="height:${totalExp ? Math.max(10, Math.round((totalExp / maxV) * 96)) : 4}px;" title="Keluar: ${formatRp(totalExp)}"></div>
           </div>
-          <span style="font-size:11px; color:var(--ink-muted);">${lbl}</span>
+          <span style="font-size:11px; color:var(--ink-muted);">${MONTHS_SHORT[state.activeMonth]} 2027</span>
         </div>
-      `).join('');
+      `;
 
       document.getElementById('budgetList').innerHTML = state.finance.budgets.length
         ? state.finance.budgets.map((b, bi) => {
-            const spent = state.finance.transactions.filter(t => t.type === 'out' && t.category === b.category).reduce((s, t) => s + t.amount, 0);
+            const spent = state.finance.transactions.filter(t => t.type === 'out' && t.category === b.category).reduce((s, t) => s + Number(t.amount || 0), 0);
             const pct = b.limit ? Math.min(100, Math.round((spent / b.limit) * 100)) : 0;
             return `<div>
               <div class="between" style="font-size:11.5px; margin-bottom:3px;"><strong>${b.category}</strong><span>${formatRp(spent)} / ${formatRp(b.limit)} <button class="icon-btn" onclick="state.finance.budgets.splice(${bi},1);saveState();renderFinance();">🗑</button></span></div>
@@ -2660,13 +2584,13 @@
             <td style="font-weight:700; color:${t.type==='in'?'#3F6A40':'#B6223C'};">${t.type==='in'?'+':'-'} ${formatRp(t.amount)}</td>
             <td><button class="icon-btn" onclick="deleteTx('${t.id}')">🗑</button></td>
           </tr>`).join('')
-        : `<tr><td colspan="6"><div class="empty-state">Belum ada transaksi tercatat. Klik <strong>+ Transaksi</strong> untuk mulai mengisi.</div></td></tr>`;
+        : `<tr><td colspan="6"><div class="empty-state">Belum ada transaksi tercatat.</div></td></tr>`;
 
       const bills = state.finance.recurringBills || [];
       const totalBills = bills.reduce((s, b) => s + Number(b.amount || 0), 0);
       const paidBills = bills.filter(b => b.paid).reduce((s, b) => s + Number(b.amount || 0), 0);
       document.getElementById('billsSummary').innerHTML = bills.length
-        ? `Total: <strong>${formatRp(totalBills)}</strong> • Lunas: <strong>${formatRp(paidBills)}</strong> • Sisa: <strong>${formatRp(totalBills - paidBills)}</strong>`
+        ? `Total: <strong>${formatRp(totalBills)}</strong> • Lunas: <strong>${formatRp(paidBills)}</strong>`
         : 'Tambahkan tagihan rutin yang wajib dibayar setiap bulan.';
 
       document.getElementById('recurringBillsList').innerHTML = bills.length
@@ -2680,27 +2604,16 @@
               <strong style="font-size:12.5px;">${formatRp(b.amount)}</strong>
             </div>
             <div class="between" style="font-size:11px; color:var(--ink-muted);">
-              <span>Jatuh tempo tgl ${b.dueDay} • ${b.category} (${b.account})</span>
+              <span>Tgl ${b.dueDay} • ${b.account}</span>
               <span class="row" style="gap:4px;">
-                <button class="icon-btn" title="Catat ke Transaksi" onclick="logBillToTransaction(${i})">↻ Catat</button>
-                <button class="icon-btn" title="Edit" onclick="openBillModal(${i})">✎</button>
-                <button class="icon-btn" title="Hapus" onclick="deleteBill(${i})">🗑</button>
+                <button class="icon-btn" onclick="logBillToTransaction(${i})">↻ Catat</button>
+                <button class="icon-btn" onclick="openBillModal(${i})">✎</button>
+                <button class="icon-btn" onclick="deleteBill(${i})">🗑</button>
               </span>
             </div>
-            ${b.notes ? `<div style="font-size:11px; font-style:italic; color:var(--ink-soft);">${b.notes}</div>` : ''}
           </div>
         `).join('')
-        : `<div class="empty-state">Belum ada tagihan bulanan. Klik <strong>+ Tagihan</strong> untuk menambahkan.</div>`;
-
-      document.getElementById('savingsGoalsList').innerHTML = state.finance.savings.length
-        ? state.finance.savings.map((s, si) => {
-            const pct = s.target ? Math.min(100, Math.round((s.current / s.target) * 100)) : 0;
-            return `<div>
-              <div class="between" style="font-size:11.5px; margin-bottom:3px;"><strong>${s.name}</strong><span>${pct}% <button class="icon-btn" onclick="state.finance.savings.splice(${si},1);saveState();renderFinance();">🗑</button></span></div>
-              <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
-            </div>`;
-          }).join('')
-        : `<div class="empty-state">Belum ada target tabungan.</div>`;
+        : `<div class="empty-state">Belum ada tagihan bulanan.</div>`;
     }
 
     function openBillModal(editIdx) {
@@ -2708,16 +2621,12 @@
       const b = hasIdx ? state.finance.recurringBills[editIdx] : null;
       openActionModal(hasIdx ? 'Edit Tagihan Bulanan' : 'Tambah Tagihan Bulanan', `
         <div class="stack">
-          <input class="input" id="mBillName" placeholder="Nama tagihan (mis. Paket Data / Kos / Spotify)" value="${b ? b.name : ''}" />
+          <input class="input" id="mBillName" placeholder="Nama tagihan..." value="${b ? b.name : ''}" />
           <div class="grid-2">
             <input class="input" type="number" id="mBillAmount" placeholder="Nominal (Rp)" value="${b ? b.amount : ''}" />
-            <input class="input" type="number" min="1" max="31" id="mBillDay" placeholder="Tgl jatuh tempo (1-31)" value="${b ? b.dueDay : 1}" />
+            <input class="input" type="number" min="1" max="31" id="mBillDay" placeholder="Tgl (1-31)" value="${b ? b.dueDay : 1}" />
           </div>
-          <div class="grid-2">
-            <input class="input" id="mBillCat" placeholder="Kategori (mis. Tagihan)" value="${b ? b.category : 'Tagihan'}" />
-            <select class="select" id="mBillAcc">${state.finance.accounts.map(a => `<option value="${a.name}" ${b?.account===a.name?'selected':''}>${a.name}</option>`).join('')}</select>
-          </div>
-          <input class="input" id="mBillNotes" placeholder="Catatan (opsional)" value="${b ? (b.notes || '') : ''}" />
+          <select class="select" id="mBillAcc">${state.finance.accounts.map(a => `<option value="${a.name}" ${b && b.account===a.name?'selected':''}>${a.name}</option>`).join('')}</select>
           <button class="btn btn-primary" onclick="submitBillModal(${hasIdx ? editIdx : -1})">Simpan Tagihan</button>
         </div>
       `);
@@ -2728,12 +2637,9 @@
       if (!name) return;
       const obj = {
         id: editIdx >= 0 ? state.finance.recurringBills[editIdx].id : 'b' + Date.now(),
-        name,
-        amount,
+        name, amount,
         dueDay: Math.max(1, Math.min(31, Number(document.getElementById('mBillDay').value || 1))),
-        category: document.getElementById('mBillCat').value.trim() || 'Tagihan',
         account: document.getElementById('mBillAcc').value,
-        notes: document.getElementById('mBillNotes').value.trim(),
         paid: editIdx >= 0 ? state.finance.recurringBills[editIdx].paid : false
       };
       if (editIdx >= 0) state.finance.recurringBills[editIdx] = obj;
@@ -2746,15 +2652,7 @@
       const b = state.finance.recurringBills[i];
       if (!b) return;
       const today = `2027-${String(state.activeMonth + 1).padStart(2, '0')}-${String(b.dueDay).padStart(2, '0')}`;
-      state.finance.transactions.unshift({
-        id: 'tx' + Date.now(),
-        date: today,
-        desc: `Tagihan: ${b.name}`,
-        category: b.category,
-        account: b.account,
-        type: 'out',
-        amount: b.amount
-      });
+      state.finance.transactions.unshift({ id: 'tx' + Date.now(), date: today, desc: `Tagihan: ${b.name}`, category: 'Tagihan', account: b.account, type: 'out', amount: b.amount });
       const acc = state.finance.accounts.find(a => a.name === b.account);
       if (acc) acc.balance -= b.amount;
       b.paid = true;
@@ -2765,13 +2663,13 @@
       openActionModal('Tambah Transaksi', `
         <div class="stack">
           <select class="select" id="mTxType"><option value="out">Pengeluaran</option><option value="in">Pemasukan</option></select>
-          <input class="input" id="mTxDesc" placeholder="Deskripsi transaksi..." />
+          <input class="input" id="mTxDesc" placeholder="Deskripsi..." />
           <div class="grid-2">
             <input class="input" type="number" id="mTxAmount" placeholder="Nominal (Rp)" />
             <input class="input" type="date" id="mTxDate" value="2027-01-02" />
           </div>
           <div class="grid-2">
-            <input class="input" id="mTxCat" placeholder="Kategori (mis. Makan)" value="Makan & Jajan" />
+            <input class="input" id="mTxCat" placeholder="Kategori" value="Makan & Jajan" />
             <select class="select" id="mTxAcc">${state.finance.accounts.map(a => `<option value="${a.id}">${a.name}</option>`).join('')}</select>
           </div>
           <button class="btn btn-primary" onclick="submitTxModal()">Simpan</button>
@@ -2804,30 +2702,33 @@
         <div class="stack">
           <input class="input" id="mAccName" placeholder="Nama akun" value="${a ? a.name : ''}" />
           <input class="input" type="number" id="mAccBal" placeholder="Saldo (Rp)" value="${a ? a.balance : 0}" />
-          <button class="btn btn-primary" onclick="const n=mAccName.value.trim(),b=Number(mAccBal.value||0);if(n){${has ? `state.finance.accounts[${editIdx}].name=n;state.finance.accounts[${editIdx}].balance=b;` : `state.finance.accounts.push({id:'a'+Date.now(),name:n,balance:b});`}saveState();closeActionModal();renderFinance();renderDashboard();showToast('Akun disimpan');}">Simpan</button>
+          <button class="btn btn-primary" onclick="submitAccountModal(${has ? editIdx : -1})">Simpan</button>
         </div>
       `);
+    }
+    function submitAccountModal(editIdx) {
+      const n = document.getElementById('mAccName').value.trim();
+      const b = Number(document.getElementById('mAccBal').value || 0);
+      if (!n) return;
+      if (editIdx >= 0) { state.finance.accounts[editIdx].name = n; state.finance.accounts[editIdx].balance = b; }
+      else state.finance.accounts.push({ id: 'a' + Date.now(), name: n, balance: b });
+      saveState(); closeActionModal(); renderFinance(); renderDashboard(); showToast('Akun disimpan');
     }
     function openBudgetModal() {
       openActionModal('Tambah Anggaran Kategori', `
         <div class="stack">
           <input class="input" id="mBudCat" placeholder="Nama kategori..." />
           <input class="input" type="number" id="mBudLim" placeholder="Batas anggaran (Rp)" />
-          <button class="btn btn-primary" onclick="const c=mBudCat.value.trim(),l=Number(mBudLim.value||0);if(c&&l){state.finance.budgets.push({category:c,limit:l});saveState();closeActionModal();renderFinance();showToast('Anggaran ditambahkan');}">Simpan</button>
+          <button class="btn btn-primary" onclick="submitBudgetModal()">Simpan</button>
         </div>
       `);
     }
-    function openSavingModal() {
-      openActionModal('Tambah Target Tabungan', `
-        <div class="stack">
-          <input class="input" id="mSavName" placeholder="Nama target..." />
-          <div class="grid-2">
-            <input class="input" type="number" id="mSavCur" placeholder="Terkumpul (Rp)" value="0" />
-            <input class="input" type="number" id="mSavTar" placeholder="Target (Rp)" />
-          </div>
-          <button class="btn btn-primary" onclick="const n=mSavName.value.trim(),c=Number(mSavCur.value||0),t=Number(mSavTar.value||0);if(n&&t){state.finance.savings.push({name:n,current:c,target:t});saveState();closeActionModal();renderFinance();showToast('Target tabungan ditambahkan');}">Simpan</button>
-        </div>
-      `);
+    function submitBudgetModal() {
+      const c = document.getElementById('mBudCat').value.trim();
+      const l = Number(document.getElementById('mBudLim').value || 0);
+      if (!c || !l) return;
+      state.finance.budgets.push({ category: c, limit: l });
+      saveState(); closeActionModal(); renderFinance(); showToast('Anggaran ditambahkan');
     }
 
     /* =========================================================================
@@ -2860,7 +2761,6 @@
       document.getElementById('symPainChips').innerHTML = SYM_PAIN.map(s => `<button class="chip ${log.symptoms.includes(s)?'selected':''}" onclick="toggleArr(state.period.todayLog.symptoms,'${s}');saveState();renderPeriod();">${s}</button>`).join('');
       document.getElementById('symDigestChips').innerHTML = SYM_DIGEST.map(s => `<button class="chip ${log.symptoms.includes(s)?'selected':''}" onclick="toggleArr(state.period.todayLog.symptoms,'${s}');saveState();renderPeriod();">${s}</button>`).join('');
       document.getElementById('symEnergyChips').innerHTML = SYM_ENERGY.map(s => `<button class="chip ${log.symptoms.includes(s)?'selected':''}" onclick="toggleArr(state.period.todayLog.symptoms,'${s}');saveState();renderPeriod();">${s}</button>`).join('');
-      document.getElementById('symOtherChips').innerHTML = SYM_OTHER.map(s => `<button class="chip ${log.symptoms.includes(s)?'selected':''}" onclick="toggleArr(state.period.todayLog.symptoms,'${s}');saveState();renderPeriod();">${s}</button>`).join('');
       document.getElementById('logNotes').value = log.notes || '';
 
       document.getElementById('periodHistoryBody').innerHTML = state.period.history.length
@@ -2869,10 +2769,7 @@
     }
     function toggleArr(arr, val) { const i = arr.indexOf(val); i >= 0 ? arr.splice(i, 1) : arr.push(val); }
     function setPhaseTab(t, el) { currentPhaseRecTab = t; document.querySelectorAll('#phaseRecTabs .pill').forEach(p => p.classList.remove('active')); el.classList.add('active'); renderPeriod(); }
-    function savePeriodLog() {
-      state.period.todayLog.notes = document.getElementById('logNotes').value;
-      saveState(); showToast('Log harian siklus tersimpan');
-    }
+    function savePeriodLog() { state.period.todayLog.notes = document.getElementById('logNotes').value; saveState(); showToast('Log harian siklus tersimpan'); }
     function togglePeriodSync(v) { state.period.syncToCalendar = v; saveState(); renderCalendar(); }
     function startPeriodToday() {
       state.period.lastStart = '2027-01-02';
@@ -2887,9 +2784,15 @@
             <div><div class="card-kicker">Panjang Siklus (hari)</div><input class="input" type="number" id="mCycLen" value="${state.period.cycleLen}" /></div>
             <div><div class="card-kicker">Durasi Haid (hari)</div><input class="input" type="number" id="mPerLen" value="${state.period.periodLen}" /></div>
           </div>
-          <button class="btn btn-primary" onclick="state.period.lastStart=mCycStart.value;state.period.cycleLen=Number(mCycLen.value)||28;state.period.periodLen=Number(mPerLen.value)||5;saveState();closeActionModal();renderPeriod();renderProfile();renderCalendar();renderDashboard();showToast('Siklus diperbarui');">Simpan</button>
+          <button class="btn btn-primary" onclick="submitCycleSettings()">Simpan</button>
         </div>
       `);
+    }
+    function submitCycleSettings() {
+      state.period.lastStart = document.getElementById('mCycStart').value;
+      state.period.cycleLen = Number(document.getElementById('mCycLen').value) || 28;
+      state.period.periodLen = Number(document.getElementById('mPerLen').value) || 5;
+      saveState(); closeActionModal(); renderPeriod(); renderProfile(); renderCalendar(); renderDashboard(); showToast('Siklus diperbarui');
     }
 
     /* =========================================================================
@@ -2904,10 +2807,10 @@
       document.getElementById('reviewStars').innerHTML = [1,2,3,4,5].map(n =>
         `<button style="border:none;background:none;font-size:19px;color:${n<=state.review.score?'#C9983A':'rgba(130,120,110,0.3)'};" onclick="state.review.score=${n};saveState();renderReview();">★</button>`
       ).join('');
-      document.getElementById('reviewHighlight').value = state.review.highlight;
-      document.getElementById('revGood').value = state.review.good;
-      document.getElementById('revChallenge').value = state.review.challenge;
-      document.getElementById('revNext').value = state.review.next;
+      document.getElementById('reviewHighlight').value = state.review.highlight || '';
+      document.getElementById('revGood').value = state.review.good || '';
+      document.getElementById('revChallenge').value = state.review.challenge || '';
+      document.getElementById('revNext').value = state.review.next || '';
 
       const doneTodos = state.todos.filter(t => t.done).length;
       document.getElementById('annualStatsList').innerHTML = `
@@ -2937,8 +2840,11 @@
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
       r.onload = () => {
-        try { state = Object.assign(structuredClone(defaultState), JSON.parse(r.result)); saveState(); initApp(); showToast('Data dipulihkan'); }
-        catch { showToast('Format JSON tidak valid'); }
+        try {
+          const parsed = JSON.parse(r.result);
+          state = { ...cloneObj(defaultState), ...parsed };
+          saveState(); initApp(); showToast('Data dipulihkan');
+        } catch (err) { showToast('Format JSON tidak valid'); }
       };
       r.readAsText(f);
     }
@@ -2947,9 +2853,16 @@
         <p style="font-size:12.5px; color:var(--ink-soft); margin-bottom:14px;">Semua data akan dikosongkan kembali ke kondisi awal.</p>
         <div class="row" style="justify-content:flex-end;">
           <button class="btn btn-sm" onclick="closeActionModal()">Batal</button>
-          <button class="btn btn-danger btn-sm" onclick="localStorage.removeItem(STORAGE_KEY);state=structuredClone(defaultState);closeActionModal();initApp();showToast('Semua data dikosongkan');">Ya, Reset</button>
+          <button class="btn btn-danger btn-sm" onclick="performReset()">Ya, Reset</button>
         </div>
       `);
+    }
+    function performReset() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = cloneObj(defaultState);
+      closeActionModal();
+      initApp();
+      showToast('Semua data dikosongkan');
     }
 
     /* =========================================================================
@@ -2972,17 +2885,20 @@
       renderProfile(); renderDashboard(); renderTodo(); renderWeekly();
       renderCalendar(); renderGoals(); renderFinance(); renderPeriod(); renderReview();
     }
+
     function initApp() {
       applySettings();
       renderMonthRail();
       renderAll();
       switchSection(state.activeSection || 'dashboard');
-      document.addEventListener('click', (e) => {
-        if (e.target.closest('button, .nav-btn, .month-tab, .pill, .chip, .swatch, .habit-dot, .cal-cell, input[type="checkbox"], input[type="radio"]')) {
-          playClickSound();
-        }
-      }, true);
     }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button, .nav-btn, .month-tab, .pill, .chip, .swatch, .cal-cell, input[type="checkbox"]')) {
+        playClickSound();
+      }
+    }, true);
+
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
