@@ -114,6 +114,12 @@
       --divider-color: rgba(255, 255, 255, 0.25);
     }
 
+    /* Large Sidebar Icons */
+    [data-large-icons="true"] .nav-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
     /* Reduce Motion */
     [data-reduce-motion="true"] *,
     [data-reduce-motion="true"] *::before,
@@ -170,7 +176,7 @@
       overflow: hidden;
     }
 
-    /* Compact Left Sidebar (Fits 720px–900px comfortably) */
+    /* Compact Left Sidebar */
     .sidebar {
       width: 240px;
       height: 100vh;
@@ -274,7 +280,7 @@
       text-align: left;
       transition: all 0.15s ease;
     }
-    .nav-btn svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.85; }
+    .nav-btn svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.85; transition: width 0.15s, height 0.15s; }
     .nav-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
     .nav-btn.active {
       background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.94), rgba(var(--accent-rgb), 0.68));
@@ -314,7 +320,7 @@
       height: 100vh;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 20px 24px 36px;
+      padding: 20px 24px 40px;
     }
 
     .section-view { display: none; animation: fadeIn 0.24s ease; }
@@ -586,13 +592,71 @@
     .chip.selected { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
 
     /* Calendar Grid */
+    #sec-calendar.active {
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - 44px);
+    }
+    #sec-calendar .layout-aside {
+      flex: 1;
+      align-items: stretch;
+      min-height: 540px;
+    }
+    .cal-main-card {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      overflow-x: auto;
+    }
     .calendar-sheet {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 520px;
       display: grid;
-      grid-template-columns: 26px repeat(7, minmax(0, 1fr));
+      grid-template-columns: 28px repeat(7, minmax(0, 1fr));
+      grid-template-rows: auto repeat(6, minmax(84px, 1fr));
       border: 1px solid var(--divider-color);
       border-radius: 10px;
       overflow: hidden;
       background: var(--panel-bg-strong);
+    }
+    .cal-head {
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--divider-color);
+      border-right: 1px solid var(--divider-color);
+      background: rgba(var(--accent-rgb), 0.06);
+    }
+    .cal-week-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--divider-color);
+      border-right: 1px solid var(--divider-color);
+      background: rgba(var(--accent-rgb), 0.03);
+    }
+    .cal-cell {
+      height: 100%;
+      min-height: 84px;
+      padding: 6px;
+      border-bottom: 1px solid var(--divider-color);
+      border-right: 1px solid var(--divider-color);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+      transition: filter 0.14s ease;
     }
     .cal-head {
       padding: 7px 4px;
@@ -701,6 +765,41 @@
       background: linear-gradient(135deg, rgba(40, 35, 34, 0.85), rgba(75, 30, 35, 0.25));
     }
 
+    /* Pomodoro Display */
+    .pomo-display {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      text-align: center;
+      margin: 10px 0 6px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Floating Mini Pomodoro Pill */
+    .pomo-floating-pill {
+      position: fixed;
+      bottom: 18px;
+      right: 42px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--sidebar-bg);
+      color: #F5F0E8;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      z-index: 90;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pomo-floating-pill.show { display: flex; }
+
     /* =========================================================================
        4. FLOATING GLASSMORPHIC MODALS & SETTINGS
        ========================================================================= */
@@ -772,7 +871,7 @@
     }
     .swatch-rainbow input[type="color"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
 
-    /* Profile Card (Strictly Banner, Avatar, Full Name, Username, Campus, Age) */
+    /* Profile Card (STRICTLY Banner, Avatar, Full Name, Username, Campus, Age) */
     .profile-card {
       border-radius: 16px;
       overflow: hidden;
@@ -835,7 +934,7 @@
     }
   </style>
 </head>
-<body data-theme="light" data-panel-style="glass" data-row-dividers="true" data-typeface="playfair" data-reduce-motion="false" data-high-contrast="false">
+<body data-theme="light" data-panel-style="glass" data-row-dividers="true" data-typeface="playfair" data-reduce-motion="false" data-high-contrast="false" data-large-icons="false">
 
   <div class="app-shell">
     <!-- ================= LEFT COMPACT SIDEBAR (NO THEME BUTTONS) ================= -->
@@ -928,6 +1027,7 @@
           </div>
         </div>
 
+        <!-- RESTORED: Focus + Ringkasan Keuangan + Status Period Tracker -->
         <div class="grid-3" style="margin-bottom:var(--density-gap);">
           <div class="glass-card accent-tint">
             <div class="card-kicker">Fokus Utama Hari Ini</div>
@@ -940,16 +1040,17 @@
               <strong style="font-family:var(--font-display); font-size:19px;" id="dashTotalSaldo">Rp 0</strong>
             </div>
             <div class="between">
-              <span style="font-size:12px; color:var(--ink-soft);">Pengeluaran</span>
+              <span style="font-size:12px; color:var(--ink-soft);">Total Pengeluaran</span>
               <strong style="font-size:14px; color:#B6223C;" id="dashTotalExpense">Rp 0</strong>
             </div>
             <button class="btn btn-sm" style="margin-top:10px;" onclick="switchSection('finance')">Kelola Keuangan →</button>
           </div>
           <div class="glass-card blush-tint">
-            <div class="card-kicker">Status Siklus Harian</div>
+            <div class="card-kicker">Status Period Tracker</div>
             <div style="font-family:var(--font-display); font-size:18px; font-weight:700;" id="dashPhaseTitle">Belum Diatur</div>
             <div style="font-size:12px; color:var(--ink-soft); margin-top:4px;" id="dashPhaseTip">Atur tanggal mulai haid di Period Tracker untuk mulai memantau.</div>
-            <button class="btn btn-sm" style="margin-top:10px;" onclick="switchSection('period')">Buka Period Tracker →</button>
+            <div style="font-size:11px; color:var(--ink-muted); margin-top:4px;" id="dashNextCycle"></div>
+            <button class="btn btn-sm" style="margin-top:8px;" onclick="switchSection('period')">Buka Period Tracker →</button>
           </div>
         </div>
 
@@ -961,10 +1062,32 @@
             </div>
             <div id="dashTodoList" class="stack" style="gap:7px;"></div>
           </div>
-          <div class="glass-card">
-            <div class="card-title">Mood Pulse Hari Ini</div>
-            <div class="chip-group" id="dashMoodChips"></div>
+
+          <!-- EDITABLE POMODORO TIMER WIDGET (30m Fokus / 10m Istirahat) -->
+          <div class="glass-card accent-tint">
+            <div class="card-title" style="margin-bottom:6px;">
+              <span>Pomodoro Fokus</span>
+              <button class="btn btn-sm" onclick="openPomoSettingsModal()">✎ Edit Durasi</button>
+            </div>
+            <div class="row" style="justify-content:center; margin-bottom:6px;">
+              <button class="pill active" id="pomoTabFocus" onclick="switchPomoMode('focus')">Fokus (<span id="pomoFocusLbl">30</span>m)</button>
+              <button class="pill" id="pomoTabBreak" onclick="switchPomoMode('break')">Istirahat (<span id="pomoBreakLbl">10</span>m)</button>
+            </div>
+            <div class="pomo-display" id="pomoTimeDisplay">30:00</div>
+            <div style="text-align:center; font-size:11.5px; color:var(--ink-soft); margin-bottom:10px;" id="pomoLinkedTaskLabel">
+              Tidak ada tugas tertaut • Sesi hari ini: <strong>0</strong>
+            </div>
+            <div class="row" style="justify-content:center; gap:8px;">
+              <button class="btn btn-primary btn-sm" id="pomoStartBtn" onclick="togglePomoTimer()">▶ Mulai</button>
+              <button class="btn btn-sm" onclick="resetPomoTimer()">↺ Reset</button>
+              <button class="btn btn-sm" id="pomoClearTaskBtn" style="display:none;" onclick="clearPomoLinkedTask()">✕ Lepas Tugas</button>
+            </div>
           </div>
+        </div>
+
+        <div class="glass-card" style="margin-top:var(--density-gap);">
+          <div class="card-title">Mood Pulse Hari Ini</div>
+          <div class="chip-group" id="dashMoodChips"></div>
         </div>
       </section>
 
@@ -973,7 +1096,7 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">II · To-Do List ✦</h1>
-            <div class="page-kicker">Manajemen tugas harian, prioritas, dan kategori • Tersinkron ke Arsip</div>
+            <div class="page-kicker">Manajemen tugas harian, prioritas, kategori &amp; Pomodoro per tugas • Tersinkron ke Arsip</div>
           </div>
           <div class="header-actions">
             <button class="btn btn-primary btn-sm" onclick="openTodoModal()">+ Tugas Baru</button>
@@ -988,7 +1111,15 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th style="width:36px;">✓</th><th>Tugas</th><th>Kategori</th><th>Jatuh Tempo</th><th>Prioritas</th><th style="width:110px;">Aksi</th></tr>
+                <tr>
+                  <th style="width:36px;">✓</th>
+                  <th>Tugas</th>
+                  <th>Kategori</th>
+                  <th>Jatuh Tempo</th>
+                  <th>Prioritas</th>
+                  <th>Pomodoro</th>
+                  <th style="width:145px;">Aksi</th>
+                </tr>
               </thead>
               <tbody id="todoTableBody"></tbody>
             </table>
@@ -1071,11 +1202,11 @@
         </div>
 
         <div class="layout-aside">
-          <div class="glass-card" style="padding:10px; overflow-x:auto;">
+          <div class="glass-card cal-main-card">
             <div class="calendar-sheet" id="calendarGrid"></div>
           </div>
 
-          <aside class="stack">
+          <aside class="stack" style="height:100%;">
             <div class="glass-card">
               <div class="card-kicker">Fokus Bulan Ini</div>
               <textarea class="textarea" id="calMonthFocus" style="min-height:54px; font-style:italic;" placeholder="Tulis fokus bulan ini..." oninput="saveMonthMeta('focus', this.value)"></textarea>
@@ -1302,7 +1433,9 @@
             <div style="font-size:11px; color:var(--ink-soft); margin:3px 0;">Pencernaan &amp; Tubuh:</div>
             <div class="chip-group" style="margin-bottom:6px;" id="symDigestChips"></div>
             <div style="font-size:11px; color:var(--ink-soft); margin:3px 0;">Energi &amp; Tidur:</div>
-            <div class="chip-group" style="margin-bottom:8px;" id="symEnergyChips"></div>
+            <div class="chip-group" style="margin-bottom:6px;" id="symEnergyChips"></div>
+            <div style="font-size:11px; color:var(--ink-soft); margin:3px 0;">Lainnya:</div>
+            <div class="chip-group" style="margin-bottom:8px;" id="symOtherChips"></div>
 
             <div class="card-kicker">Catatan Detail</div>
             <textarea class="textarea" id="logNotes" style="min-height:50px;" placeholder="Catatan tambahan hari ini..."></textarea>
@@ -1335,7 +1468,7 @@
         </div>
       </section>
 
-      <!-- VIII. REVIEW & BACKUP (NO RIGHT COLUMN) -->
+      <!-- VIII. REVIEW & BACKUP (CLEAN 2-COLUMN, NO RIGHT COLUMN) -->
       <section class="section-view" id="sec-review">
         <div class="page-header">
           <div>
@@ -1442,7 +1575,7 @@
             <label class="swatch swatch-rainbow" title="Custom Hex"><input type="color" onchange="setAccent(this.value)" /></label>
             <div class="swatch" style="background:#4B1E23;" data-sw="#4B1E23" title="Merlot" onclick="setAccent('#4B1E23')"></div>
             <div class="swatch" style="background:#6B6F4E;" data-sw="#6B6F4E" title="Olive" onclick="setAccent('#6B6F4E')"></div>
-            <div class="swatch" style="background:#1C2430;" data-sw="#1C2430" title="Midnight" onclick="setAccent('#1C2430')"></div>
+            <div class="swatch" style="background:#1C2430;" data-sw="#1C2430" title="Midnight Blue" onclick="setAccent('#1C2430')"></div>
             <div class="swatch" style="background:#8A5A2B;" data-sw="#8A5A2B" title="Tobacco" onclick="setAccent('#8A5A2B')"></div>
             <div class="swatch" style="background:#E8818B;" data-sw="#E8818B" title="Blush" onclick="setAccent('#E8818B')"></div>
             <div class="swatch" style="background:#121212;" data-sw="#121212" title="Graphite" onclick="setAccent('#121212')"></div>
@@ -1450,11 +1583,11 @@
 
           <div class="grid-2" style="margin-bottom:12px;">
             <div>
-              <div class="between"><div class="card-kicker">Kepadatan (Density)</div><span class="pill" id="densityValPill" style="padding:1px 6px; font-size:10px;">16px</span></div>
+              <div class="between"><div class="card-kicker">Kepadatan Tata Letak</div><span class="pill" id="densityValPill" style="padding:1px 6px; font-size:10px;">16px</span></div>
               <input type="range" min="10" max="22" value="16" id="densitySlider" style="width:100%;" oninput="setDensity(this.value)" />
             </div>
             <div>
-              <div class="between"><div class="card-kicker">Sudut Kartu (Radius)</div><span class="pill" id="radiusValPill" style="padding:1px 6px; font-size:10px;">14px</span></div>
+              <div class="between"><div class="card-kicker">Sudut Kartu</div><span class="pill" id="radiusValPill" style="padding:1px 6px; font-size:10px;">14px</span></div>
               <input type="range" min="4" max="24" value="14" id="radiusSlider" style="width:100%;" oninput="setRadius(this.value)" />
             </div>
           </div>
@@ -1482,6 +1615,8 @@
               <label class="between"><span>Kurangi Animasi</span><span class="switch"><input type="checkbox" id="optReduceMotion" onchange="toggleSettingFlag('reduceMotion', this.checked)"><span class="slider-round"></span></span></label>
               <label class="between"><span>Garis Tepi Tegas</span><span class="switch"><input type="checkbox" id="optHighContrast" onchange="toggleSettingFlag('highContrast', this.checked)"><span class="slider-round"></span></span></label>
               <label class="between"><span>Tampilkan Pembatas Baris</span><span class="switch"><input type="checkbox" id="optRowDividers" checked onchange="toggleSettingFlag('rowDividers', this.checked)"><span class="slider-round"></span></span></label>
+              <label class="between"><span>Ikon Sidebar Besar</span><span class="switch"><input type="checkbox" id="optLargeIcons" onchange="toggleSettingFlag('largeIcons', this.checked)"><span class="slider-round"></span></span></label>
+              <label class="between"><span>Efek Suara (Sound Effects)</span><span class="switch"><input type="checkbox" id="optSoundEffects" checked onchange="toggleSettingFlag('soundEffects', this.checked)"><span class="slider-round"></span></span></label>
             </div>
             <div class="glass-card" style="padding:10px; display:flex; flex-direction:column; justify-content:space-between;">
               <div class="card-kicker">Live Preview</div>
@@ -1491,7 +1626,7 @@
           </div>
         </div>
 
-        <!-- PROFIL TAB -->
+        <!-- PROFIL TAB (STRICTLY Banner, Avatar, Nama Lengkap, Username, Nama Kampus, Umur) -->
         <div class="settings-pane" id="spane-profil">
           <h2 style="font-family:var(--font-display); font-size:20px; margin-bottom:10px;">Pengaturan Profil</h2>
           <div class="profile-card">
@@ -1561,8 +1696,18 @@
 
   <div class="toast" id="toast">Tersimpan</div>
 
+  <!-- FLOATING MINI POMODORO PILL (shown when running on tabs II-VIII) -->
+  <div class="pomo-floating-pill" id="pomoFloatingPill">
+    <span id="pomoFloatIcon">🍅</span>
+    <span id="pomoFloatText" style="font-variant-numeric:tabular-nums;">30:00</span>
+    <span id="pomoFloatTask" style="max-width:130px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; opacity:0.85;"></span>
+    <button class="icon-btn" style="color:#F5F0E8; background:rgba(255,255,255,0.14); border-color:transparent;" id="pomoFloatToggle" title="Pause/Resume" onclick="togglePomoTimer()">⏸</button>
+    <button class="icon-btn" style="color:#F5F0E8; background:rgba(255,255,255,0.14); border-color:transparent;" title="Reset" onclick="resetPomoTimer()">↺</button>
+    <button class="icon-btn" style="color:#F5F0E8; background:rgba(255,255,255,0.14); border-color:transparent;" title="Buka Dasbor" onclick="switchSection('dashboard')">↗</button>
+  </div>
+
   <script>
-    const STORAGE_KEY = 'life_planner_2027_blank_v2';
+    const STORAGE_KEY = 'life_planner_2027_final_v3';
     const MONTHS = ['JANUARI','FEBRUARI','MARET','APRIL','MEI','JUNI','JULI','AGUSTUS','SEPTEMBER','OKTOBER','NOVEMBER','DESEMBER'];
     const MONTHS_SHORT = ['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGU','SEP','OKT','NOV','DES'];
     const MOOD_LIST = ['Pretty Good','Tenang','Low Energy','Sensitif/Irritable','Cemas','Mood Swing','Lelah','Sedih'];
@@ -1570,11 +1715,12 @@
     const SYM_PAIN = ['Kram Perut Ringan','Kram Punggung','Sakit Pinggang','Sakit Kepala/Migrain','Nyeri Payudara'];
     const SYM_DIGEST = ['Kembung','Mual Ringan','Sembelit','Diare'];
     const SYM_ENERGY = ['Lelah/Fatigue','Mengantuk','Insomnia','Lemas','Pusing/Kliyengan'];
+    const SYM_OTHER = ['Jerawat','Nafsu Makan Naik','Kedinginan','Pegel Otot','Kulit Kering'];
 
     // Indonesian 2027 National Holidays (toggleable)
     const ID_HOLIDAYS_2027 = [
       { date: '2027-01-01', title: 'Tahun Baru Masehi', emoji: '🎉', type: 'holiday' },
-      { date: '2027-01-06', title: 'Isra Mikraj', emoji: '🕌', type: 'holiday' },
+      { date: '2027-01-23', title: 'Isra Mikraj', emoji: '🕌', type: 'holiday' },
       { date: '2027-02-06', title: 'Tahun Baru Imlek', emoji: '🧧', type: 'holiday' },
       { date: '2027-03-08', title: 'Hari Raya Nyepi', emoji: '🌸', type: 'holiday' },
       { date: '2027-03-10', title: 'Idul Fitri 1448H', emoji: '🌙', type: 'holiday' },
@@ -1631,7 +1777,9 @@
         typeface: 'playfair',
         reduceMotion: false,
         highContrast: false,
-        rowDividers: true
+        rowDividers: true,
+        largeIcons: false,
+        soundEffects: true
       },
       profile: {
         fullName: 'Agnes Gabriela',
@@ -1642,6 +1790,14 @@
         banner: ''
       },
       dashboard: { focus: '', mood: '' },
+      pomodoro: {
+        focusMin: 30,
+        breakMin: 10,
+        mode: 'focus',
+        secondsLeft: 30 * 60,
+        linkedTaskId: null,
+        sessionsToday: 0
+      },
       todos: [],
       weekly: {
         top3: [{ text: '', done: false }, { text: '', done: false }, { text: '', done: false }],
@@ -1691,15 +1847,82 @@
     let state = loadState();
     let currentPhaseRecTab = 'food';
     let todoFilter = 'Semua';
+    let pomoInterval = null;
+    let pomoRunning = false;
+    let pomoPausedAt = null;
+    let pomoPauseWarned = false;
+    let pomoPauseCheckInterval = null;
+    let sharedAudioCtx = null;
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
-        return Object.assign(structuredClone(defaultState), JSON.parse(raw));
-      } catch {
-        return structuredClone(defaultState);
+    function getAudioCtx() {
+      if (!sharedAudioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) sharedAudioCtx = new AC();
       }
+      if (sharedAudioCtx && sharedAudioCtx.state === 'suspended') {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+      return sharedAudioCtx;
+    }
+
+    function playClickSound() {
+      if (!state?.settings?.soundEffects) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(640, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(380, ctx.currentTime + 0.045);
+        gain.gain.setValueAtTime(0.05, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.055);
+      } catch { /* ignore */ }
+    }
+
+    function playSuccessChime() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const t = ctx.currentTime + idx * 0.14;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.14, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.58);
+        });
+      } catch { /* ignore */ }
+    }
+
+    function playPauseWarningSound() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        [440, 349.23, 440].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const t = ctx.currentTime + idx * 0.22;
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.12, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.3);
+        });
+      } catch { /* ignore */ }
+    }
     }
 
     function saveState() {
@@ -1741,6 +1964,7 @@
       document.body.setAttribute('data-reduce-motion', String(s.reduceMotion));
       document.body.setAttribute('data-high-contrast', String(s.highContrast));
       document.body.setAttribute('data-row-dividers', String(s.rowDividers));
+      document.body.setAttribute('data-large-icons', String(!!s.largeIcons));
 
       document.documentElement.style.setProperty('--accent', s.accent);
       document.documentElement.style.setProperty('--accent-rgb', hexToRgb(s.accent));
@@ -1758,6 +1982,9 @@
       document.getElementById('optReduceMotion').checked = s.reduceMotion;
       document.getElementById('optHighContrast').checked = s.highContrast;
       document.getElementById('optRowDividers').checked = s.rowDividers;
+      document.getElementById('optLargeIcons').checked = !!s.largeIcons;
+      const se = document.getElementById('optSoundEffects');
+      if (se) se.checked = s.soundEffects !== false;
     }
 
     function setThemeMode(m) { state.settings.themeMode = m; saveState(); applySettings(); }
@@ -1778,6 +2005,7 @@
       document.getElementById('sidebar').classList.remove('open');
       saveState();
       renderAll();
+      updatePomoUI();
     }
     function toggleMobileSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
 
@@ -1844,25 +2072,31 @@
     }
 
     /* =========================================================================
-       I. DASBOR
+       I. DASBOR HARI INI (RESTORED KEUANGAN + PERIOD + POMODORO)
        ========================================================================= */
     function renderDashboard() {
       const first = (state.profile.fullName || 'Agnes').split(' ')[0];
       document.getElementById('dashGreeting').textContent = `Selamat Datang, ${first} ✦`;
       document.getElementById('dashFocusInput').value = state.dashboard.focus;
 
+      // Restored Ringkasan Keuangan card
       const totalSaldo = state.finance.accounts.reduce((a, b) => a + Number(b.balance || 0), 0);
       const totalExp = state.finance.transactions.filter(t => t.type === 'out').reduce((a, b) => a + Number(b.amount || 0), 0);
       document.getElementById('dashTotalSaldo').textContent = formatRp(totalSaldo);
       document.getElementById('dashTotalExpense').textContent = formatRp(totalExp);
 
+      // Restored Status Period Tracker card
       const cInfo = getCycleInfoForDate('2027-01-02');
       if (cInfo) {
         document.getElementById('dashPhaseTitle').textContent = `${cInfo.phase} • Hari ${cInfo.dayInCycle}`;
         document.getElementById('dashPhaseTip').textContent = PHASE_RECS[cInfo.phase].food[0];
+        const nextD = new Date(state.period.lastStart + 'T00:00:00');
+        nextD.setDate(nextD.getDate() + Number(state.period.cycleLen || 28));
+        document.getElementById('dashNextCycle').textContent = `Estimasi berikutnya: ${nextD.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })}`;
       } else {
         document.getElementById('dashPhaseTitle').textContent = 'Belum Diatur';
         document.getElementById('dashPhaseTip').textContent = 'Klik Period Tracker untuk mulai mencatat siklusmu.';
+        document.getElementById('dashNextCycle').textContent = '';
       }
 
       const list = state.todos.slice(0, 5);
@@ -1877,12 +2111,195 @@
       document.getElementById('dashMoodChips').innerHTML = MOOD_LIST.map(m =>
         `<button class="chip ${state.dashboard.mood === m ? 'selected' : ''}" onclick="setDashMood('${m}')">${m}</button>`
       ).join('');
+      updatePomoUI();
     }
     function saveDashFocus(v) { state.dashboard.focus = v; saveState(); }
     function setDashMood(m) { state.dashboard.mood = m; saveState(); renderDashboard(); renderProfile(); }
 
     /* =========================================================================
-       II. TO-DO LIST
+       POMODORO TIMER ENGINE (GLOBAL + PER-TASK + WEB AUDIO CHIME)
+       ========================================================================= */
+    function formatMMSS(sec) {
+      const m = Math.floor(Math.max(0, sec) / 60);
+      const s = Math.max(0, sec) % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function playGentleChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.95);
+      } catch { /* ignore audio errors */ }
+    }
+
+    function getActivePomoDurations() {
+      const t = state.pomodoro.linkedTaskId ? state.todos.find(x => x.id === state.pomodoro.linkedTaskId) : null;
+      return {
+        focusMin: Number(t?.pomoFocus || state.pomodoro.focusMin || 30),
+        breakMin: Number(t?.pomoBreak || state.pomodoro.breakMin || 10),
+        task: t
+    function startPauseMonitor() {
+      clearInterval(pomoPauseCheckInterval);
+      pomoPauseCheckInterval = setInterval(() => {
+        if (!pomoRunning && pomoPausedAt && !pomoPauseWarned) {
+          if (Date.now() - pomoPausedAt >= 600000) {
+            pomoPauseWarned = true;
+            playPauseWarningSound();
+            openActionModal('Pengingat Fokus ⏰', `
+              <div class="stack" style="text-align:center; padding:8px 0;">
+                <div style="font-size:36px;">📱⏳</div>
+                <p style="font-family:var(--font-display); font-size:19px; font-weight:700; line-height:1.35;">hey, ayo kembali, jangan scroll TikTok terus</p>
+                <p style="font-size:12.5px; color:var(--ink-soft);">Sesi Pomodoro kamu sudah dijeda lebih dari 10 menit.</p>
+                <div class="row" style="justify-content:center; margin-top:8px;">
+                  <button class="btn btn-primary" onclick="closeActionModal(); togglePomoTimer();">▶ Lanjut Fokus</button>
+                  <button class="btn" onclick="resetPomoTimer(); closeActionModal();">↺ Reset</button>
+                </div>
+              </div>
+            `);
+          }
+        }
+      }, 5000);
+    }
+
+    function togglePomoTimer() {
+      if (pomoRunning) {
+        clearInterval(pomoInterval);
+        pomoRunning = false;
+        pomoPausedAt = Date.now();
+        pomoPauseWarned = false;
+        startPauseMonitor();
+        saveState();
+        updatePomoUI();
+        return;
+      }
+      pomoPausedAt = null;
+      pomoPauseWarned = false;
+      clearInterval(pomoPauseCheckInterval);
+      pomoRunning = true;
+      pomoInterval = setInterval(() => {
+        state.pomodoro.secondsLeft -= 1;
+        if (state.pomodoro.secondsLeft <= 0) {
+          clearInterval(pomoInterval);
+          pomoRunning = false;
+          pomoPausedAt = null;
+          pomoPauseWarned = false;
+          clearInterval(pomoPauseCheckInterval);
+          const { focusMin, breakMin, task } = getActivePomoDurations();
+          if (state.pomodoro.mode === 'focus') {
+            state.pomodoro.sessionsToday = (state.pomodoro.sessionsToday || 0) + 1;
+            if (task) task.pomoDone = (task.pomoDone || 0) + 1;
+            state.pomodoro.mode = 'break';
+            state.pomodoro.secondsLeft = breakMin * 60;
+            playSuccessChime();
+            openActionModal('Sesi Fokus Selesai ✦', `
+              <div class="stack" style="text-align:center; padding:8px 0;">
+                <div style="font-size:36px;">🎉☕</div>
+                <p style="font-family:var(--font-display); font-size:19px; font-weight:700; line-height:1.35;">kamu berhasil, ayo saat ya istirahat</p>
+                <p style="font-size:12.5px; color:var(--ink-soft);">Waktu istirahat ${breakMin} menit sudah siap.</p>
+                <div class="row" style="justify-content:center; margin-top:8px;">
+                  <button class="btn btn-primary" onclick="closeActionModal(); togglePomoTimer();">☕ Mulai Istirahat</button>
+                  <button class="btn" onclick="closeActionModal();">Tutup</button>
+                </div>
+              </div>
+            `);
+          } else {
+            state.pomodoro.mode = 'focus';
+            state.pomodoro.secondsLeft = focusMin * 60;
+            playGentleChime();
+            showToast('Istirahat selesai! Siap fokus lagi 🍅');
+          }
+          saveState();
+          renderTodo();
+          updatePomoUI();
+          return;
+        }
+        updatePomoUI();
+      }, 1000);
+      updatePomoUI();
+    }
+
+    function resetPomoTimer() {
+      clearInterval(pomoInterval);
+      clearInterval(pomoPauseCheckInterval);
+      pomoRunning = false;
+      pomoPausedAt = null;
+      pomoPauseWarned = false;
+      const { focusMin, breakMin } = getActivePomoDurations();
+      state.pomodoro.secondsLeft = (state.pomodoro.mode === 'focus' ? focusMin : breakMin) * 60;
+      saveState();
+      updatePomoUI();
+    }
+
+    function switchPomoMode(mode) {
+      clearInterval(pomoInterval);
+      pomoRunning = false;
+      state.pomodoro.mode = mode;
+      const { focusMin, breakMin } = getActivePomoDurations();
+      state.pomodoro.secondsLeft = (mode === 'focus' ? focusMin : breakMin) * 60;
+      saveState();
+      updatePomoUI();
+    }
+
+    function startTaskPomodoro(taskId) {
+      const t = state.todos.find(x => x.id === taskId);
+      if (!t) return;
+      if (state.pomodoro.linkedTaskId === taskId && pomoRunning) {
+        togglePomoTimer();
+        renderTodo();
+        return;
+      }
+      clearInterval(pomoInterval);
+      pomoRunning = false;
+      state.pomodoro.linkedTaskId = taskId;
+      state.pomodoro.mode = 'focus';
+      state.pomodoro.secondsLeft = Number(t.pomoFocus || state.pomodoro.focusMin || 30) * 60;
+      saveState();
+      togglePomoTimer();
+      renderTodo();
+      showToast(`Pomodoro dimulai: ${t.title}`);
+    }
+
+    function clearPomoLinkedTask() {
+      clearInterval(pomoInterval);
+      pomoRunning = false;
+      state.pomodoro.linkedTaskId = null;
+      state.pomodoro.secondsLeft = Number(state.pomodoro.focusMin || 30) * 60;
+      saveState();
+      updatePomoUI();
+      renderTodo();
+    }
+
+    function openPomoSettingsModal() {
+      openActionModal('Edit Durasi Pomodoro', `
+        <div class="stack">
+          <div class="grid-2">
+            <div><div class="card-kicker">Durasi Fokus (menit)</div><input class="input" type="number" min="1" max="180" id="mPomoFocus" value="${state.pomodoro.focusMin || 30}" /></div>
+            <div><div class="card-kicker">Durasi Istirahat (menit)</div><input class="input" type="number" min="1" max="60" id="mPomoBreak" value="${state.pomodoro.breakMin || 10}" /></div>
+          </div>
+          <div class="row" style="font-size:11.5px; color:var(--ink-soft);">
+            <span>Preset cepat:</span>
+            <button class="pill" onclick="mPomoFocus.value=25;mPomoBreak.value=5;">25/5</button>
+            <button class="pill" onclick="mPomoFocus.value=30;mPomoBreak.value=10;">30/10</button>
+            <button class="pill" onclick="mPomoFocus.value=45;mPomoBreak.value=15;">45/15</button>
+            <button class="pill" onclick="mPomoFocus.value=50;mPomoBreak.value=10;">50/10</button>
+          </div>
+          <button class="btn btn-primary" onclick="state.pomodoro.focusMin=Math.max(1,Number(mPomoFocus.value)||30);state.pomodoro.breakMin=Math.max(1,Number(mPomoBreak.value)||10);if(!state.pomodoro.linkedTaskId)resetPomoTimer();saveState();closeActionModal();updatePomoUI();showToast('Durasi Pomodoro diperbarui');">Simpan Durasi</button>
+        </div>
+      `);
+    }
+
+    /* =========================================================================
+       II. TO-DO LIST (WITH PER-TASK POMODORO)
        ========================================================================= */
     function renderTodo() {
       const filters = ['Semua', 'Belum Selesai', 'Selesai', 'Kuliah & Akademik', 'UKM & Organisasi', 'Keuangan & Belanja', 'Personal'];
@@ -1897,24 +2314,40 @@
         return t.category === todoFilter;
       });
       document.getElementById('todoTableBody').innerHTML = list.length
-        ? list.map(t => `<tr>
-            <td><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodo('${t.id}')" /></td>
-            <td style="${t.done ? 'text-decoration:line-through; opacity:0.55;' : 'font-weight:600;'}">${t.title}</td>
-            <td><span class="pill" style="padding:2px 7px; font-size:10px;">${t.category}</span></td>
-            <td>${t.due || '-'}</td>
-            <td>${t.priority}</td>
-            <td><button class="icon-btn" onclick="openTodoModal('${t.id}')">✎</button> <button class="icon-btn" onclick="deleteTodo('${t.id}')">🗑</button></td>
-          </tr>`).join('')
-        : `<tr><td colspan="6"><div class="empty-state">Belum ada tugas. Klik <strong>+ Tugas Baru</strong> untuk menambahkan.</div></td></tr>`;
+        ? list.map(t => {
+            const isActive = state.pomodoro.linkedTaskId === t.id && pomoRunning;
+            const fMin = t.pomoFocus || state.pomodoro.focusMin || 30;
+            const bMin = t.pomoBreak || state.pomodoro.breakMin || 10;
+            const doneS = t.pomoDone || 0;
+            const tarS = t.pomoTarget || 1;
+            return `<tr>
+              <td><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodo('${t.id}')" /></td>
+              <td style="${t.done ? 'text-decoration:line-through; opacity:0.55;' : 'font-weight:600;'}">${t.title}</td>
+              <td><span class="pill" style="padding:2px 7px; font-size:10px;">${t.category}</span></td>
+              <td>${t.due || '-'}</td>
+              <td>${t.priority}</td>
+              <td><span class="pill ${isActive ? 'active' : ''}" style="font-size:10.5px; font-variant-numeric:tabular-nums;">🍅 <span id="todo-pomo-${t.id}">${isActive ? formatMMSS(state.pomodoro.secondsLeft) : `${doneS}/${tarS}`}</span> • ${fMin}m/${bMin}m</span></td>
+              <td>
+                <button class="icon-btn" title="${isActive ? 'Jeda' : 'Mulai Pomodoro'}" onclick="startTaskPomodoro('${t.id}')">${isActive ? '⏸' : '▶'}</button>
+                <button class="icon-btn" title="Edit" onclick="openTodoModal('${t.id}')">✎</button>
+                <button class="icon-btn" title="Hapus" onclick="deleteTodo('${t.id}')">🗑</button>
+              </td>
+            </tr>`;
+          }).join('')
+        : `<tr><td colspan="7"><div class="empty-state">Belum ada tugas. Klik <strong>+ Tugas Baru</strong> untuk menambahkan.</div></td></tr>`;
     }
     function toggleTodo(id) {
       const item = state.todos.find(t => t.id === id);
       if (item) { item.done = !item.done; saveState(); renderTodo(); renderDashboard(); renderReview(); }
     }
-    function deleteTodo(id) { state.todos = state.todos.filter(t => t.id !== id); saveState(); renderTodo(); renderDashboard(); renderReview(); showToast('Tugas dihapus'); }
+    function deleteTodo(id) {
+      if (state.pomodoro.linkedTaskId === id) clearPomoLinkedTask();
+      state.todos = state.todos.filter(t => t.id !== id);
+      saveState(); renderTodo(); renderDashboard(); renderReview(); showToast('Tugas dihapus');
+    }
     function openTodoModal(editId) {
       const t = editId ? state.todos.find(x => x.id === editId) : null;
-      openActionModal(t ? 'Edit Tugas' : 'Tambah Tugas Baru', `
+      openActionModal(t ? 'Edit Tugas & Pomodoro' : 'Tambah Tugas Baru', `
         <div class="stack">
           <input class="input" id="mTodoTitle" placeholder="Judul tugas..." value="${t ? t.title : ''}" />
           <div class="grid-2">
@@ -1931,26 +2364,36 @@
             <option ${t?.category==='Keuangan & Belanja'?'selected':''}>Keuangan & Belanja</option>
             <option ${t?.category==='Personal'?'selected':''}>Personal</option>
           </select>
-          <button class="btn btn-primary" onclick="submitTodoModal('${editId || ''}')">Simpan</button>
+          <div class="grid-3" style="gap:8px;">
+            <div><div class="card-kicker">Fokus (m)</div><input class="input" type="number" min="1" id="mTodoPomoFocus" value="${t?.pomoFocus || state.pomodoro.focusMin || 30}" /></div>
+            <div><div class="card-kicker">Istirahat (m)</div><input class="input" type="number" min="1" id="mTodoPomoBreak" value="${t?.pomoBreak || state.pomodoro.breakMin || 10}" /></div>
+            <div><div class="card-kicker">Target Sesi</div><input class="input" type="number" min="1" id="mTodoPomoTarget" value="${t?.pomoTarget || 2}" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="submitTodoModal('${editId || ''}')">Simpan Tugas</button>
         </div>
       `);
     }
     function submitTodoModal(editId) {
       const title = document.getElementById('mTodoTitle').value.trim();
       if (!title) return;
+      const prev = editId ? state.todos.find(x => x.id === editId) : null;
       const obj = {
         id: editId || 't' + Date.now(),
         title,
         due: document.getElementById('mTodoDue').value,
         priority: document.getElementById('mTodoPriority').value,
         category: document.getElementById('mTodoCat').value,
-        done: editId ? (state.todos.find(x => x.id === editId)?.done || false) : false
+        pomoFocus: Math.max(1, Number(document.getElementById('mTodoPomoFocus').value) || 30),
+        pomoBreak: Math.max(1, Number(document.getElementById('mTodoPomoBreak').value) || 10),
+        pomoTarget: Math.max(1, Number(document.getElementById('mTodoPomoTarget').value) || 1),
+        pomoDone: prev ? (prev.pomoDone || 0) : 0,
+        done: prev ? (prev.done || false) : false
       };
       if (editId) {
         const idx = state.todos.findIndex(x => x.id === editId);
         if (idx >= 0) state.todos[idx] = obj;
       } else state.todos.unshift(obj);
-      saveState(); closeActionModal(); renderTodo(); renderDashboard(); showToast('Tugas tersimpan');
+      saveState(); closeActionModal(); renderTodo(); renderDashboard(); updatePomoUI(); showToast('Tugas tersimpan');
     }
 
     /* =========================================================================
@@ -2061,7 +2504,7 @@
 
       let html = `<div class="cal-head"></div>` + ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'].map(d => `<div class="cal-head">${d}</div>`).join('');
       let dC = 1, nC = 1;
-      for (let r = 0; r < 5; r++) {
+      for (let r = 0; r < 6; r++) {
         html += `<div class="cal-week-label">${m === 0 && r === 0 ? 'W53' : 'W' + (m * 4 + r)}</div>`;
         for (let c = 0; c < 7; c++) {
           const idx = r * 7 + c;
@@ -2169,17 +2612,16 @@
       const totalExp = state.finance.transactions.filter(t => t.type === 'out').reduce((a, b) => a + Number(b.amount || 0), 0);
       const a0 = state.finance.accounts[0] || { name: 'blu by BCA', balance: 0 };
       const a1 = state.finance.accounts[1] || { name: 'SeaBank', balance: 0 };
-      const a2 = state.finance.accounts[2] || { name: 'GoPay', balance: 0 };
+      const a3 = state.finance.accounts[3] || { name: 'ShopeePay', balance: 0 };
 
       document.getElementById('financeSummaryCards').innerHTML = `
         <div class="glass-card tobacco-tint" style="padding:12px;"><div class="card-kicker">Total Saldo</div><strong style="font-family:var(--font-display); font-size:17px;">${formatRp(totalSaldo)}</strong></div>
         <div class="glass-card blush-tint" style="padding:12px;"><div class="card-kicker">Total Pengeluaran</div><strong style="font-family:var(--font-display); font-size:17px; color:#9E2137;">${formatRp(totalExp)}</strong></div>
         <div class="glass-card midnight-tint" style="padding:12px;"><div class="card-kicker">${a0.name}</div><strong style="font-family:var(--font-display); font-size:17px;">${formatRp(a0.balance)}</strong></div>
         <div class="glass-card olive-tint" style="padding:12px;"><div class="card-kicker">${a1.name}</div><strong style="font-family:var(--font-display); font-size:17px;">${formatRp(a1.balance)}</strong></div>
-        <div class="glass-card accent-tint" style="padding:12px;"><div class="card-kicker">${a2.name}</div><strong style="font-family:var(--font-display); font-size:17px;">${formatRp(a2.balance)}</strong></div>
+        <div class="glass-card accent-tint" style="padding:12px;"><div class="card-kicker">${a3.name}</div><strong style="font-family:var(--font-display); font-size:17px;">${formatRp(a3.balance)}</strong></div>
       `;
 
-      // Accounts mini edit list
       document.getElementById('accountsMiniList').innerHTML = state.finance.accounts.map((a, i) => `
         <div class="between">
           <span>${a.name}</span>
@@ -2187,7 +2629,6 @@
         </div>
       `).join('');
 
-      // Cashflow bars (computed from actual transactions)
       const inTotal = state.finance.transactions.filter(t => t.type === 'in').reduce((s, t) => s + t.amount, 0);
       const maxV = Math.max(inTotal, totalExp, 1);
       document.getElementById('cashflowBars').innerHTML = ['Bulan Ini'].map(lbl => `
@@ -2200,7 +2641,6 @@
         </div>
       `).join('');
 
-      // Budgets
       document.getElementById('budgetList').innerHTML = state.finance.budgets.length
         ? state.finance.budgets.map((b, bi) => {
             const spent = state.finance.transactions.filter(t => t.type === 'out' && t.category === b.category).reduce((s, t) => s + t.amount, 0);
@@ -2212,7 +2652,6 @@
           }).join('')
         : `<div class="empty-state">Belum ada anggaran. Klik <strong>+ Anggaran</strong>.</div>`;
 
-      // Transactions
       const q = (document.getElementById('txSearch').value || '').toLowerCase();
       const rows = state.finance.transactions.filter(t => t.desc.toLowerCase().includes(q) || t.category.toLowerCase().includes(q));
       document.getElementById('txTableBody').innerHTML = rows.length
@@ -2223,7 +2662,6 @@
           </tr>`).join('')
         : `<tr><td colspan="6"><div class="empty-state">Belum ada transaksi tercatat. Klik <strong>+ Transaksi</strong> untuk mulai mengisi.</div></td></tr>`;
 
-      // EDITABLE RECURRING MONTHLY BILLS
       const bills = state.finance.recurringBills || [];
       const totalBills = bills.reduce((s, b) => s + Number(b.amount || 0), 0);
       const paidBills = bills.filter(b => b.paid).reduce((s, b) => s + Number(b.amount || 0), 0);
@@ -2254,7 +2692,6 @@
         `).join('')
         : `<div class="empty-state">Belum ada tagihan bulanan. Klik <strong>+ Tagihan</strong> untuk menambahkan.</div>`;
 
-      // Savings
       document.getElementById('savingsGoalsList').innerHTML = state.finance.savings.length
         ? state.finance.savings.map((s, si) => {
             const pct = s.target ? Math.min(100, Math.round((s.current / s.target) * 100)) : 0;
@@ -2423,6 +2860,7 @@
       document.getElementById('symPainChips').innerHTML = SYM_PAIN.map(s => `<button class="chip ${log.symptoms.includes(s)?'selected':''}" onclick="toggleArr(state.period.todayLog.symptoms,'${s}');saveState();renderPeriod();">${s}</button>`).join('');
       document.getElementById('symDigestChips').innerHTML = SYM_DIGEST.map(s => `<button class="chip ${log.symptoms.includes(s)?'selected':''}" onclick="toggleArr(state.period.todayLog.symptoms,'${s}');saveState();renderPeriod();">${s}</button>`).join('');
       document.getElementById('symEnergyChips').innerHTML = SYM_ENERGY.map(s => `<button class="chip ${log.symptoms.includes(s)?'selected':''}" onclick="toggleArr(state.period.todayLog.symptoms,'${s}');saveState();renderPeriod();">${s}</button>`).join('');
+      document.getElementById('symOtherChips').innerHTML = SYM_OTHER.map(s => `<button class="chip ${log.symptoms.includes(s)?'selected':''}" onclick="toggleArr(state.period.todayLog.symptoms,'${s}');saveState();renderPeriod();">${s}</button>`).join('');
       document.getElementById('logNotes').value = log.notes || '';
 
       document.getElementById('periodHistoryBody').innerHTML = state.period.history.length
@@ -2439,7 +2877,7 @@
     function startPeriodToday() {
       state.period.lastStart = '2027-01-02';
       state.period.history.unshift({ date: '2027-01-02', duration: state.period.periodLen, notes: 'Mulai siklus' });
-      saveState(); renderPeriod(); renderProfile(); renderCalendar(); showToast('Siklus baru dicatat');
+      saveState(); renderPeriod(); renderProfile(); renderCalendar(); renderDashboard(); showToast('Siklus baru dicatat');
     }
     function openCycleSettingsModal() {
       openActionModal('Atur Panjang Siklus', `
@@ -2449,7 +2887,7 @@
             <div><div class="card-kicker">Panjang Siklus (hari)</div><input class="input" type="number" id="mCycLen" value="${state.period.cycleLen}" /></div>
             <div><div class="card-kicker">Durasi Haid (hari)</div><input class="input" type="number" id="mPerLen" value="${state.period.periodLen}" /></div>
           </div>
-          <button class="btn btn-primary" onclick="state.period.lastStart=mCycStart.value;state.period.cycleLen=Number(mCycLen.value)||28;state.period.periodLen=Number(mPerLen.value)||5;saveState();closeActionModal();renderPeriod();renderProfile();renderCalendar();showToast('Siklus diperbarui');">Simpan</button>
+          <button class="btn btn-primary" onclick="state.period.lastStart=mCycStart.value;state.period.cycleLen=Number(mCycLen.value)||28;state.period.periodLen=Number(mPerLen.value)||5;saveState();closeActionModal();renderPeriod();renderProfile();renderCalendar();renderDashboard();showToast('Siklus diperbarui');">Simpan</button>
         </div>
       `);
     }
@@ -2539,6 +2977,11 @@
       renderMonthRail();
       renderAll();
       switchSection(state.activeSection || 'dashboard');
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('button, .nav-btn, .month-tab, .pill, .chip, .swatch, .habit-dot, .cal-cell, input[type="checkbox"], input[type="radio"]')) {
+          playClickSound();
+        }
+      }, true);
     }
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
